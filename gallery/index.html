@@ -1,0 +1,2920 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>영수 웹디자인 · 홈페이지 견본</title>
+<style>
+/* ── 견본집(catalog)의 모습 ─────────────────────────────────────────────
+   이 페이지는 "분야별 홈페이지 견본집"이다. 떠오른 세 가지:
+   1) 가게 앞에 놓인 두꺼운 견본 앨범(크림색 종이 + 색 탭),
+   2) 벽에 걸린 타일 샘플 진열장(흰 타일 + 골드 줄눈),
+   3) 사무실 모니터 쇼룸(검은 화면 + 네온).
+   고른 것: 1) 견본 앨범. 바탕은 영수 웹디자인의 크림색 종이(#FFF8EC),
+   표지는 잉크 검정 활자(Do Hyeon)와 주황 제목, 색 탭은 분야마다 다른
+   견본 미리보기 그림이 맡는다. 견본 화면에서는 크림색 종이가 잠시
+   물러나고 실제 홈페이지가 통째로 놓인다. */
+/* ── 견본집 화면(둘러보기 UI) ───────────────────────────────────────── */
+:root{
+  color-scheme:light dark;
+  --paper:#FFF8EC;
+  --card:#FFFFFF;
+  --card2:#FFFDF8;
+  --ink:#241E18;
+  --mut:#6B5E50;
+  --line:#EADBC6;
+  --orange:#C2410C;
+  --orange-br:#FF7A1A;
+  --tag-bg:#C2410C;
+  --tag-ink:#FFFFFF;
+  --btn-bg:#C2410C;
+  --btn-ink:#FFFFFF;
+  --shadow:0 6px 18px rgba(120,70,20,.10);
+  --shadow-s:0 3px 10px rgba(120,70,20,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#17120D;
+    --card:#241C15;
+    --card2:#2B221A;
+    --ink:#F7F0E6;
+    --mut:#CBB9A6;
+    --line:#3D3025;
+    --orange:#FF9A52;
+    --orange-br:#FF8A34;
+    --tag-bg:#FF9A52;
+    --tag-ink:#1A0F06;
+    --btn-bg:#FF9A52;
+    --btn-ink:#1A0F06;
+    --shadow:0 8px 22px rgba(0,0,0,.45);
+    --shadow-s:0 3px 10px rgba(0,0,0,.35);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Pretendard,system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body[data-mode="tpl"]{background:var(--paper)}
+a{color:inherit}
+.wrap{width:100%; max-width:980px; margin:0 auto; padding-left:16px; padding-right:16px}
+.df{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; letter-spacing:-.01em}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ── 홈: 견본집 표지 ── */
+.vhead{padding-top:calc(18px + env(safe-area-inset-top)); padding-bottom:6px}
+.brand{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:800; color:var(--mut)}
+.brand-mark{width:32px; height:32px; border-radius:10px; background:var(--btn-bg); color:var(--btn-ink); display:grid; place-items:center; flex:none}
+.brand-mark svg{width:20px; height:20px; display:block}
+.ribbon{display:flex; gap:3px; height:8px; border-radius:99px; overflow:hidden; margin:14px 0 18px}
+.ribbon i{flex:1; display:block}
+.vtitle{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:clamp(42px,12vw,64px); line-height:1.06; letter-spacing:-.015em; margin:8px 0 8px}
+.vsub{font-size:18px; color:var(--mut); margin:0 0 20px; line-height:1.55; max-width:34em}
+.vsub b{color:var(--ink)}
+
+.fgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-bottom:10px}
+@media (min-width:600px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}}
+@media (min-width:880px){.fgrid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}}
+.fcard{
+  display:flex; flex-direction:column; min-width:0;
+  background:var(--card); color:inherit; text-decoration:none;
+  border-radius:22px; padding:9px 9px 14px; box-shadow:var(--shadow);
+  transition:transform .14s ease-out, box-shadow .14s ease-out;
+}
+.fcard:active{transform:scale(.97)}
+.hthumb{position:relative; border-radius:15px; overflow:hidden; aspect-ratio:4/3; padding:5px; background:#dfe6ef}
+.hthumb-art{width:100%; height:100%; border-radius:11px; overflow:hidden}
+.hthumb svg.scene{display:block; width:100%; height:100%}
+.hthumb-dots{position:absolute; left:8px; bottom:8px; display:flex; gap:4px}
+.hthumb-dots i{display:block; width:13px; height:13px; border-radius:50%; border:2px solid rgba(255,255,255,.92); box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.frow{display:flex; align-items:flex-start; gap:6px; margin:10px 3px 2px; min-width:0}
+.femoji{font-size:22px; line-height:1.25; flex:none}
+.fname{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:21px; line-height:1.2; margin:0; letter-spacing:-.01em; word-break:keep-all; text-wrap:balance}
+.fcount{margin:3px 3px 0; font-size:13.5px; font-weight:700; color:var(--mut); line-height:1.45}
+.fcount b{display:inline-block; background:var(--tag-bg); color:var(--tag-ink); font-weight:800; font-size:12.5px; padding:2px 8px; border-radius:999px; margin-right:4px; vertical-align:1px}
+.vfoot{max-width:980px; margin:0 auto; padding:18px 16px calc(30px + env(safe-area-inset-bottom)); font-size:13.5px; color:var(--mut); text-align:center; line-height:1.6}
+
+/* ── 분야 화면 ── */
+.fbar{display:flex; align-items:center; gap:10px; padding-top:calc(12px + env(safe-area-inset-top)); padding-bottom:4px}
+.back{
+  display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 16px 0 10px;
+  border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none;
+  font-weight:800; font-size:15.5px; box-shadow:var(--shadow-s); flex:none;
+}
+.back svg{width:19px; height:19px; display:block}
+.back:active{transform:scale(.97)}
+.fbar-t{font-size:14px; font-weight:700; color:var(--mut); margin-left:auto}
+
+.fhead{background:var(--card); border:1px solid var(--line); border-radius:28px; padding:22px 20px 20px; margin-top:10px; box-shadow:var(--shadow)}
+.fhead-top{display:flex; align-items:center; gap:12px}
+.fhead-emoji{font-size:42px; line-height:1; flex:none}
+.fhead h1{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:clamp(38px,11vw,52px); line-height:1.04; margin:0; letter-spacing:-.015em}
+.fdesc{font-size:18px; font-weight:600; margin:12px 0 14px; line-height:1.5}
+.fswatch{display:flex; gap:4px; height:12px; border-radius:99px; overflow:hidden; margin-bottom:12px}
+.fswatch i{flex:1}
+.fpill{display:inline-block; margin:0; background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:13.5px; font-weight:700; color:var(--mut)}
+
+.tcards{display:grid; gap:14px; margin-top:14px}
+@media (min-width:780px){.tcards{grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start}}
+.tcard{
+  display:flex; flex-direction:column; min-width:0;
+  background:var(--card); color:inherit; text-decoration:none;
+  border-radius:24px; padding:11px 11px 16px; box-shadow:var(--shadow);
+  transition:transform .14s ease-out;
+}
+.tcard:active{transform:scale(.98)}
+.tcard-body{display:flex; flex-direction:column; flex:1; padding:13px 6px 0; min-width:0}
+.tnum{font-size:13px; font-weight:800; color:var(--orange); letter-spacing:.03em}
+.tname{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:24px; line-height:1.22; margin:3px 0 6px; letter-spacing:-.01em}
+.tdesc{font-size:15.5px; color:var(--mut); margin:0 0 12px; line-height:1.55; flex:1}
+.tgo{display:inline-flex; align-items:center; gap:6px; font-size:15.5px; font-weight:800; color:var(--orange)}
+.tgo svg{width:18px; height:18px}
+.tvid{display:inline-flex; align-items:center; gap:4px; align-self:flex-start; margin-bottom:8px; font-size:12.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--card2); border:1px solid var(--line); color:var(--ink)}
+.fhint{font-size:13.5px; color:var(--mut); text-align:center; margin:18px 0 calc(24px + env(safe-area-inset-bottom)); line-height:1.6}
+
+/* ── 견본 미리보기(모의 화면) ── */
+.mock{
+  --mdf:"Do Hyeon",Pretendard,sans-serif;
+  position:relative; display:flex; flex-direction:column; overflow:hidden;
+  aspect-ratio:16/10; border-radius:16px; background:var(--mb); color:var(--mi);
+  font-family:Pretendard,system-ui,sans-serif; font-size:10px; line-height:1.3;
+  border:1px solid rgba(0,0,0,.07);
+}
+.mk-hd{display:flex; align-items:center; gap:4px; padding:4px 6px; background:var(--ms); border-bottom:1px solid var(--mln); flex:none; min-width:0}
+.mk-hd.hd-acc{background:var(--ma); color:var(--mai); border-bottom-color:transparent}
+.mk-lm{width:13px; height:13px; border-radius:4px; display:grid; place-items:center; background:var(--ma); color:var(--mai); flex:none}
+.mk-lm svg{width:9px; height:9px; display:block}
+.mk-nm{font-family:var(--mdf); font-size:11px; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.mk-tel{margin-left:auto; flex:none; font-size:6.5px; font-weight:800; padding:1px 4px; border-radius:99px; border:1px solid currentColor; white-space:nowrap; opacity:.9}
+.mk-hero{position:relative; flex:1; min-height:0; display:flex; overflow:hidden}
+.mk-tx{position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; gap:3px; padding:7px 8px; flex:1; min-width:0}
+.mk-tx b{font-family:var(--mdf); font-weight:400; font-size:13px; line-height:1.12; letter-spacing:-.01em; color:var(--mhi); word-break:keep-all}
+.mk-tx i{display:block; height:3px; border-radius:2px; background:currentColor; opacity:.26}
+.mk-tx i.l1{width:82%}
+.mk-tx i.l2{width:58%}
+.mk-b{display:block; width:38%; height:10px; border-radius:99px; background:var(--ma); margin-top:3px; flex:none}
+.mk-art{overflow:hidden; flex:none; position:relative}
+.mk-art svg{display:block; width:100%; height:100%}
+.mk-row{display:flex; gap:4px; padding:5px 6px; background:var(--mb); flex:none}
+.mk-row span{flex:1; height:11px; border-radius:3px; background:var(--ms); border:1px solid var(--mln)}
+.mk-row i{flex:1; height:11px; border-radius:3px; background:var(--ms); border:1px solid var(--mln)}
+
+.mock.m-split .mk-hero{background:linear-gradient(155deg,var(--mh1),var(--mh2)); align-items:center}
+.mock.m-split .mk-art{width:42%; aspect-ratio:4/3; border-radius:5px; margin-right:6px; align-self:center}
+.mock.m-center .mk-hero{background:linear-gradient(160deg,var(--mh1),var(--mh2)); flex-direction:column; align-items:center; text-align:center; padding:5px 10px 0}
+.mock.m-center .mk-tx{align-items:center; flex:none; justify-content:flex-start; gap:2px; padding:3px 0 3px}
+.mock.m-center .mk-tx b{font-size:12.5px}
+.mock.m-center .mk-tx i{display:none}
+.mock.m-center .mk-art{width:60%; aspect-ratio:16/7.5; border-radius:6px 6px 0 0}
+.mock.m-center .mk-b{width:46%; height:8px; margin-top:2px}
+.mock.m-full .mk-hero{background:var(--mh2)}
+.mock.m-full .mk-art{position:absolute; inset:0}
+.mock.m-full .mk-hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.02) 18%, rgba(0,0,0,.74) 100%)}
+.mock.m-full .mk-tx{justify-content:flex-end; color:#fff}
+.mock.m-full .mk-tx b{color:#fff; font-size:12.5px}
+.mock.m-full .mk-b{background:#fff}
+.mock.m-full .mk-tx i{display:none}
+.mock.m-poster .mk-hero{background:var(--mb); flex-direction:row-reverse; align-items:stretch}
+.mock.m-poster .mk-tx{justify-content:center; padding:8px 2px 8px 8px}
+.mock.m-poster .mk-tx b{font-size:17px; line-height:1.02; color:var(--mi)}
+.mock.m-poster .mk-art{width:43%; margin:6px; border-radius:5px}
+.mock.m-poster .mk-b{height:9px}
+.mock.m-card .mk-hero{background:var(--mh1); flex-direction:column; align-items:center; margin:5px 6px 0; padding:5px 6px 0; border-radius:8px 8px 0 0; box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.mock.m-card .mk-art{order:-1; width:72%; aspect-ratio:16/8; border-radius:4px; align-self:center; margin-top:2px}
+.mock.m-card .mk-tx{align-items:center; text-align:center; flex:none; padding:4px 2px 3px; gap:2px}
+.mock.m-card .mk-tx i{display:none}
+.mock.m-card .mk-tx b{font-size:12px}
+.mock.m-card .mk-b{width:44%; height:8px; margin-top:1px}
+.mock.m-card .mk-row{padding-top:4px}
+.mock.m-band .mk-hero{background:var(--ma); color:var(--mai); align-items:center}
+.mock.m-band .mk-tx b{color:var(--mai); font-size:13px}
+.mock.m-band .mk-tx i{background:var(--mai)}
+.mock.m-band .mk-b{background:var(--mai)}
+.mock.m-band .mk-art{width:35%; aspect-ratio:1/1; border-radius:50%; margin-right:7px; border:2px solid rgba(255,255,255,.55); align-self:center}
+
+/* ── 견본 화면 위아래 틀 ── */
+.vbar{
+  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom:1px solid var(--line);
+}
+@supports not (background:color-mix(in srgb, red 50%, blue)){.vbar{background:var(--paper)}}
+.vback{
+  display:inline-flex; align-items:center; gap:3px; flex:none; min-height:44px; max-width:52vw;
+  padding:0 15px 0 9px; border-radius:999px; background:var(--card); color:var(--ink);
+  text-decoration:none; font-weight:800; font-size:15.5px; box-shadow:var(--shadow-s);
+}
+.vback svg{width:19px; height:19px; flex:none}
+.vback span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vback:active{transform:scale(.97)}
+.vtitle{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25; padding:0 2px}
+.vtitle b{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vtitle small{font-size:12.5px; color:var(--mut); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vhome{
+  display:inline-flex; align-items:center; justify-content:center; flex:none; min-height:44px; padding:0 14px;
+  border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-weight:800; font-size:15px; box-shadow:var(--shadow-s);
+}
+.vhome:active{transform:scale(.97)}
+#tplMount{padding-top:10px}
+@media (min-width:880px){
+  #tplMount{padding:22px 20px 6px}
+  #tplMount .tw{max-width:840px; margin:0 auto; border-radius:32px; box-shadow:0 26px 60px rgba(60,30,5,.20)}
+}
+
+/* 영수 웹디자인 안내 띠 */
+.studio{max-width:900px; margin:24px auto 0; padding:0 16px}
+.studio-in{
+  position:relative; overflow:hidden; text-align:center; color:#FFFFFF;
+  background:linear-gradient(140deg,#9A3412 0%,#B23A0E 52%,#C2410C 100%);
+  border-radius:28px; padding:28px 18px 26px;
+}
+.studio-in::before,.studio-in::after{content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.09); pointer-events:none}
+.studio-in::before{width:190px; height:190px; top:-100px; right:-50px}
+.studio-in::after{width:150px; height:150px; bottom:-86px; left:-40px}
+.studio-k{position:relative; font-size:14.5px; font-weight:800; letter-spacing:.02em; margin:0 0 8px; color:rgba(255,255,255,.95)}
+.studio-line{position:relative; font-size:clamp(20px,5.4vw,25px); font-weight:800; line-height:1.5; margin:0 0 16px; word-break:keep-all}
+.studio-line b{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:1.1em}
+.studio-tel{
+  position:relative; display:inline-flex; align-items:center; gap:8px; min-height:56px;
+  background:#FFFFFF; color:#9A3412; text-decoration:none;
+  font-family:"Do Hyeon",Pretendard,sans-serif; font-size:clamp(30px,8.8vw,40px); line-height:1.1;
+  padding:12px 26px; border-radius:999px; box-shadow:0 5px 0 rgba(60,20,0,.30);
+  transition:transform .12s ease-out, box-shadow .12s ease-out;
+}
+.studio-tel svg{width:26px; height:26px; flex:none}
+.studio-tel:active{transform:translateY(3px) scale(.98); box-shadow:0 2px 0 rgba(60,20,0,.30)}
+.studio-where{position:relative; margin:14px 0 0; font-size:15.5px; font-weight:600; color:rgba(255,255,255,.95); line-height:1.6}
+
+.vnav{max-width:900px; margin:20px auto 0; padding:0 16px}
+.vnav h3{font-size:14px; font-weight:800; color:var(--mut); margin:0 0 8px 2px}
+.vnav-row{display:flex; flex-wrap:wrap; gap:8px}
+.vpill{
+  display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 15px;
+  border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none;
+  font-weight:700; font-size:15px; box-shadow:var(--shadow-s); border:1px solid transparent;
+}
+.vpill i{display:block; width:13px; height:13px; border-radius:50%; flex:none}
+.vpill.on{background:var(--tag-bg); color:var(--tag-ink); font-weight:800}
+.vpill:active{transform:scale(.97)}
+.vfoot{max-width:900px; margin:0 auto; padding:18px 16px calc(30px + env(safe-area-inset-bottom)); font-size:13px; color:var(--mut); text-align:center; line-height:1.65}
+/* ── 견본 홈페이지 공통 뼈대 ───────────────────────────────────────────
+   .tw 안의 모든 값은 견본마다 인라인 style로 바꿔 끼우는 CSS 변수에서 온다:
+   바탕(--bg) · 표면(--sf) · 한 단계 더 들어간 표면(--sf2) · 글자(--ink) ·
+   보조 글자(--mut) · 강조(--acc/--aci) · 두 번째 강조(--acc2/--ac2i) ·
+   선(--ln) · 히어로 그라데이션(--h1/--h2/--hi/--hm) · 모서리(--r) ·
+   제목 글꼴(--df) · 본문 글꼴(--bf) */
+.tw{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:var(--bg); color:var(--ink);
+  font-family:var(--bf,'Pretendard'),sans-serif; font-size:17px; line-height:1.62;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+.tw *,.tw *::before,.tw *::after{box-sizing:border-box}
+.tw .wrap{width:100%; max-width:800px; margin:0 auto; padding-left:20px; padding-right:20px}
+.tw .df{font-family:var(--df); font-weight:400; letter-spacing:-.01em}
+.tw h1,.tw h2,.tw h3,.tw p,.tw dl,.tw dd,.tw ul{margin:0; padding:0}
+.tw ul{list-style:none}
+.tw svg{max-width:100%}
+.tw .sec{padding:44px 0}
+.tw .sec-hd{margin-bottom:20px}
+.tw .sec-k{font-size:14px; font-weight:800; letter-spacing:.05em; color:var(--acc); margin-bottom:6px}
+.tw .sec-hd h2{font-family:var(--df); font-weight:400; font-size:clamp(26px,7.2vw,35px); line-height:1.2; letter-spacing:-.015em; text-wrap:balance}
+.tw .sec-d{font-size:16px; color:var(--mut); margin-top:8px; line-height:1.6}
+
+/* ── 머리글 ── */
+.tw .hdr{position:relative; z-index:4; background:var(--sf); border-bottom:1px solid var(--ln)}
+.tw .hdr-in{max-width:800px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:10px}
+.tw .logo{display:flex; align-items:center; gap:9px; min-width:0}
+.tw .logo-mark{width:36px; height:36px; border-radius:11px; background:var(--acc); color:var(--aci); display:grid; place-items:center; flex:none}
+.tw .logo-mark svg{width:23px; height:23px; display:block}
+.tw .logo-name{font-family:var(--df); font-weight:400; font-size:21px; line-height:1.1; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tw .nav{display:none; margin-left:auto; gap:16px; font-size:14.5px; font-weight:700; color:var(--mut); white-space:nowrap}
+.tw .hdr-tel{margin-left:auto; flex:none; font-size:13.5px; font-weight:800; color:var(--acc); border:1.5px solid var(--acc); padding:4px 10px; border-radius:999px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.tw .hd-acc{background:var(--acc); border-bottom-color:transparent}
+.tw .hd-acc .logo-name,.tw .hd-acc .nav{color:var(--aci)}
+.tw .hd-acc .logo-mark{background:var(--aci); color:var(--acc)}
+.tw .hd-acc .hdr-tel{color:var(--aci); border-color:var(--aci)}
+@media (min-width:640px){
+  .tw .nav{display:flex}
+  .tw .hdr-tel{margin-left:0}
+}
+
+/* ── 히어로 공통 ── */
+.tw .hero{position:relative; overflow:hidden; background:linear-gradient(160deg,var(--h1),var(--h2)); color:var(--hi)}
+.tw .hero-grid{position:relative; z-index:2; display:flex; flex-direction:column; gap:18px; padding-top:30px; padding-bottom:34px}
+.tw .hero-in{min-width:0}
+.tw .hero-kicker{display:inline-block; font-size:14.5px; font-weight:800; letter-spacing:.02em; color:var(--acc); margin-bottom:10px}
+.tw .hero-title{font-family:var(--df); font-weight:400; font-size:clamp(35px,9.8vw,54px); line-height:1.11; letter-spacing:-.02em; margin-bottom:12px; text-wrap:balance}
+.tw .hero-sub{font-size:17px; color:var(--hm); max-width:33em; line-height:1.6}
+.tw .hero-btns{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px}
+.tw .btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 21px; border-radius:var(--br,999px); background:var(--acc); color:var(--aci); font-weight:800; font-size:16px; line-height:1.2; white-space:nowrap}
+.tw .btn-ghost{background:transparent; color:inherit; box-shadow:inset 0 0 0 1.6px currentColor}
+.tw .hero-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+.tw .hero-chips li{font-size:14px; font-weight:700; padding:5px 12px; border-radius:999px; background:var(--sf); color:var(--ink)}
+.tw .hero-art{position:relative; min-width:0}
+.tw .hero-art svg.scene{display:block; width:100%; height:auto}
+.tw .hero-badge{position:absolute; left:10px; bottom:10px; background:var(--sf); color:var(--ink); font-size:13.5px; font-weight:800; padding:6px 13px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.20); border:1px solid var(--ln)}
+.tw .hero .cut{display:block; position:absolute; left:0; bottom:-1px; width:100%; height:26px; z-index:3; pointer-events:none}
+
+/* 히어로 ① 좌우 분할 */
+.tw.h-split .hero-grid{gap:14px; padding-bottom:0}
+.tw.h-split .hero-in{padding-bottom:6px}
+.tw.h-split .hero-art{border-radius:calc(var(--r) + 8px) calc(var(--r) + 8px) 0 0; overflow:hidden; border:1px solid var(--ln); border-bottom:0; box-shadow:0 -8px 26px rgba(0,0,0,.10)}
+@media (min-width:620px){
+  .tw.h-split .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:22px; padding-top:34px; padding-bottom:0}
+  .tw.h-split .hero-in{padding-bottom:34px}
+  .tw.h-split .hero-art{align-self:end}
+}
+
+/* 히어로 ② 가운데 정렬 */
+.tw.h-center .hero{text-align:center}
+.tw.h-center .hero-in{display:flex; flex-direction:column; align-items:center}
+.tw.h-center .hero-sub{margin-left:auto; margin-right:auto}
+.tw.h-center .hero-btns,.tw.h-center .hero-chips{justify-content:center}
+.tw.h-center .hero-art{width:min(100%,440px); margin:2px auto 6px}
+.tw.h-center .hero-art svg.scene{border-radius:var(--r); border:4px solid var(--sf); box-shadow:0 16px 34px rgba(0,0,0,.16)}
+
+/* 히어로 ③ 그림 위에 글자 */
+.tw.h-full .hero{background:var(--h2); color:#FFFFFF}
+.tw.h-full .hero-bg{position:absolute; inset:0}
+.tw.h-full .hero-bg svg{display:block; width:100%; height:100%}
+.tw.h-full .hero-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.04) 16%, rgba(0,0,0,.44) 56%, rgba(0,0,0,.84) 100%)}
+.tw.h-full .hero-grid{padding-top:clamp(180px,48vw,270px); padding-bottom:100px}
+.tw.h-full .hero-kicker{color:#FFFFFF; background:rgba(255,255,255,.20); padding:5px 13px; border-radius:999px}
+.tw.h-full .hero-title{color:#FFFFFF; text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.tw.h-full .hero-sub{color:rgba(255,255,255,.94)}
+.tw.h-full .hero-chips li{background:rgba(255,255,255,.20); color:#FFFFFF}
+.tw.h-full .btn{background:#FFFFFF; color:#111214}
+.tw.h-full .btn-ghost{color:#FFFFFF; box-shadow:inset 0 0 0 1.6px #FFFFFF}
+
+/* 히어로 ④ 잡지 표지 */
+.tw.h-poster .hero{background:var(--bg)}
+.tw.h-poster .hero-grid{padding-top:26px; gap:16px}
+.tw.h-poster .hero-kicker{color:var(--acc); border-bottom:2px solid var(--acc); border-radius:0; padding-bottom:3px}
+.tw.h-poster .hero-title{font-size:clamp(42px,13.5vw,68px); line-height:1.02; letter-spacing:-.03em}
+.tw.h-poster .hero-art{border-radius:var(--r); overflow:hidden; border:1px solid var(--ln); box-shadow:10px 10px 0 var(--acc2)}
+.tw.h-poster .hero-chips li{background:var(--sf2); color:var(--ink)}
+.tw.h-poster .hero-badge{left:auto; right:10px; bottom:10px}
+@media (min-width:620px){.tw.h-poster .hero-art{box-shadow:14px 14px 0 var(--acc2)}}
+
+/* 히어로 ⑤ 사진 카드 */
+.tw.h-card .hero{background:linear-gradient(180deg,var(--h1),var(--h2) 130%)}
+.tw.h-card .hero-grid{display:flex; flex-direction:column; gap:0; width:calc(100% - 28px); background:var(--sf); border-radius:calc(var(--r) + 10px); padding:14px 14px 24px; box-shadow:0 16px 36px rgba(0,0,0,.14); margin-top:2px; margin-bottom:2px}
+.tw.h-card .hero-art{order:-1; border-radius:var(--r); overflow:hidden; margin-bottom:18px}
+.tw.h-card .hero-in{display:flex; flex-direction:column; align-items:center; text-align:center}
+.tw.h-card .hero-btns,.tw.h-card .hero-chips{justify-content:center}
+
+/* 히어로 ⑥ 색 띠 + 동그란 그림 */
+.tw.h-band .hero{background:var(--acc); color:var(--aci)}
+.tw.h-band .hero-kicker{background:var(--aci); color:var(--acc); padding:4px 13px; border-radius:999px}
+.tw.h-band .hero-title{color:var(--aci)}
+.tw.h-band .hero-sub{color:var(--aci); opacity:.94}
+.tw.h-band .hero-chips li{background:rgba(255,255,255,.22); color:var(--aci)}
+.tw.h-band .btn{background:var(--aci); color:var(--acc)}
+.tw.h-band .btn-ghost{color:var(--aci); box-shadow:inset 0 0 0 1.6px var(--aci)}
+.tw.h-band .hero-art{order:-1; width:min(78%,300px); margin:2px auto 0; border-radius:46% 54% 52% 48% / 50% 46% 54% 50%; overflow:hidden; border:5px solid var(--aci); background:var(--sf)}
+.tw.h-band .hero-badge{border-radius:12px}
+
+/* ── 공통: 섹션 바탕 번갈아 쓰기 ── */
+.tw .sec.items{background:var(--bg)}
+.tw .sec.why{background:var(--sf)}
+.tw .sec.video{background:var(--sf2)}
+.tw .sec.gallery{background:var(--bg)}
+.tw .sec.info{background:var(--sf)}
+.tw .sec.cta{background:var(--bg); padding-bottom:48px}
+
+/* ── 서비스/메뉴 ── */
+.tw .item{position:relative; min-width:0}
+.tw .item-ic{flex:none; display:grid; place-items:center}
+.tw .item-ic svg{width:25px; height:25px; display:block}
+.tw .item-body h3{font-family:var(--df); font-weight:400; font-size:20px; line-height:1.3; margin-bottom:3px; letter-spacing:-.01em}
+.tw .item-body p{font-size:15.5px; color:var(--mut); line-height:1.56}
+.tw .item-meta{font-size:14px; font-weight:800; color:var(--acc); white-space:nowrap}
+
+.tw .i-cards .item-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tw .i-cards .item{display:flex; flex-direction:column; background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); padding:16px 14px 14px; box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.tw .i-cards .item-ic{width:45px; height:45px; border-radius:13px; background:var(--sf2); color:var(--acc); margin-bottom:12px}
+.tw .i-cards .item-meta{margin-top:10px; align-self:flex-start; padding:3px 10px; border-radius:999px; background:var(--sf2)}
+
+.tw .i-rows .item-list{display:grid; gap:10px}
+.tw .i-rows .item{display:flex; align-items:flex-start; gap:12px; background:var(--sf); border:1px solid var(--ln); border-radius:var(--r); padding:15px 16px}
+.tw .i-rows .item-ic{width:43px; height:43px; border-radius:50%; background:var(--sf2); color:var(--acc)}
+.tw .i-rows .item-body{flex:1; min-width:0}
+.tw .i-rows .item-meta{padding-top:2px}
+
+.tw .i-tiles .item-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tw .i-tiles .item{display:flex; flex-direction:column; min-height:152px; padding:16px 14px; border-radius:var(--r); background:var(--sf2); color:var(--ink)}
+.tw .i-tiles .item:nth-child(4n+1),.tw .i-tiles .item:nth-child(4n+2){background:var(--acc); color:var(--aci)}
+.tw .i-tiles .item-ic{width:38px; height:38px; color:var(--acc); margin-bottom:auto}
+.tw .i-tiles .item:nth-child(4n+1) .item-ic,.tw .i-tiles .item:nth-child(4n+2) .item-ic{color:var(--aci)}
+.tw .i-tiles .item-body{margin-top:14px}
+.tw .i-tiles .item:nth-child(4n+1) .item-body p,.tw .i-tiles .item:nth-child(4n+2) .item-body p{color:var(--aci); opacity:.9}
+.tw .i-tiles .item-meta{margin-top:9px; align-self:flex-start; padding:3px 10px; border-radius:999px; background:rgba(0,0,0,.07)}
+.tw .i-tiles .item:nth-child(4n+1) .item-meta,.tw .i-tiles .item:nth-child(4n+2) .item-meta{background:rgba(255,255,255,.18)}
+
+.tw .i-price .item-list{background:var(--sf); border:1.5px solid var(--ln); border-radius:var(--r); padding:6px 18px 8px; box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.tw .i-price .item{display:grid; grid-template-columns:1fr auto; column-gap:10px; row-gap:2px; padding:14px 0; border-bottom:1px dashed var(--ln)}
+.tw .i-price .item:last-child{border-bottom:0}
+.tw .i-price .item-ic{display:none}
+.tw .i-price .item-body{display:contents}
+.tw .i-price .item-body h3{grid-column:1; grid-row:1; margin:0; font-size:21px}
+.tw .i-price .item-body p{grid-column:1 / -1; grid-row:2}
+.tw .i-price .item-meta{grid-column:2; grid-row:1; align-self:baseline; font-family:var(--df); font-weight:400; font-size:18px}
+
+/* ── 이유(왜 우리인가) ── */
+.tw .why-list{display:grid; gap:14px}
+.tw .why-item{display:flex; gap:14px; align-items:flex-start}
+.tw .why-n{font-family:var(--df); font-weight:400; font-size:31px; line-height:1; color:var(--acc); flex:none; width:48px; padding-top:2px}
+.tw .why-item h3{font-family:var(--df); font-weight:400; font-size:21px; line-height:1.3; margin-bottom:4px; letter-spacing:-.01em}
+.tw .why-item p{font-size:15.5px; color:var(--mut); line-height:1.58}
+
+.tw .w-num .why-item + .why-item{padding-top:15px; border-top:1px solid var(--ln)}
+.tw .w-num .why-item{border-top:0}
+
+.tw .w-cards .why-list{gap:10px}
+@media (min-width:620px){.tw .w-cards .why-list{grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}}
+.tw .w-cards .why-item{flex-direction:column; gap:10px; background:var(--bg); border:1px solid var(--ln); border-radius:var(--r); padding:18px 16px; box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.tw .w-cards .why-n{width:auto; padding:5px 11px; border-radius:999px; background:var(--acc); color:var(--aci); font-family:var(--bf); font-weight:800; font-size:14px; line-height:1; padding-top:5px}
+
+.tw .w-checks .why-list{background:var(--sf2); border-radius:var(--r); padding:20px 18px; gap:16px}
+.tw .w-checks .why-item{gap:12px}
+.tw .w-checks .why-n{width:26px; height:26px; border-radius:50%; background:var(--acc); color:var(--aci); font-size:0; display:grid; place-items:center; flex:none; padding:0; margin-top:2px}
+.tw .w-checks .why-n::after{content:""; width:12px; height:7px; border-left:2.4px solid var(--aci); border-bottom:2.4px solid var(--aci); transform:rotate(-45deg) translate(1px,-1px)}
+
+.tw .w-quote .why-list{gap:10px}
+.tw .w-quote .why-item{display:block; background:var(--sf2); border-radius:var(--r); padding:16px 18px 18px}
+.tw .w-quote .why-n{display:block; width:auto; font-size:38px; line-height:1; margin-bottom:4px}
+
+/* ── 홍보 영상 ── */
+.tw .vid-frame{position:relative; border-radius:calc(var(--r) + 2px); overflow:hidden; border:1px solid var(--ln); box-shadow:0 14px 34px rgba(0,0,0,.18); background:#000}
+.tw .vid-frame video{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#000}
+.tw .vid-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:0 24px; border:0; border-radius:999px; background:rgba(255,255,255,.96); color:#141210; font-family:var(--bf,'Pretendard'),sans-serif; font-weight:800; font-size:16px; line-height:1.2; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.32); -webkit-tap-highlight-color:transparent; white-space:nowrap}
+.tw .vid-play:active{transform:translate(-50%,-50%) scale(.96)}
+.tw .vid-play:disabled{opacity:.85}
+.tw .vid-play-ic{font-size:13px; line-height:1}
+.tw .vid-cap{display:flex; align-items:flex-start; gap:8px; margin-top:12px; font-size:15px; color:var(--mut); line-height:1.55}
+.tw .vid-cap b{color:var(--ink)}
+.tw .vid-dot{width:9px; height:9px; border-radius:50%; background:var(--acc); flex:none; margin-top:7px}
+
+/* ── 갤러리(그림 타일) ── */
+.tw .gal-list{display:grid; gap:10px}
+.tw .gal{min-width:0}
+.tw .gal-art{position:relative; overflow:hidden; display:grid; place-items:center; aspect-ratio:4/3; border-radius:calc(var(--r) * .8)}
+.tw .gal-deco{position:absolute; inset:0; width:100%; height:100%; display:block}
+.tw .gal-ic{position:relative; z-index:1; display:block}
+.tw .gal-ic svg{display:block; width:56px; height:56px}
+.tw .gal-cap{display:block; margin-top:7px; font-size:15px; font-weight:700; color:var(--ink); line-height:1.4}
+
+.tw .g-mosaic .gal-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px}
+.tw .g-mosaic .gal:first-child{grid-column:1 / -1}
+.tw .g-mosaic .gal:first-child .gal-art{aspect-ratio:16/8}
+.tw .g-mosaic .gal:first-child .gal-ic svg{width:72px; height:72px}
+
+.tw .g-grid .gal-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.tw .g-grid .gal-art{aspect-ratio:1/1; border-radius:calc(var(--r) * .6)}
+.tw .g-grid .gal-cap{text-align:center; font-size:14px; color:var(--mut)}
+
+.tw .g-strip .gal-list{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 20px 12px; margin:0 -20px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tw .g-strip .gal-list::-webkit-scrollbar{display:none}
+.tw .g-strip .gal{flex:0 0 65%; scroll-snap-align:start}
+.tw .g-strip .gal-art{aspect-ratio:4/3.4}
+
+.tw .g-pol .gal-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; padding:6px 2px}
+.tw .g-pol .gal{background:var(--sf); border:1px solid var(--ln); border-radius:6px; padding:7px 7px 9px; box-shadow:0 6px 16px rgba(0,0,0,.13); transform:rotate(-1.4deg)}
+.tw .g-pol .gal:nth-child(even){transform:rotate(1.6deg)}
+.tw .g-pol .gal-art{border-radius:3px}
+.tw .g-pol .gal-cap{font-family:Gaegu,Pretendard,sans-serif; font-weight:400; font-size:19px; text-align:center; margin-top:5px}
+
+.tw .g-col .gal-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.tw .g-col .gal:nth-child(1){grid-row:span 2}
+.tw .g-col .gal:nth-child(1) .gal-art{aspect-ratio:3/4.1}
+.tw .g-col .gal:nth-child(4){grid-column:1 / -1}
+.tw .g-col .gal:nth-child(4) .gal-art{aspect-ratio:16/6}
+
+/* ── 영업시간 · 오시는 길 ── */
+.tw .info-grid{display:grid; gap:12px}
+.tw .info-card{background:var(--bg); border:1px solid var(--ln); border-radius:var(--r); padding:20px 18px; min-width:0; animation:none}
+.tw .info-card h3{font-family:var(--df); font-weight:400; font-size:21px; margin-bottom:10px; letter-spacing:-.01em}
+.tw .hr-row{display:flex; justify-content:space-between; gap:12px; padding:6px 0; font-size:16px}
+.tw .hr-row dt{font-weight:700; color:var(--ink); flex:none}
+.tw .hr-row dd{color:var(--mut); text-align:right}
+.tw .i-note{font-size:14.5px; color:var(--mut); margin-top:8px; line-height:1.55}
+.tw .i-addr{font-size:16px; font-weight:700; line-height:1.5}
+.tw .map{margin-top:12px; border-radius:calc(var(--r) * .7); overflow:hidden; border:1px solid var(--ln); background:var(--sf2)}
+.tw .map svg{display:block; width:100%; height:auto}
+
+.tw .n-split .info-grid{grid-template-columns:1fr}
+@media (min-width:620px){
+  .tw .n-split .info-grid{grid-template-columns:1fr 1fr}
+  .tw .n-band .info-grid{grid-template-columns:1fr 1fr}
+  .tw .n-ticket .info-grid{grid-template-columns:1.04fr .96fr}
+}
+
+.tw .sec.info.n-band{background:var(--acc); color:var(--aci)}
+.tw .sec.info.n-band .sec-k,.tw .sec.info.n-band .sec-hd h2,.tw .sec.info.n-band .sec-d{color:var(--aci)}
+.tw .sec.info.n-band .sec-d{opacity:.88}
+.tw .n-band .info-card{background:rgba(255,255,255,.15); border-color:transparent; color:var(--aci)}
+.tw .n-band .info-card h3{color:var(--aci)}
+.tw .n-band .hr-row dt,.tw .n-band .hr-row dd{color:var(--aci)}
+.tw .n-band .hr-row dd{opacity:.92}
+.tw .n-band .hr-row + .hr-row{border-top:1px solid rgba(255,255,255,.22)}
+.tw .n-band .i-note,.tw .n-band .i-addr{color:var(--aci)}
+.tw .n-band .i-note{opacity:.9}
+.tw .n-band .map{background:rgba(0,0,0,.16); border-color:transparent}
+.tw .n-band .map svg{--map-bg:transparent; --map-road:rgba(255,255,255,.55); --map-block:rgba(255,255,255,.22); --map-park:rgba(255,255,255,.30); --map-pin:var(--aci); --map-pin-dot:var(--acc)}
+
+.tw .n-ticket .i-hours{background:var(--acc); color:var(--aci); border-color:transparent}
+.tw .n-ticket .i-hours h3,.tw .n-ticket .i-hours dt,.tw .n-ticket .i-hours dd{color:var(--aci)}
+.tw .n-ticket .i-hours dd{opacity:.94}
+.tw .n-ticket .i-hours .i-note{color:var(--aci); opacity:.9}
+.tw .n-ticket .hr-row{font-size:16.5px; padding:7px 0}
+.tw .n-ticket .hr-row dt{min-width:64px}
+.tw .n-ticket .hr-row dd{text-align:left; margin-left:auto}
+
+/* ── 문의하기 ── */
+.tw .cta-box{position:relative; overflow:hidden; background:var(--acc); color:var(--aci); border-radius:calc(var(--r) + 6px); padding:34px 20px 30px; text-align:center}
+.tw .cta-box::before,.tw .cta-box::after{content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.14); pointer-events:none}
+.tw .cta-box::before{width:190px; height:190px; top:-96px; right:-64px}
+.tw .cta-box::after{width:140px; height:140px; bottom:-76px; left:-44px}
+.tw .cta-k{position:relative; font-size:14px; font-weight:800; letter-spacing:.05em; opacity:.92; margin-bottom:6px}
+.tw .cta-box h2{position:relative; font-family:var(--df); font-weight:400; font-size:clamp(27px,7.6vw,36px); line-height:1.2; margin-bottom:8px; text-wrap:balance}
+.tw .cta-sub{position:relative; font-size:16px; opacity:.94; margin-bottom:16px; line-height:1.55}
+.tw .cta-tel{position:relative; display:inline-block; background:var(--sf); color:var(--acc); font-family:var(--df); font-weight:400; font-size:clamp(28px,8.4vw,38px); line-height:1.1; padding:12px 26px; border-radius:999px; letter-spacing:.01em; font-variant-numeric:tabular-nums}
+.tw .cta-note{position:relative; font-size:14.5px; margin-top:12px; opacity:.92; line-height:1.55}
+
+/* ── 견본 페이지 끝 ── */
+.tw .smp-ft{background:var(--sf); color:var(--mut); border-top:1px solid var(--ln); padding:26px 0 32px; font-size:14px}
+.tw .smp-ft .f-name{font-weight:800; color:var(--ink); font-size:15.5px; margin-bottom:2px}
+.tw .smp-ft .f-tel{font-family:var(--df); font-weight:400; font-size:22px; color:var(--acc); margin:2px 0 8px; font-variant-numeric:tabular-nums}
+.tw .smp-ft .f-note{font-size:13px; line-height:1.6}
+.tw .smp-ft .f-note b{font-weight:800; color:var(--ink)}
+
+@media (min-width:620px){
+  .tw .sec{padding:56px 0}
+  .tw .wrap{padding-left:28px; padding-right:28px}
+  .tw .hdr-in{padding:13px 28px}
+  .tw .g-strip .gal-list{padding-left:28px; padding-right:28px; margin-left:-28px; margin-right:-28px}
+}
+</style>
+</head>
+<body data-mode="home">
+
+<div id="app"></div>
+
+<div id="tplView" hidden>
+  <div class="vbar">
+    <a class="vback" id="vback" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="vbackLabel">견본</span></a>
+    <div class="vtitle"><b id="vTitle">홈페이지 견본</b><small id="vSub">견본 1 / 3</small></div>
+    <a class="vhome" href="#/">홈</a>
+  </div>
+  <div id="tplMount"></div>
+  <section class="studio" aria-label="영수 웹디자인 문의">
+    <div class="studio-in">
+      <p class="studio-k">영수 웹디자인 · 홈페이지 제작</p>
+      <p class="studio-line">이런 홈페이지가 필요하시면 <b>영수 웹디자인</b>에 문의하세요</p>
+      <a class="studio-tel" href="tel:+821083268232"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5c.8 0 1.4.5 1.7 1.2l1 2.6c.3.7.1 1.5-.5 2l-1 1c1 2.1 2.8 3.9 4.9 4.9l1-1c.5-.6 1.3-.8 2-.5l2.6 1c.7.3 1.2.9 1.2 1.7V19c0 1-.8 1.8-1.8 1.7C10.2 20 4 13.8 3.3 5.3 3.2 4.3 4 3.5 5 3.5h1.6z"/></svg>010-8326-8232</a>
+      <p class="studio-where">서울 구로구 고척동 · 가까운 지역은 찾아뵙고 상담합니다</p>
+    </div>
+  </section>
+  <nav class="vnav" id="vnav" aria-label="다른 견본"></nav>
+  <p class="vfoot">영수 웹디자인 · 서울 구로구 고척동 · 전화 010-8326-8232<br>이 견본에 나오는 상호·주소·전화번호는 모두 예시입니다.</p>
+</div>
+<script>
+/* ── 분야별 그림(장면 일러스트)과 아이콘(모티프) ───────────────────────
+   그림은 전부 inline SVG다. 견본마다 colors = [하늘, 주색, 보조색, 진한색, 밝은색]
+   다섯 가지를 바꿔 끼우므로 같은 가게 그림도 견본 색에 맞춰 달라진다. */
+
+const SCENES = {
+  /* 부동산: 아파트와 집, 매물 간판 */
+  re(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="322" cy="62" r="56" fill="${c.sec}" opacity=".22"/>
+      <circle cx="322" cy="62" r="36" fill="${c.sec}" opacity=".75"/>
+      <path d="M0 244 C70 226 128 236 196 242 C268 248 332 232 400 238 L400 300 L0 300 Z" fill="${c.sec}" opacity=".5"/>
+      <rect x="0" y="262" width="400" height="38" fill="${c.dark}" opacity=".08"/>
+      <rect x="238" y="72" width="78" height="190" rx="7" fill="${c.main}"/>
+      <rect x="238" y="72" width="78" height="16" rx="7" fill="${c.dark}" opacity=".25"/>
+      <g fill="${c.light}" opacity=".9">
+        <rect x="251" y="98" width="14" height="14" rx="3"/><rect x="275" y="98" width="14" height="14" rx="3"/>
+        <rect x="251" y="124" width="14" height="14" rx="3"/><rect x="275" y="124" width="14" height="14" rx="3"/>
+        <rect x="251" y="150" width="14" height="14" rx="3"/><rect x="275" y="150" width="14" height="14" rx="3"/>
+        <rect x="251" y="176" width="14" height="14" rx="3"/><rect x="275" y="176" width="14" height="14" rx="3"/>
+        <rect x="251" y="202" width="14" height="14" rx="3"/><rect x="275" y="202" width="14" height="14" rx="3"/>
+      </g>
+      <rect x="262" y="232" width="30" height="30" rx="3" fill="${c.light}" opacity=".75"/>
+      <rect x="146" y="104" width="16" height="32" rx="3" fill="${c.dark}" opacity=".5"/>
+      <path d="M46 152 L126 96 L206 152 Z" fill="${c.main}"/>
+      <path d="M46 152 L126 96 L126 152 Z" fill="${c.dark}" opacity=".16"/>
+      <rect x="64" y="150" width="124" height="104" rx="5" fill="${c.light}"/>
+      <rect x="64" y="150" width="124" height="10" fill="${c.sec}" opacity=".8"/>
+      <rect x="82" y="172" width="34" height="32" rx="4" fill="${c.sec}"/>
+      <path d="M99 172 V204 M82 188 H116" stroke="${c.light}" stroke-width="3"/>
+      <rect x="136" y="188" width="34" height="66" rx="4" fill="${c.main}"/>
+      <circle cx="164" cy="221" r="3" fill="${c.light}"/>
+      <rect x="26" y="230" width="8" height="36" rx="3" fill="${c.dark}"/>
+      <circle cx="30" cy="220" r="25" fill="${c.main}" opacity=".85"/>
+      <circle cx="19" cy="209" r="14" fill="${c.sec}" opacity=".55"/>
+      <rect x="300" y="198" width="6" height="70" rx="2" fill="${c.dark}"/>
+      <rect x="256" y="168" width="94" height="40" rx="8" fill="${c.sec}"/>
+      <rect x="269" y="180" width="46" height="6" rx="3" fill="${c.dark}" opacity=".65"/>
+      <rect x="269" y="191" width="66" height="5" rx="2.5" fill="${c.dark}" opacity=".4"/>
+    </svg>`;
+  },
+
+  /* 인테리어: 창가와 소파가 있는 거실 */
+  in(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <rect x="0" y="228" width="400" height="72" fill="${c.sec}" opacity=".55"/>
+      <rect x="0" y="228" width="400" height="6" fill="${c.dark}" opacity=".15"/>
+      <rect x="36" y="42" width="142" height="136" rx="10" fill="${c.light}"/>
+      <rect x="43" y="49" width="128" height="122" rx="5" fill="${c.main}" opacity=".8"/>
+      <circle cx="140" cy="86" r="18" fill="${c.sky}" opacity=".9"/>
+      <path d="M43 142 C70 122 96 134 120 128 C145 122 160 134 171 126 V171 H43 Z" fill="${c.dark}" opacity=".3"/>
+      <path d="M107 49 V171 M43 108 H171" stroke="${c.light}" stroke-width="5"/>
+      <rect x="222" y="50" width="70" height="88" rx="6" fill="${c.light}" stroke="${c.dark}" stroke-opacity=".2" stroke-width="3"/>
+      <circle cx="246" cy="86" r="15" fill="${c.main}" opacity=".7"/>
+      <path d="M232 122 L256 98 L280 118" stroke="${c.main}" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="316" y="62" width="58" height="8" rx="4" fill="${c.dark}" opacity=".55"/>
+      <rect x="324" y="34" width="12" height="26" rx="3" fill="${c.main}"/>
+      <rect x="342" y="40" width="10" height="20" rx="3" fill="${c.sec}"/>
+      <circle cx="364" cy="50" r="10" fill="${c.main}" opacity=".7"/>
+      <ellipse cx="150" cy="274" rx="126" ry="15" fill="${c.sec}" opacity=".6"/>
+      <rect x="286" y="148" width="6" height="112" rx="3" fill="${c.dark}" opacity=".75"/>
+      <path d="M262 112 H318 L308 150 H272 Z" fill="${c.sec}"/>
+      <ellipse cx="289" cy="260" rx="30" ry="7" fill="${c.dark}" opacity=".35"/>
+      <rect x="56" y="180" width="196" height="30" rx="12" fill="${c.dark}" opacity=".85"/>
+      <rect x="64" y="136" width="180" height="78" rx="20" fill="${c.main}"/>
+      <rect x="76" y="122" width="76" height="46" rx="14" fill="${c.light}" opacity=".85"/>
+      <rect x="160" y="122" width="76" height="46" rx="14" fill="${c.sec}" opacity=".9"/>
+      <rect x="56" y="188" width="22" height="62" rx="10" fill="${c.dark}" opacity=".85"/>
+      <rect x="230" y="188" width="22" height="62" rx="10" fill="${c.dark}" opacity=".85"/>
+      <rect x="80" y="248" width="10" height="16" rx="3" fill="${c.dark}" opacity=".7"/>
+      <rect x="218" y="248" width="10" height="16" rx="3" fill="${c.dark}" opacity=".7"/>
+      <g fill="${c.main}" opacity=".9">
+        <ellipse cx="352" cy="206" rx="11" ry="22" transform="rotate(-28 352 206)"/>
+        <ellipse cx="374" cy="206" rx="11" ry="24" transform="rotate(24 374 206)"/>
+        <ellipse cx="392" cy="216" rx="10" ry="20" transform="rotate(52 392 216)"/>
+      </g>
+      <rect x="352" y="222" width="32" height="34" rx="4" fill="${c.main}"/>
+    </svg>`;
+  },
+
+  /* 변호사: 기둥과 정의의 저울, 법서 */
+  law(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <path d="M92 300 V126 A108 108 0 0 1 308 126 V300 Z" fill="${c.sec}" opacity=".42"/>
+      <rect x="52" y="112" width="34" height="162" rx="4" fill="${c.main}" opacity=".9"/>
+      <rect x="42" y="98" width="54" height="16" rx="4" fill="${c.main}"/>
+      <rect x="42" y="270" width="54" height="16" rx="4" fill="${c.main}"/>
+      <rect x="314" y="112" width="34" height="162" rx="4" fill="${c.main}" opacity=".9"/>
+      <rect x="304" y="98" width="54" height="16" rx="4" fill="${c.main}"/>
+      <rect x="304" y="270" width="54" height="16" rx="4" fill="${c.main}"/>
+      <rect x="30" y="70" width="340" height="28" rx="6" fill="${c.main}"/>
+      <rect x="112" y="206" width="176" height="94" fill="${c.light}" opacity=".8"/>
+      <rect x="196" y="112" width="8" height="140" rx="4" fill="${c.dark}"/>
+      <rect x="140" y="130" width="120" height="8" rx="4" fill="${c.dark}"/>
+      <circle cx="200" cy="122" r="11" fill="${c.sec}"/>
+      <path d="M150 136 L128 190 M150 136 L172 190" stroke="${c.dark}" stroke-width="3.5"/>
+      <path d="M114 190 H186 A36 36 0 0 1 114 190 Z" fill="${c.sec}"/>
+      <path d="M250 136 L228 190 M250 136 L272 190" stroke="${c.dark}" stroke-width="3.5"/>
+      <path d="M214 190 H286 A36 36 0 0 1 214 190 Z" fill="${c.sec}"/>
+      <rect x="162" y="248" width="76" height="18" rx="6" fill="${c.dark}"/>
+      <rect x="64" y="238" width="88" height="18" rx="3" fill="${c.sec}"/>
+      <rect x="72" y="220" width="72" height="18" rx="3" fill="${c.light}"/>
+      <rect x="80" y="202" width="56" height="18" rx="3" fill="${c.main}"/>
+      <rect x="278" y="240" width="78" height="16" rx="3" fill="${c.sec}"/>
+      <rect x="286" y="224" width="62" height="16" rx="3" fill="${c.light}"/>
+    </svg>`;
+  },
+
+  /* 떡집: 시루에서 김이 오르는 떡 한 상 */
+  rice(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="146" r="120" fill="${c.sec}" opacity=".42"/>
+      <rect x="0" y="222" width="400" height="78" fill="${c.dark}" opacity=".16"/>
+      <ellipse cx="200" cy="220" rx="144" ry="34" fill="${c.light}"/>
+      <ellipse cx="200" cy="214" rx="144" ry="34" fill="${c.sec}" opacity=".55"/>
+      <rect x="104" y="166" width="64" height="44" rx="10" fill="${c.light}"/>
+      <rect x="104" y="166" width="64" height="16" rx="8" fill="${c.sec}" opacity=".55"/>
+      <circle cx="184" cy="182" r="24" fill="${c.main}"/>
+      <circle cx="232" cy="184" r="22" fill="${c.sec}"/>
+      <circle cx="272" cy="186" r="20" fill="${c.light}"/>
+      <circle cx="272" cy="186" r="20" fill="${c.main}" opacity=".28"/>
+      <ellipse cx="210" cy="152" rx="30" ry="14" fill="${c.main}" opacity=".85"/>
+      <ellipse cx="250" cy="158" rx="22" ry="10" fill="${c.sec}"/>
+      <ellipse cx="150" cy="158" rx="26" ry="12" fill="${c.sec}" opacity=".8"/>
+      <g fill="${c.dark}" opacity=".45"><circle cx="120" cy="160" r="3"/><circle cx="140" cy="156" r="3"/><circle cx="160" cy="160" r="3"/></g>
+      <rect x="296" y="176" width="62" height="54" rx="8" fill="${c.main}" opacity=".92"/>
+      <rect x="296" y="176" width="62" height="14" rx="7" fill="${c.light}" opacity=".6"/>
+      <rect x="322" y="176" width="10" height="54" fill="${c.light}" opacity=".75"/>
+      <rect x="296" y="199" width="62" height="8" fill="${c.light}" opacity=".6"/>
+      <g stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9">
+        <path d="M150 130 C138 114 162 104 150 86"/>
+        <path d="M204 122 C192 106 216 96 204 80"/>
+        <path d="M252 132 C240 116 264 106 252 88"/>
+      </g>
+      <path d="M62 216 C72 192 96 178 122 178 C104 194 88 208 80 224 Z" fill="${c.main}" opacity=".85"/>
+      <path d="M58 216 C60 190 76 170 98 162 C90 182 82 202 82 222 Z" fill="${c.dark}" opacity=".5"/>
+    </svg>`;
+  },
+
+  /* 동네 슈퍼: 차양과 진열창, 과일 상자 */
+  mart(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="330" cy="54" r="30" fill="${c.sec}" opacity=".8"/>
+      <rect x="44" y="88" width="312" height="198" rx="12" fill="${c.light}"/>
+      <rect x="44" y="88" width="312" height="46" rx="12" fill="${c.main}"/>
+      <rect x="44" y="118" width="312" height="16" fill="${c.main}"/>
+      <rect x="132" y="100" width="136" height="20" rx="10" fill="${c.light}" opacity=".92"/>
+      <rect x="36" y="130" width="328" height="44" rx="8" fill="${c.main}"/>
+      <g fill="${c.sec}">
+        <rect x="60" y="130" width="26" height="44"/><rect x="112" y="130" width="26" height="44"/>
+        <rect x="164" y="130" width="26" height="44"/><rect x="216" y="130" width="26" height="44"/>
+        <rect x="268" y="130" width="26" height="44"/><rect x="320" y="130" width="26" height="44"/>
+      </g>
+      <g>
+        <circle cx="64" cy="176" r="16" fill="${c.sec}"/><circle cx="96" cy="176" r="16" fill="${c.main}"/>
+        <circle cx="128" cy="176" r="16" fill="${c.sec}"/><circle cx="160" cy="176" r="16" fill="${c.main}"/>
+        <circle cx="192" cy="176" r="16" fill="${c.sec}"/><circle cx="224" cy="176" r="16" fill="${c.main}"/>
+        <circle cx="256" cy="176" r="16" fill="${c.sec}"/><circle cx="288" cy="176" r="16" fill="${c.main}"/>
+        <circle cx="320" cy="176" r="16" fill="${c.sec}"/><circle cx="348" cy="176" r="16" fill="${c.main}"/>
+      </g>
+      <rect x="70" y="206" width="150" height="62" rx="6" fill="${c.sky}" opacity=".85"/>
+      <rect x="70" y="230" width="150" height="5" fill="${c.dark}" opacity=".45"/>
+      <rect x="70" y="252" width="150" height="5" fill="${c.dark}" opacity=".45"/>
+      <circle cx="92" cy="222" r="9" fill="${c.sec}"/><circle cx="114" cy="222" r="9" fill="${c.main}"/><circle cx="136" cy="222" r="9" fill="${c.sec}"/>
+      <circle cx="92" cy="244" r="9" fill="${c.main}"/><circle cx="114" cy="244" r="9" fill="${c.sec}"/><circle cx="136" cy="244" r="9" fill="${c.main}"/>
+      <rect x="164" y="214" width="14" height="16" rx="3" fill="${c.main}"/><rect x="186" y="214" width="14" height="16" rx="3" fill="${c.sec}"/>
+      <rect x="164" y="236" width="14" height="16" rx="3" fill="${c.sec}"/><rect x="186" y="236" width="14" height="16" rx="3" fill="${c.main}"/>
+      <rect x="250" y="204" width="76" height="82" rx="6" fill="${c.main}" opacity=".88"/>
+      <rect x="262" y="216" width="52" height="46" rx="4" fill="${c.sky}" opacity=".85"/>
+      <circle cx="272" cy="252" r="3.5" fill="${c.light}"/>
+      <rect x="62" y="268" width="64" height="26" rx="5" fill="${c.sec}"/>
+      <circle cx="76" cy="264" r="9" fill="${c.main}"/><circle cx="94" cy="262" r="10" fill="${c.sec}"/><circle cx="112" cy="264" r="9" fill="${c.main}"/>
+      <rect x="138" y="268" width="64" height="26" rx="5" fill="${c.main}" opacity=".82"/>
+      <circle cx="152" cy="264" r="9" fill="${c.sec}"/><circle cx="170" cy="262" r="10" fill="${c.main}"/><circle cx="188" cy="264" r="9" fill="${c.sec}"/>
+      <path d="M28 60 Q200 96 372 60" stroke="${c.main}" stroke-width="3" fill="none"/>
+      <g fill="${c.sec}">
+        <polygon points="58,70 72,70 65,86"/><polygon points="112,79 126,79 119,95"/>
+        <polygon points="164,84 178,84 171,100"/><polygon points="218,85 232,85 225,101"/>
+        <polygon points="270,81 284,81 277,97"/><polygon points="322,73 336,73 329,89"/>
+      </g>
+      <g fill="${c.main}">
+        <polygon points="85,76 99,76 92,92"/><polygon points="138,83 152,83 145,99"/>
+        <polygon points="191,86 205,86 198,102"/><polygon points="244,84 258,84 251,100"/>
+        <polygon points="296,78 310,78 303,94"/>
+      </g>
+    </svg>`;
+  },
+
+  /* 미용실: 아치 거울과 살롱 의자, 가위 */
+  hair(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <path d="M120 300 V132 A80 80 0 0 1 280 132 V300 Z" fill="${c.sec}" opacity=".55"/>
+      <path d="M138 300 V136 A62 62 0 0 1 262 136 V300 Z" fill="${c.light}"/>
+      <path d="M150 300 V140 A50 50 0 0 1 250 140 V300 Z" fill="${c.sky}"/>
+      <path d="M170 184 C184 170 216 170 230 184" stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/>
+      <rect x="40" y="118" width="86" height="7" rx="3.5" fill="${c.dark}" opacity=".5"/>
+      <rect x="48" y="80" width="16" height="38" rx="5" fill="${c.main}"/>
+      <rect x="72" y="88" width="14" height="30" rx="5" fill="${c.sec}"/>
+      <circle cx="104" cy="98" r="12" fill="${c.main}" opacity=".7"/>
+      <rect x="40" y="148" width="86" height="7" rx="3.5" fill="${c.dark}" opacity=".5"/>
+      <rect x="52" y="122" width="14" height="26" rx="5" fill="${c.sec}"/>
+      <rect x="76" y="118" width="14" height="30" rx="5" fill="${c.main}"/>
+      <rect x="206" y="206" width="72" height="22" rx="11" fill="${c.main}"/>
+      <rect x="212" y="150" width="48" height="62" rx="22" fill="${c.main}"/>
+      <rect x="222" y="160" width="28" height="34" rx="12" fill="${c.light}" opacity=".35"/>
+      <rect x="232" y="226" width="8" height="50" rx="4" fill="${c.dark}" opacity=".75"/>
+      <rect x="206" y="274" width="60" height="8" rx="4" fill="${c.dark}" opacity=".75"/>
+      <circle cx="98" cy="240" r="26" fill="${c.sec}" opacity=".35"/>
+      <g fill="none" stroke="${c.dark}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+        <path d="M100 240 L200 194"/>
+        <path d="M100 240 L196 284"/>
+        <path d="M100 240 L64 224"/>
+        <path d="M100 240 L64 258"/>
+        <circle cx="50" cy="216" r="16" stroke-width="7"/>
+        <circle cx="50" cy="268" r="16" stroke-width="7"/>
+      </g>
+      <circle cx="100" cy="240" r="6" fill="${c.light}"/>
+      <g fill="${c.sec}">
+        <path d="M326 60 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6 z"/>
+        <path d="M352 132 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".8"/>
+        <path d="M60 46 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".75"/>
+      </g>
+    </svg>`;
+  },
+
+  /* 치과: 웃는 이와 반짝이 */
+  dental(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="152" r="132" fill="${c.sec}" opacity=".5"/>
+      <circle cx="200" cy="152" r="102" fill="${c.light}" opacity=".72"/>
+      <ellipse cx="200" cy="264" rx="118" ry="16" fill="${c.dark}" opacity=".14"/>
+      <path d="M200 84 C240 54 302 78 297 142 C293 192 268 236 246 244 C232 249 224 230 218 212 C212 188 200 182 200 182 C200 182 188 188 182 212 C176 230 168 249 154 244 C132 236 107 192 103 142 C98 78 160 54 200 84 Z" fill="${c.light}" stroke="${c.main}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M150 94 C170 80 196 82 200 98 C204 82 230 80 250 94" stroke="${c.main}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".35"/>
+      <path d="M170 132 C182 146 218 146 230 132" stroke="${c.main}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>
+      <g fill="${c.main}">
+        <path d="M322 62 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 z"/>
+        <path d="M82 96 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" opacity=".85"/>
+        <path d="M300 212 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".75"/>
+      </g>
+      <rect x="296" y="150" width="74" height="16" rx="8" fill="${c.sec}"/>
+      <rect x="300" y="140" width="12" height="12" rx="3" fill="${c.light}"/>
+      <rect x="318" y="140" width="12" height="12" rx="3" fill="${c.light}"/>
+      <rect x="336" y="140" width="12" height="12" rx="3" fill="${c.light}"/>
+    </svg>`;
+  },
+
+  /* 한식당: 김 오르는 뚝배기와 반찬 */
+  food(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="142" r="122" fill="${c.sec}" opacity=".4"/>
+      <rect x="0" y="238" width="400" height="62" fill="${c.dark}" opacity=".16"/>
+      <ellipse cx="200" cy="250" rx="118" ry="14" fill="${c.dark}" opacity=".2"/>
+      <path d="M92 152 H308 C308 210 266 246 200 246 C134 246 92 210 92 152 Z" fill="${c.main}"/>
+      <ellipse cx="200" cy="152" rx="108" ry="27" fill="${c.light}"/>
+      <ellipse cx="200" cy="152" rx="92" ry="20" fill="${c.sec}"/>
+      <ellipse cx="176" cy="146" rx="22" ry="8" fill="${c.light}" opacity=".75"/>
+      <ellipse cx="230" cy="157" rx="18" ry="6" fill="${c.main}" opacity=".45"/>
+      <path d="M116 190 H284" stroke="${c.light}" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+      <rect x="168" y="242" width="64" height="12" rx="5" fill="${c.dark}" opacity=".75"/>
+      <g stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".92">
+        <path d="M148 120 C134 102 158 90 146 72"/>
+        <path d="M200 112 C186 96 210 84 198 66"/>
+        <path d="M252 122 C238 104 262 92 250 74"/>
+      </g>
+      <circle cx="60" cy="212" r="27" fill="${c.light}"/><circle cx="60" cy="212" r="19" fill="${c.sec}"/>
+      <circle cx="342" cy="206" r="27" fill="${c.light}"/><circle cx="342" cy="206" r="19" fill="${c.main}" opacity=".85"/>
+      <circle cx="330" cy="254" r="20" fill="${c.light}"/><circle cx="330" cy="254" r="13" fill="${c.sec}"/>
+      <g transform="rotate(18 340 140)">
+        <rect x="322" y="92" width="8" height="118" rx="4" fill="${c.dark}"/>
+        <rect x="340" y="92" width="8" height="118" rx="4" fill="${c.dark}" opacity=".8"/>
+      </g>
+    </svg>`;
+  },
+
+  /* 학원: 칠판과 책, 연필, 학사모 */
+  acad(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="146" r="130" fill="${c.sec}" opacity=".42"/>
+      <rect x="34" y="50" width="198" height="116" rx="12" fill="${c.dark}" opacity=".9"/>
+      <rect x="34" y="50" width="198" height="116" rx="12" fill="none" stroke="${c.light}" stroke-width="5"/>
+      <g stroke="${c.light}" stroke-width="5" stroke-linecap="round" opacity=".85">
+        <path d="M58 82 H108 M58 104 H98 M126 84 l12 16 -12 16 M154 84 l12 16 -12 16 M58 126 H124"/>
+      </g>
+      <g transform="translate(254 70)">
+        <path d="M0 20 L48 0 L96 20 L48 40 Z" fill="${c.main}"/>
+        <path d="M20 30 V44 C20 52 76 52 76 44 V30 L48 42 Z" fill="${c.dark}" opacity=".8"/>
+        <rect x="90" y="22" width="5" height="26" rx="2" fill="${c.main}"/>
+        <circle cx="92" cy="50" r="6" fill="${c.sec}"/>
+      </g>
+      <rect x="66" y="244" width="128" height="22" rx="5" fill="${c.main}"/>
+      <rect x="78" y="222" width="112" height="22" rx="5" fill="${c.light}"/>
+      <rect x="90" y="200" width="94" height="22" rx="5" fill="${c.sec}"/>
+      <rect x="78" y="249" width="22" height="6" rx="3" fill="${c.light}" opacity=".7"/>
+      <g transform="rotate(-22 300 226)">
+        <rect x="212" y="212" width="150" height="30" rx="6" fill="${c.sec}"/>
+        <rect x="212" y="212" width="34" height="30" rx="6" fill="${c.main}"/>
+        <path d="M362 212 L392 227 L362 242 Z" fill="${c.dark}"/>
+        <path d="M376 221 L392 227 L376 233 Z" fill="${c.light}"/>
+      </g>
+      <g fill="${c.sec}">
+        <path d="M318 30 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6 z"/>
+        <path d="M44 190 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".8"/>
+      </g>
+    </svg>`;
+  },
+
+  /* 카페: 라테아트 커피 한 잔과 원두 */
+  cafe(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="142" r="128" fill="${c.sec}" opacity=".48"/>
+      <ellipse cx="200" cy="240" rx="136" ry="26" fill="${c.light}"/>
+      <ellipse cx="200" cy="236" rx="108" ry="18" fill="${c.sec}" opacity=".5"/>
+      <path d="M286 158 C334 158 338 214 280 216" stroke="${c.main}" stroke-width="22" fill="none" stroke-linecap="round"/>
+      <path d="M286 158 C334 158 338 214 280 216" stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
+      <path d="M114 138 H286 L270 226 C268 240 256 246 244 246 H158 C146 246 134 240 132 226 Z" fill="${c.light}"/>
+      <path d="M114 138 H286 L281 160 H119 Z" fill="${c.main}" opacity=".85"/>
+      <ellipse cx="200" cy="138" rx="86" ry="21" fill="${c.main}"/>
+      <ellipse cx="200" cy="138" rx="62" ry="14" fill="${c.light}" opacity=".9"/>
+      <path d="M200 130 C185 116 166 130 182 141 C189 146 197 140 200 135 C203 140 211 146 218 141 C234 130 215 116 200 130 Z" fill="${c.main}"/>
+      <g stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9">
+        <path d="M168 110 C156 94 178 84 166 66"/>
+        <path d="M222 106 C210 90 232 80 220 62"/>
+      </g>
+      <g fill="${c.dark}">
+        <ellipse cx="68" cy="232" rx="17" ry="11" transform="rotate(-24 68 232)"/>
+        <ellipse cx="338" cy="246" rx="16" ry="11" transform="rotate(18 338 246)"/>
+        <ellipse cx="322" cy="60" rx="14" ry="9" transform="rotate(-32 322 60)" opacity=".8"/>
+        <ellipse cx="70" cy="86" rx="14" ry="9" transform="rotate(24 70 86)" opacity=".8"/>
+      </g>
+      <g stroke="${c.light}" stroke-width="3" fill="none" opacity=".7">
+        <path d="M56 232 C66 228 76 236 82 230"/>
+        <path d="M330 248 C338 242 346 250 352 244"/>
+      </g>
+    </svg>`;
+  },
+
+  /* 꽃집: 포장한 꽃다발 */
+  flower(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="136" r="124" fill="${c.sec}" opacity=".42"/>
+      <g stroke="${c.dark}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75">
+        <path d="M200 282 C196 236 176 200 152 172"/>
+        <path d="M200 282 C206 220 232 190 262 168"/>
+        <path d="M200 282 C200 226 202 180 202 140"/>
+      </g>
+      <g fill="${c.main}">
+        <path d="M186 218 C160 204 142 208 130 218 C150 226 170 226 186 218 Z"/>
+        <path d="M214 226 C238 208 260 208 274 218 C254 228 234 230 214 226 Z"/>
+        <path d="M196 196 C172 186 160 170 158 154 C176 162 190 176 196 196 Z" opacity=".85"/>
+        <path d="M206 186 C226 172 240 158 244 142 C226 150 212 164 206 186 Z" opacity=".85"/>
+      </g>
+      <path d="M148 206 L252 206 L216 284 L184 284 Z" fill="${c.light}"/>
+      <path d="M148 206 L200 206 L184 284 Z" fill="${c.sec}" opacity=".5"/>
+      <path d="M148 206 L252 206" stroke="${c.main}" stroke-width="6" stroke-linecap="round"/>
+      <g transform="translate(150 150)"><g fill="${c.main}"><circle cx="0" cy="-26" r="17"/><circle cx="25" cy="-8" r="17"/><circle cx="15" cy="22" r="17"/><circle cx="-15" cy="22" r="17"/><circle cx="-25" cy="-8" r="17"/></g><circle cx="0" cy="0" r="15" fill="${c.sec}"/></g>
+      <g transform="translate(204 110)"><g fill="${c.sec}"><circle cx="0" cy="-28" r="18"/><circle cx="27" cy="-9" r="18"/><circle cx="17" cy="23" r="18"/><circle cx="-17" cy="23" r="18"/><circle cx="-27" cy="-9" r="18"/></g><circle cx="0" cy="0" r="16" fill="${c.main}"/></g>
+      <g transform="translate(262 154)"><g fill="${c.light}"><circle cx="0" cy="-24" r="16"/><circle cx="23" cy="-7" r="16"/><circle cx="14" cy="20" r="16"/><circle cx="-14" cy="20" r="16"/><circle cx="-23" cy="-7" r="16"/></g><circle cx="0" cy="0" r="14" fill="${c.main}"/></g>
+      <circle cx="112" cy="112" r="10" fill="${c.main}" opacity=".7"/>
+      <circle cx="292" cy="96" r="9" fill="${c.sec}"/>
+      <circle cx="318" cy="130" r="7" fill="${c.light}"/>
+      <circle cx="88" cy="166" r="6" fill="${c.sec}"/>
+    </svg>`;
+  },
+
+  /* 세탁소: 드럼 세탁기와 비눗방울, 셔츠 */
+  laundry(c){
+    return `<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="400" height="300" fill="${c.sky}"/>
+      <circle cx="200" cy="150" r="132" fill="${c.sec}" opacity=".45"/>
+      <rect x="96" y="56" width="208" height="216" rx="22" fill="${c.light}"/>
+      <rect x="96" y="56" width="208" height="42" rx="20" fill="${c.main}"/>
+      <circle cx="126" cy="77" r="8" fill="${c.light}"/>
+      <rect x="248" y="70" width="38" height="14" rx="7" fill="${c.light}" opacity=".85"/>
+      <circle cx="200" cy="174" r="66" fill="${c.sec}"/>
+      <circle cx="200" cy="174" r="52" fill="${c.main}"/>
+      <circle cx="200" cy="174" r="52" fill="${c.sky}" opacity=".3"/>
+      <path d="M166 190 C184 176 216 200 236 182" stroke="${c.light}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path d="M160 166 C176 156 190 162 200 156" stroke="${c.light}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>
+      <circle cx="200" cy="174" r="66" fill="none" stroke="${c.main}" stroke-width="8" opacity=".3"/>
+      <g fill="${c.light}" stroke="${c.main}" stroke-width="3">
+        <circle cx="60" cy="84" r="18"/><circle cx="86" cy="52" r="11"/><circle cx="330" cy="96" r="22"/><circle cx="354" cy="138" r="10"/><circle cx="50" cy="146" r="9"/>
+      </g>
+      <g fill="${c.light}" opacity=".75">
+        <circle cx="54" cy="78" r="4"/><circle cx="324" cy="88" r="5"/><circle cx="80" cy="48" r="4"/>
+      </g>
+      <g fill="${c.main}">
+        <path d="M336 196 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z"/>
+        <path d="M64 118 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity=".7"/>
+      </g>
+      <g transform="translate(6 4)">
+        <path d="M46 198 L66 186 L86 198 L108 210 L96 230 L84 224 V266 H48 V224 L36 230 L24 210 Z" fill="${c.light}" stroke="${c.main}" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+    </svg>`;
+  }
+};
+
+/* 작은 아이콘: 48x48, 선으로 그린다. 분야마다 4개씩. */
+const MOTIFS = {
+  re: [
+    '<path d="M7 23 L24 8 L41 23"/><path d="M11 20 V40 H37 V20"/><path d="M20 40 V29 H28 V40"/>',
+    '<circle cx="16" cy="24" r="8"/><path d="M24 24 H41"/><path d="M33 24 V32"/><path d="M41 24 V31"/>',
+    '<rect x="12" y="7" width="24" height="34" rx="2"/><path d="M18 14 H20 M28 14 H30 M18 21 H20 M28 21 H30 M18 28 H20 M28 28 H30"/><path d="M21 41 V33 H27 V41"/>',
+    '<path d="M24 42 C24 42 37 29 37 19 A13 13 0 1 0 11 19 C11 29 24 42 24 42 Z"/><circle cx="24" cy="19" r="4.5"/>'
+  ],
+  in: [
+    '<path d="M10 21 V16 A4 4 0 0 1 14 12 H34 A4 4 0 0 1 38 16 V21"/><rect x="6" y="21" width="36" height="14" rx="4"/><path d="M10 35 V41 M38 35 V41"/><path d="M24 21 V35"/>',
+    '<rect x="10" y="9" width="22" height="12" rx="2"/><path d="M32 15 H38 V24 H24 V29"/><rect x="20" y="29" width="8" height="14" rx="2"/>',
+    '<path d="M14 20 L20 8 H28 L34 20 Z"/><path d="M24 20 V38"/><path d="M14 41 H34"/>',
+    '<rect x="7" y="17" width="34" height="14" rx="2"/><path d="M14 17 V23 M21 17 V26 M28 17 V23 M35 17 V26"/>'
+  ],
+  law: [
+    '<path d="M24 7 V39"/><path d="M10 13 H38"/><path d="M10 13 L5 25 H15 Z"/><path d="M38 13 L33 25 H43 Z"/><path d="M16 42 H32"/>',
+    '<g transform="rotate(-45 24 24)"><rect x="14" y="12" width="20" height="10" rx="2"/><path d="M24 22 V40"/></g><path d="M8 40 H20"/>',
+    '<path d="M12 7 H28 L36 15 V41 H12 Z"/><path d="M28 7 V15 H36"/><path d="M18 24 H30 M18 31 H30"/>',
+    '<path d="M24 6 L38 11 V22 C38 32 31 38 24 42 C17 38 10 32 10 22 V11 Z"/><path d="M17 24 L22 29 L31 19"/>'
+  ],
+  rice: [
+    '<ellipse cx="18" cy="31" rx="9" ry="7"/><ellipse cx="30" cy="31" rx="9" ry="7"/><ellipse cx="24" cy="19" rx="9" ry="7"/>',
+    '<path d="M8 22 H40 V34 A6 6 0 0 1 34 40 H14 A6 6 0 0 1 8 34 Z"/><path d="M8 28 H40"/><path d="M16 15 C14 12 18 10 16 7 M24 15 C22 12 26 10 24 7 M32 15 C30 12 34 10 32 7"/>',
+    '<rect x="9" y="19" width="30" height="22" rx="3"/><path d="M9 27 H39"/><path d="M24 19 V41"/><path d="M24 19 C18 10 10 12 14 19 M24 19 C30 10 38 12 34 19"/>',
+    '<path d="M10 38 C10 22 22 10 38 10 C38 26 26 38 10 38 Z"/><path d="M10 38 L28 20"/>'
+  ],
+  mart: [
+    '<path d="M6 10 H11 L16 30 H36 L40 16 H14"/><circle cx="19" cy="38" r="3"/><circle cx="34" cy="38" r="3"/>',
+    '<path d="M8 18 H40 L36 40 H12 Z"/><path d="M17 18 C17 8 31 8 31 18"/><path d="M16 26 V33 M24 26 V33 M32 26 V33"/>',
+    '<path d="M24 14 C14 14 10 22 12 30 C14 38 20 41 24 39 C28 41 34 38 36 30 C38 22 34 14 24 14 Z"/><path d="M24 14 C24 9 27 6 31 6 C31 10 28 13 24 14 Z"/>',
+    '<path d="M8 18 L12 9 H36 L40 18 Z"/><path d="M8 18 V40 H40 V18"/><path d="M18 40 V28 H30 V40"/>'
+  ],
+  hair: [
+    '<circle cx="12" cy="34" r="5"/><circle cx="12" cy="15" r="5"/><path d="M16 31 L40 12 M16 18 L40 37"/>',
+    '<rect x="10" y="10" width="28" height="9" rx="3"/><path d="M14 19 V38 M20 19 V38 M26 19 V38 M32 19 V38"/>',
+    '<ellipse cx="24" cy="18" rx="12" ry="14"/><path d="M24 32 V43"/>',
+    '<path d="M24 6 C26 18 30 22 42 24 C30 26 26 30 24 42 C22 30 18 26 6 24 C18 22 22 18 24 6 Z"/>'
+  ],
+  dental: [
+    '<path d="M24 10 C16 5 8 10 9 20 C10 28 14 34 17 40 C19 43 21 38 22 32 C23 28 25 28 26 32 C27 38 29 43 31 40 C34 34 38 28 39 20 C40 10 32 5 24 10 Z"/>',
+    '<path d="M24 6 C26 18 30 22 42 24 C30 26 26 30 24 42 C22 30 18 26 6 24 C18 22 22 18 24 6 Z"/>',
+    '<path d="M24 6 L38 11 V22 C38 32 31 38 24 42 C17 38 10 32 10 22 V11 Z"/><path d="M17 24 L22 29 L31 19"/>',
+    '<path d="M8 24 C14 38 34 38 40 24"/><path d="M12 12 V17 M24 8 V14 M36 12 V17"/>'
+  ],
+  food: [
+    '<path d="M7 22 H41 C41 33 34 40 24 40 C14 40 7 33 7 22 Z"/><path d="M16 15 C14 12 18 10 16 6 M24 15 C22 12 26 10 24 6 M32 15 C30 12 34 10 32 6"/>',
+    '<path d="M15 6 C10 6 9 14 12 19 C13 21 15 22 16 22 V42"/><path d="M33 6 C37 6 38 14 35 19 C34 21 32 22 31 22 V42"/>',
+    '<path d="M10 38 C10 22 22 10 38 10 C38 26 26 38 10 38 Z"/><path d="M10 38 L28 20"/>',
+    '<path d="M9 22 H39 V32 A6 6 0 0 1 33 38 H15 A6 6 0 0 1 9 32 Z"/><path d="M5 22 H43"/><path d="M24 14 C22 11 26 9 24 6"/>'
+  ],
+  acad: [
+    '<path d="M24 13 C18 8 10 8 7 10 V38 C10 36 18 36 24 41 C30 36 38 36 41 38 V10 C38 8 30 8 24 13 Z"/><path d="M24 13 V41"/>',
+    '<path d="M9 39 L12 29 L32 9 L39 16 L19 36 Z"/><path d="M27 14 L34 21"/><path d="M12 29 L19 36"/>',
+    '<path d="M5 17 L24 8 L43 17 L24 26 Z"/><path d="M13 21 V30 C13 36 35 36 35 30 V21"/><path d="M40 19 V30"/>',
+    '<circle cx="24" cy="28" r="11"/><path d="M17 6 L21 18 M31 6 L27 18"/><path d="M24 23 L26 27 L30 28 L27 31 L28 35 L24 33 L20 35 L21 31 L18 28 L22 27 Z"/>'
+  ],
+  cafe: [
+    '<path d="M8 18 H34 V30 A7 7 0 0 1 27 37 H15 A7 7 0 0 1 8 30 Z"/><path d="M34 22 H39 A5 5 0 0 1 39 32 H34"/><path d="M15 12 C13 9 17 8 15 5 M24 12 C22 9 26 8 24 5"/>',
+    '<ellipse cx="24" cy="24" rx="12" ry="16" transform="rotate(28 24 24)"/><path d="M16 15 C24 20 22 28 32 33"/>',
+    '<path d="M6 28 C10 14 38 14 42 28 C36 26 32 30 28 30 C24 30 22 26 18 26 C14 26 12 30 6 28 Z"/><path d="M14 20 L18 26 M24 16 V24 M34 20 L30 26"/>',
+    '<path d="M9 22 H39 V38 H9 Z"/><path d="M9 22 C12 18 16 26 20 22 C24 18 28 26 32 22 C35 19 37 21 39 22"/><path d="M24 12 V18"/><path d="M24 10 C24 7 27 7 27 9"/>'
+  ],
+  flower: [
+    '<circle cx="24" cy="24" r="5"/><circle cx="24" cy="12" r="6"/><circle cx="35" cy="20" r="6"/><circle cx="31" cy="33" r="6"/><circle cx="17" cy="33" r="6"/><circle cx="13" cy="20" r="6"/>',
+    '<path d="M10 38 C10 22 22 10 38 10 C38 26 26 38 10 38 Z"/><path d="M10 38 L28 20"/>',
+    '<path d="M10 20 H32 V36 A4 4 0 0 1 28 40 H14 A4 4 0 0 1 10 36 Z"/><path d="M32 24 L41 16"/><path d="M12 20 C10 14 16 10 22 12"/><path d="M8 26 H34"/>',
+    '<path d="M24 40 C10 30 6 22 10 15 C14 9 21 10 24 16 C27 10 34 9 38 15 C42 22 38 30 24 40 Z"/>'
+  ],
+  laundry: [
+    '<rect x="8" y="6" width="32" height="36" rx="5"/><circle cx="24" cy="26" r="9"/><path d="M14 13 H16 M32 13 H34"/><path d="M19 26 C22 23 26 29 29 26"/>',
+    '<path d="M17 8 L24 12 L31 8 L40 15 L34 22 L30 19 V40 H18 V19 L14 22 L8 15 Z"/>',
+    '<circle cx="14" cy="30" r="7"/><circle cx="31" cy="18" r="9"/><circle cx="33" cy="35" r="5"/><path d="M27 13 A4 4 0 0 1 31 10"/>',
+    '<path d="M24 20 L6 34 H42 Z"/><path d="M24 20 V16 A4 4 0 1 1 28 12"/>'
+  ]
+};
+
+function motif(fieldId, i){
+  const arr = MOTIFS[fieldId] || MOTIFS.re;
+  const body = arr[((i % arr.length) + arr.length) % arr.length];
+  return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+}
+
+function mapSvg(){
+  return `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="340" height="150" fill="var(--map-bg,var(--sf2))"/>
+    <rect x="16" y="14" width="70" height="42" rx="6" fill="var(--map-block,#d7e3ee)"/>
+    <rect x="240" y="84" width="82" height="50" rx="6" fill="var(--map-park,#cfe3cf)"/>
+    <rect x="122" y="10" width="46" height="36" rx="6" fill="var(--map-block,#d7e3ee)"/>
+    <rect x="28" y="96" width="62" height="40" rx="6" fill="var(--map-block,#d7e3ee)"/>
+    <rect x="252" y="14" width="62" height="38" rx="6" fill="var(--map-block,#d7e3ee)"/>
+    <path d="M0 74 H340" stroke="var(--map-road,#ffffff)" stroke-width="14"/>
+    <path d="M196 0 V150" stroke="var(--map-road,#ffffff)" stroke-width="12"/>
+    <path d="M0 74 H340" stroke="var(--map-line,#c3ced9)" stroke-width="1.5" stroke-dasharray="10 8"/>
+    <path d="M196 0 V150" stroke="var(--map-line,#c3ced9)" stroke-width="1.5" stroke-dasharray="10 8"/>
+    <circle cx="196" cy="74" r="27" fill="var(--map-pin,#C2410C)" opacity=".18"/>
+    <path d="M196 60 C186 60 180 68 181 78 C182 89 196 102 196 102 C196 102 210 89 211 78 C212 68 206 60 196 60 Z" fill="var(--map-pin,#C2410C)"/>
+    <circle cx="196" cy="76" r="5.5" fill="var(--map-pin-dot,#ffffff)"/>
+  </svg>`;
+}
+</script>
+<script>
+/* ── 견본집 동작: 라우팅과 견본 그리기 ─────────────────────────────── */
+const FIELDS = [];
+function F(o){ FIELDS.push(o); }
+
+const FONTS = {
+  'Pretendard': "Pretendard, system-ui, sans-serif",
+  'Do Hyeon': "'Do Hyeon', 'Pretendard', sans-serif",
+  'Jua': "Jua, 'Pretendard', sans-serif",
+  'Black Han Sans': "'Black Han Sans', 'Pretendard', sans-serif",
+  'Hahmlet': "Hahmlet, 'Pretendard', serif",
+  'Hanna': "Hanna, 'Pretendard', sans-serif",
+  'Gaegu': "Gaegu, 'Pretendard', sans-serif",
+  'Nanum Brush Script': "'Nanum Brush Script', 'Pretendard', cursive",
+  'Kirang Haerang': "'Kirang Haerang', 'Pretendard', sans-serif"
+};
+
+const ICON_MONITOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 17v3.5"/></svg>';
+const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
+function hexLum(hex){
+  const h = hex.replace('#','');
+  const v = [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=> c<=0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4));
+  return 0.2126*v[0] + 0.7152*v[1] + 0.0722*v[2];
+}
+function contrastInk(bg){
+  const L = hexLum(bg);
+  const cWhite = 1.05/(L+0.05);
+  const cDark = (L+0.05)/(0.008+0.05);
+  return cDark >= cWhite ? '#141210' : '#FFFFFF';
+}
+function sceneSvg(fieldId, sc){
+  const c = { sky:sc[0], main:sc[1], sec:sc[2], dark:sc[3], light:sc[4] };
+  return SCENES[fieldId](c);
+}
+function skinStyle(t){
+  return [
+    `--bg:${t.bg}`, `--sf:${t.sf}`, `--sf2:${t.sf2}`, `--ink:${t.ink}`, `--mut:${t.mut}`,
+    `--acc:${t.acc}`, `--aci:${t.aci}`, `--acc2:${t.acc2}`, `--ac2i:${t.ac2i}`, `--ln:${t.ln}`,
+    `--h1:${t.hg1}`, `--h2:${t.hg2}`, `--hi:${t.hi}`, `--hm:${t.hm}`,
+    `--r:${t.r}px`, `--df:${FONTS[t.df] || FONTS['Do Hyeon']}`, `--bf:${FONTS[t.bf || 'Pretendard']}`
+  ].join(';');
+}
+
+/* ── 견본 홈페이지 조각들 ── */
+function headerHtml(f, t){
+  const navs = t.nav || ['가게 소개','메뉴','오시는 길'];
+  return `<header class="hdr ${t.hd==='acc' ? 'hd-acc' : ''}">
+    <div class="hdr-in">
+      <div class="logo"><span class="logo-mark" aria-hidden="true">${motif(f.id, t.mk || 0)}</span><span class="logo-name">${t.shop}</span></div>
+      <div class="nav">${navs.map(n=>`<span>${n}</span>`).join('')}</div>
+      <span class="hdr-tel">${t.phone}</span>
+    </div>
+  </header>`;
+}
+
+function heroHtml(f, t){
+  const hero = t.hero;
+  const bg = hero === 'full' ? `<div class="hero-bg" aria-hidden="true">${sceneSvg(f.id, t.sc)}</div>` : '';
+  const art = hero === 'full' ? '' : `<div class="hero-art">${sceneSvg(f.id, t.sc)}${t.badge ? `<span class="hero-badge">${t.badge}</span>` : ''}</div>`;
+  const cut = ['center','band','full','poster'].includes(hero)
+    ? `<svg class="cut" viewBox="0 0 1440 42" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C240 46 480 2 720 16 S1200 46 1440 18 V42 H0 Z" fill="var(--bg)"/></svg>` : '';
+  return `<section class="hero">
+    ${bg}
+    <div class="wrap hero-grid">
+      <div class="hero-in">
+        <p class="hero-kicker">${t.kicker}</p>
+        <h1 class="hero-title">${t.h1.replace(/\n/g, '<br>')}</h1>
+        <p class="hero-sub">${t.sub}</p>
+        <div class="hero-btns"><span class="btn">${t.ctas[0]}</span><span class="btn btn-ghost">${t.ctas[1]}</span></div>
+        <ul class="hero-chips">${t.chips.map(c=>`<li>${c}</li>`).join('')}</ul>
+      </div>
+      ${art}
+    </div>
+    ${cut}
+  </section>`;
+}
+
+function secHead(head, extraClass){
+  const [k, title, desc] = head;
+  return `<div class="sec-hd${extraClass ? ' ' + extraClass : ''}"><p class="sec-k">${k}</p><h2>${title}</h2>${desc ? `<p class="sec-d">${desc}</p>` : ''}</div>`;
+}
+
+function itemsHtml(f, t){
+  const lis = t.svc.map((it, i) =>
+    `<li class="item"><span class="item-ic" aria-hidden="true">${motif(f.id, (t.mk || 0) + i + 1)}</span><div class="item-body"><h3>${it[0]}</h3><p>${it[1]}</p></div><span class="item-meta">${it[2]}</span></li>`
+  ).join('');
+  return `<section class="sec items i-${t.items}">
+    <div class="wrap">
+      ${secHead(t.heads.svc)}
+      <ul class="item-list">${lis}</ul>
+    </div>
+  </section>`;
+}
+
+function whyHtml(f, t){
+  const lis = t.why.map((it, i) =>
+    `<li class="why-item"><span class="why-n" aria-hidden="true">0${i+1}</span><div><h3>${it[0]}</h3><p>${it[1]}</p></div></li>`
+  ).join('');
+  return `<section class="sec why w-${t.whyL}">
+    <div class="wrap">
+      ${secHead(t.heads.why)}
+      <ul class="why-list">${lis}</ul>
+    </div>
+  </section>`;
+}
+
+function videoHtml(f, t){
+  if (!t.vid) return '';
+  const v = t.vid;
+  const key = v.poster.replace(/^poster-/, '').replace(/\.jpg$/, '');
+  return `<section class="sec video">
+    <div class="wrap">
+      ${secHead(['홍보 영상', v.title, v.desc])}
+      <div class="vid-frame">
+        <video class="vid-el" controls playsinline muted loop preload="none" poster="${v.poster}" width="1280" height="720" data-key="${key}">
+          이 브라우저에서는 동영상을 재생할 수 없습니다.
+        </video>
+        <button type="button" class="vid-play" data-key="${key}"><span class="vid-play-ic" aria-hidden="true">▶</span>홍보 영상 재생</button>
+      </div>
+      <p class="vid-cap"><span class="vid-dot" aria-hidden="true"></span><span>${v.cap}</span></p>
+    </div>
+  </section>`;
+}
+
+function galleryHtml(f, t){
+  const tiles = t.gal.map((cap, i) => {
+    const bg = t.gc[i % t.gc.length];
+    const ink = contrastInk(bg);
+    const m = motif(f.id, (t.mk || 0) + i);
+    return `<li class="gal">
+      <div class="gal-art" style="background:radial-gradient(circle at 84% 12%, rgba(255,255,255,.30), transparent 46%), ${bg};color:${ink}">
+        <svg class="gal-deco" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="84" cy="16" r="30" fill="${ink}" fill-opacity=".10"/>
+          <circle cx="12" cy="90" r="24" fill="none" stroke="${ink}" stroke-opacity=".22" stroke-width="1.4"/>
+          <path d="M0 100 L100 0" stroke="${ink}" stroke-opacity=".10" stroke-width="1.2"/>
+        </svg>
+        <span class="gal-ic">${m}</span>
+      </div>
+      <span class="gal-cap">${cap}</span>
+    </li>`;
+  }).join('');
+  return `<section class="sec gallery g-${t.galL}">
+    <div class="wrap">
+      ${secHead(t.heads.gal)}
+      <ul class="gal-list">${tiles}</ul>
+    </div>
+  </section>`;
+}
+
+function infoHtml(f, t){
+  const hrs = t.hrs.map(([d, v]) => `<div class="hr-row"><dt>${d}</dt><dd>${v}</dd></div>`).join('');
+  return `<section class="sec info n-${t.info}">
+    <div class="wrap">
+      ${secHead(t.heads.info)}
+      <div class="info-grid">
+        <div class="info-card i-hours">
+          <h3>영업시간</h3>
+          <dl>${hrs}</dl>
+          <p class="i-note">${t.note}</p>
+        </div>
+        <div class="info-card i-place">
+          <h3>오시는 길</h3>
+          <p class="i-addr">${t.addr}</p>
+          ${t.landmark ? `<p class="i-note">${t.landmark}</p>` : ''}
+          <div class="map" aria-hidden="true">${mapSvg()}</div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function ctaHtml(f, t){
+  const [k, title, sub, note] = t.cta;
+  return `<section class="sec cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <p class="cta-k">${k}</p>
+        <h2>${title}</h2>
+        <p class="cta-sub">${sub}</p>
+        <span class="cta-tel">${t.phone}</span>
+        <p class="cta-note">${note}</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function smpFootHtml(f, t){
+  return `<footer class="smp-ft">
+    <div class="wrap">
+      <p class="f-name">${t.shop} · ${t.addr}</p>
+      <p class="f-tel">${t.phone}</p>
+      <p class="f-note"><b>예시 견본</b> · 이 페이지는 영수 웹디자인이 만든 홈페이지 견본입니다. 상호·주소·전화번호는 모두 가상입니다.</p>
+    </div>
+  </footer>`;
+}
+
+function templateHtml(f, t){
+  const cls = ['tw', 'h-' + t.hero, 'i-' + t.items, 'w-' + t.whyL, 'g-' + t.galL, 'n-' + t.info].join(' ');
+  return `<article class="${cls}" style="${skinStyle(t)}">
+    ${headerHtml(f, t)}
+    ${heroHtml(f, t)}
+    ${itemsHtml(f, t)}
+    ${whyHtml(f, t)}
+    ${videoHtml(f, t)}
+    ${galleryHtml(f, t)}
+    ${infoHtml(f, t)}
+    ${ctaHtml(f, t)}
+    ${smpFootHtml(f, t)}
+  </article>`;
+}
+
+/* ── 미리보기(모의 화면) ── */
+function mockHtml(f, t){
+  const style = `--mb:${t.bg};--ms:${t.sf};--mln:${t.ln};--mi:${t.ink};--ma:${t.acc};--mai:${t.aci};--mh1:${t.hg1};--mh2:${t.hg2};--mhi:${t.hi};--mdf:${FONTS[t.df] || FONTS['Do Hyeon']}`;
+  const hdCls = t.hd === 'acc' ? 'mk-hd hd-acc' : 'mk-hd';
+  const heroTitle = t.mkTitle || t.h1.replace(/\n/g, ' ');
+  return `<div class="mock m-${t.hero}" style="${style}" aria-hidden="true">
+    <div class="${hdCls}"><span class="mk-lm">${motif(f.id, t.mk || 0)}</span><span class="mk-nm">${t.shop}</span><span class="mk-tel">${t.phone}</span></div>
+    <div class="mk-hero">
+      <div class="mk-tx"><b>${heroTitle}</b><i class="l1"></i><i class="l2"></i><span class="mk-b"></span></div>
+      <div class="mk-art">${sceneSvg(f.id, t.sc)}</div>
+    </div>
+    <div class="mk-row"><i></i><i></i><i></i></div>
+  </div>`;
+}
+
+function homeThumb(f){
+  const t0 = f.templates[0], t1 = f.templates[1], t2 = f.templates[2];
+  return `<div class="hthumb" style="background:linear-gradient(120deg, ${t0.acc} 0%, ${t1.acc} 50%, ${t2.acc} 100%)">
+    <div class="hthumb-art">${sceneSvg(f.id, t0.sc)}</div>
+    <span class="hthumb-dots"><i style="background:${t0.acc2}"></i><i style="background:${t1.acc2}"></i><i style="background:${t2.acc2}"></i></span>
+  </div>`;
+}
+
+/* ── 화면 그리기 ── */
+const app = document.getElementById('app');
+const tplView = document.getElementById('tplView');
+const tplMount = document.getElementById('tplMount');
+
+function showApp(){
+  tplView.hidden = true;
+  app.hidden = false;
+  document.body.dataset.mode = 'home';
+  document.title = '영수 웹디자인 · 홈페이지 견본';
+}
+
+function renderHome(){
+  showApp();
+  const cards = FIELDS.map(f => `<a class="fcard" href="#/f/${f.id}">
+      ${homeThumb(f)}
+      <div class="frow"><span class="femoji" aria-hidden="true">${f.emoji}</span><h2 class="fname">${f.name}</h2></div>
+      <p class="fcount"><b>견본 3개</b>${f.templates.map(t=>t.short).join(' · ')}</p>
+    </a>`).join('');
+  app.innerHTML = `<div class="wrap">
+    <header class="vhead">
+      <div class="brand"><span class="brand-mark">${ICON_MONITOR}</span>영수 웹디자인</div>
+      <div class="ribbon" aria-hidden="true">${FIELDS.map(f => `<i style="background:${f.templates[1].acc}"></i>`).join('')}</div>
+      <h1 class="vtitle">홈페이지 견본</h1>
+      <p class="vsub">분야 <b>12가지</b>, 스타일 <b>36가지</b>.<br>손님께 보여주실 분야를 고르고, 마음에 드는 견본을 눌러 보세요.</p>
+    </header>
+    <div class="fgrid">${cards}</div>
+  </div>
+  <p class="vfoot">영수 웹디자인 · 서울 구로구 고척동 · 010-8326-8232<br>모든 견본에 나오는 상호·주소·전화번호는 예시입니다.</p>`;
+  window.scrollTo(0, 0);
+}
+
+function renderField(f){
+  showApp();
+  const cards = f.templates.map((t, i) => `<a class="tcard" href="#/t/${f.id}/${i}">
+      ${mockHtml(f, t)}
+      <div class="tcard-body">
+        <span class="tnum">견본 ${i + 1} · ${t.short}</span>
+        <h2 class="tname">${t.name}</h2>
+        <p class="tdesc">${t.desc}</p>
+        ${t.vid ? `<span class="tvid">홍보 영상 포함</span>` : ''}
+        <span class="tgo">홈페이지 구경하기 ${ICON_ARROW}</span>
+      </div>
+    </a>`).join('');
+  app.innerHTML = `<div class="wrap">
+    <div class="fbar"><a class="back" href="#/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>전체 분야</span></a><span class="fbar-t">홈페이지 견본</span></div>
+    <header class="fhead">
+      <div class="fhead-top"><span class="fhead-emoji" aria-hidden="true">${f.emoji}</span><h1>${f.name}</h1></div>
+      <p class="fdesc">${f.desc}</p>
+      <div class="fswatch" aria-hidden="true">${f.templates.map(t => `<i style="background:linear-gradient(90deg, ${t.acc}, ${t.acc2})"></i>`).join('')}</div>
+      <p class="fpill">견본 3가지 · 마음에 드는 스타일을 눌러 보세요</p>
+    </header>
+    <div class="tcards">${cards}</div>
+    <p class="fhint">견본에 나오는 상호·주소·전화번호는 모두 예시입니다.</p>
+  </div>`;
+  window.scrollTo(0, 0);
+}
+
+function renderTemplateView(f, i){
+  const t = f.templates[i];
+  app.hidden = true;
+  app.innerHTML = '';
+  tplView.hidden = false;
+  document.body.dataset.mode = 'tpl';
+  tplMount.innerHTML = templateHtml(f, t);
+  document.getElementById('vback').href = '#/f/' + f.id;
+  document.getElementById('vbackLabel').textContent = f.name + ' 견본';
+  document.getElementById('vTitle').textContent = t.name;
+  document.getElementById('vSub').textContent = '견본 ' + (i + 1) + ' / 3 · ' + f.name;
+  document.getElementById('vnav').innerHTML = `<h3>${f.name} 다른 스타일</h3>
+    <div class="vnav-row">
+      ${f.templates.map((x, j) => `<a class="vpill${j === i ? ' on' : ''}" href="#/t/${f.id}/${j}"><i style="background:${x.acc2}"></i>${j + 1}. ${x.short}</a>`).join('')}
+      <a class="vpill" href="#/f/${f.id}">분야 견본 목록</a>
+      <a class="vpill" href="#/">전체 분야</a>
+    </div>`;
+  document.title = t.name + ' · ' + f.name + ' | 영수 웹디자인 견본';
+  window.scrollTo(0, 0);
+}
+
+function route(){
+  const raw = (location.hash || '#/').replace(/^#\/?/, '');
+  const parts = raw.split('/').filter(Boolean);
+  if (parts[0] === 't' && parts[1] && parts[2] !== undefined){
+    const f = FIELDS.find(x => x.id === parts[1]);
+    const i = parseInt(parts[2], 10);
+    if (f && i >= 0 && i < f.templates.length){ renderTemplateView(f, i); return; }
+  }
+  if (parts[0] === 'f' && parts[1]){
+    const f = FIELDS.find(x => x.id === parts[1]);
+    if (f){ renderField(f); return; }
+  }
+  renderHome();
+}
+
+window.addEventListener('hashchange', route);
+
+/* 홍보 영상: 평소에는 포스터 그림만 두고, '재생'을 누를 때 영상 데이터(vid-data-*.js)를
+   그 자리에서 불러와 <video>에 꽂는다. (mini-app은 mp4 파일을 폴더에 담지 않아
+   JS 파일 안에 data 주소로 넣어 두었다.) */
+document.addEventListener('click', function(e){
+  const btn = e.target && e.target.closest ? e.target.closest('.vid-play') : null;
+  if (!btn) return;
+  const frame = btn.closest('.vid-frame');
+  const video = frame ? frame.querySelector('video') : null;
+  if (!video) return;
+  const key = btn.getAttribute('data-key');
+  const start = function(){
+    const uri = window.GALLERY_VIDEOS && window.GALLERY_VIDEOS[key];
+    if (!uri){ btn.disabled = false; btn.textContent = '영상 파일을 불러오지 못했습니다'; return; }
+    video.src = uri;
+    btn.parentNode && btn.parentNode.removeChild(btn);
+    try { video.load(); } catch(err){}
+    const p = video.play();
+    if (p && p.catch) p.catch(function(){});
+  };
+  if (window.GALLERY_VIDEOS && window.GALLERY_VIDEOS[key]){ start(); return; }
+  btn.disabled = true;
+  btn.textContent = '영상 불러오는 중…';
+  const s = document.createElement('script');
+  s.src = 'vid-data-' + key + '.js';
+  s.onload = start;
+  s.onerror = function(){ btn.disabled = false; btn.textContent = '영상 파일을 불러오지 못했습니다'; };
+  document.head.appendChild(s);
+});
+
+function init(){
+  route();
+}
+</script>
+<script>
+/* ── 1. 부동산 ─────────────────────────────────────────────────────── */
+F({
+  id: 're', emoji: '🏠', name: '부동산',
+  desc: '아파트·상가 매매부터 전세·월세 상담까지, 동네 공인중개사의 하루를 그대로 담았습니다.',
+  templates: [
+    {
+      short: '신뢰형', name: '신뢰형 · 깔끔한 블루·화이트',
+      desc: '파란색과 흰색으로 단정하게. 매물과 상담 안내가 한눈에 들어오는 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'mosaic', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#F5F8FF', sf: '#FFFFFF', sf2: '#E7EEFF', ink: '#0B1B3F', mut: '#47577A',
+      acc: '#1D4ED8', aci: '#FFFFFF', acc2: '#93C5FD', ac2i: '#0B1B3F', ln: '#D6E0F5',
+      hg1: '#EAF2FF', hg2: '#C7DBFF', hi: '#0B1B3F', hm: '#3B4E78', r: 18,
+      gc: ['#1D4ED8', '#93C5FD', '#0EA5E9', '#DBEAFE', '#60A5FA'],
+      sc: ['#DCE9FF', '#1D4ED8', '#93C5FD', '#0B1B3F', '#FFFFFF'],
+      shop: '행복부동산', phone: '032-000-0001', nav: ['매물 안내', '상담 신청', '오시는 길'],
+      kicker: '부평 20년 · 공인중개사사무소',
+      h1: '내 집 찾기의\n첫걸음',
+      sub: '부평 아파트부터 상가·원룸까지, 시세를 꿰고 있는 대표가 직접 상담합니다.',
+      ctas: ['매물 보기', '전화 상담'], chips: ['아파트 매매', '전세·월세', '상가·사무실'], badge: '상담 무료',
+      heads: {
+        svc: ['주요 업무', '이런 도움을 드립니다', '매매부터 이사·입주까지 한 곳에서 해결하세요.'],
+        why: ['왜 행복부동산인가요', '믿을 수 있는 이유 세 가지', ''],
+        gal: ['둘러보기', '요즘 인기 있는 매물', ''],
+        info: ['매장 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['아파트 매매', '실거래가와 시세를 꼼꼼히 비교해 드립니다.', '시세 상담'],
+        ['전세·월세', '계약 조건을 꼼꼼히 확인하고 안전하게 진행합니다.', '대출 안내'],
+        ['상가·사무실', '임대료와 권리금, 상권 입지를 함께 봅니다.', '입지 분석'],
+        ['이사·입주 도우미', '잔금일부터 입주 청소까지 일정을 챙겨 드립니다.', '일정 관리']
+      ],
+      why: [
+        ['20년 부평 토박이', '부평·산곡·청천동 시세를 매일 확인합니다.'],
+        ['대표가 직접 상담', '전화를 돌리지 않고 처음부터 끝까지 대표가 응대합니다.'],
+        ['계약 후에도 챙겨요', '잔금·대출·입주 일정을 놓치지 않게 알려 드립니다.']
+      ],
+      gal: ['신축 아파트 단지', '채광 좋은 거실', '학군 좋은 주변 환경', '깔끔한 상가 점포', '아늑한 원룸'],
+      hrs: [['평일', '09:00 – 19:00'], ['토요일', '09:00 – 18:00'], ['일·공휴일', '예약 상담']],
+      note: '점심시간에도 카톡 상담 가능합니다.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평역 1번 출구에서 도보 5분',
+      cta: ['상담 안내', '편하게 전화 주세요', '어떤 집을 찾고 계신지 말씀해 주시면 딱 맞는 매물을 골라 드립니다.', '대표가 직접 받습니다 · 무료 상담']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 크림·초록',
+      desc: '크림색 바탕에 초록 포인트. 동네 정서가 느껴지는 포근한 스타일입니다.',
+      hero: 'center', items: 'tiles', whyL: 'cards', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#FBF7EF', sf: '#FFFFFF', sf2: '#F1EBDD', ink: '#2B2A20', mut: '#5F5B47',
+      acc: '#2F7D4F', aci: '#FFFFFF', acc2: '#F3D9A4', ac2i: '#2B2A20', ln: '#E5DCC8',
+      hg1: '#F4ECD9', hg2: '#E7F0DA', hi: '#2B2A20', hm: '#55543E', r: 26,
+      gc: ['#2F7D4F', '#A7C957', '#E9C46A', '#F4E4C1'],
+      sc: ['#F4ECD9', '#2F7D4F', '#F3D9A4', '#3E3A28', '#FFFFFF'],
+      shop: '채움공인중개사', phone: '032-000-0002', nav: ['매물', '이야기', '오시는 길'],
+      kicker: '우리 동네 집, 정답게 소개합니다',
+      h1: '동네를 아는 집이\n좋은 집을 찾아요',
+      sub: '초등학교 앞, 시장 끝, 골목마다 어떤 집이 좋은지 알고 있습니다. 천천히 같이 골라요.',
+      ctas: ['우리 동네 매물', '이야기 나누기'], chips: ['빌라·주택', '원룸·투룸', '상가'], badge: '동네 전문',
+      heads: {
+        svc: ['추천 매물', '이런 매물을 준비했습니다', '가족 구성과 생활 방식에 맞춰 소개해 드립니다.'],
+        why: ['채움의 약속', '세 가지 약속', ''],
+        gal: ['동네 풍경', '살고 싶어지는 우리 동네', ''],
+        info: ['오시는 길', '차 한 잔하고 가세요', '']
+      },
+      svc: [
+        ['아늑한 빌라', '학교와 시장이 가까운 조용한 동네 빌라입니다.', '추천'],
+        ['채광 좋은 주택', '마당이 있는 단독주택부터 단정한 다세대까지.', '방문 상담'],
+        ['원룸·투룸', '처음 독립하는 분도 계약까지 편하게 도와드려요.', '풀옵션'],
+        ['상가·점포', '동네 상권에 맞는 자리를 함께 찾아드려요.', '상권 안내']
+      ],
+      why: [
+        ['천천히, 충분히', '급하게 결정하시지 않도록 여러 곳을 같이 돌아봅니다.'],
+        ['투명한 조건', '숨은 비용 없이 계약 조건을 모두 설명해 드립니다.'],
+        ['이웃처럼 오래', '계약 후에도 살다가 궁금한 점은 편하게 물어보세요.']
+      ],
+      gal: ['봄비 온 뒤 마당', '해가 잘 드는 거실', '걸어서 등교', '주말 시장 골목'],
+      hrs: [['평일', '09:00 – 19:00'], ['토요일', '10:00 – 17:00'], ['일요일', '휴무']],
+      note: '예약하시면 방문 시간을 비워 둡니다.',
+      addr: '인천 부평구 시장로 00, 2층 (예시)', landmark: '부평시장역 2번 출구 앞',
+      cta: ['충분히 상담받으세요', '집은 사는 사람의 생활에 맞아야 하니까요', '궁금한 점을 편하게 여쭤보세요.', '상담은 언제나 무료입니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 네이비·골드',
+      desc: '짙은 네이비와 골드, 명조 제목으로 차분하게. 프리미엄 상담에 어울리는 다크형입니다.',
+      hero: 'full', items: 'rows', whyL: 'quote', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#0B1120', sf: '#141C30', sf2: '#1D2740', ink: '#F1F4FA', mut: '#B4BFD6',
+      acc: '#E7C873', aci: '#1A1505', acc2: '#2A3552', ac2i: '#F1F4FA', ln: '#2A3552',
+      hg1: '#101A33', hg2: '#0B1120', hi: '#F1F4FA', hm: '#C1CBE0', r: 8,
+      gc: ['#1B2A4A', '#E7C873', '#2E3F66', '#0F1A30'],
+      sc: ['#0F1A33', '#E7C873', '#2E3F66', '#060B16', '#F1F4FA'],
+      shop: '프라임 공인중개사', phone: '032-000-0003', nav: ['매물', '프리미엄 서비스', '상담'],
+      kicker: '부평 프리미엄 주거 상담',
+      h1: '가치 있는 집,\n제대로 된 안내',
+      sub: '거래 구조와 권리 분석을 바탕으로, 소중한 자산을 지키는 선택을 돕습니다.',
+      ctas: ['프리미엄 상담', '자산 진단'], chips: ['아파트', '상가·오피스', '자산 관리'], badge: '예약제 상담',
+      heads: {
+        svc: ['프리미엄 서비스', '선택받는 이유 있는 서비스', ''],
+        why: ['철학', '세 가지 원칙', ''],
+        gal: ['공간', '엄선한 공간', ''],
+        info: ['방문 안내', '예약제 상담', '']
+      },
+      svc: [
+        ['아파트 전문 중개', '단지별 시세와 거래 흐름을 데이터로 분석합니다.', '시세 분석'],
+        ['상가·오피스', '임대 수익과 상권 변화를 함께 검토합니다.', '수익 분석'],
+        ['권리·세무 자문', '등기, 대출, 세금 이슈를 전문가와 함께 확인합니다.', '협력 네트워크'],
+        ['자산 이전 컨설팅', '매각과 재투자 시점을 차분히 제안합니다.', '1:1 컨설팅']
+      ],
+      why: [
+        ['정확하게', '감이 아니라 자료와 현장 확인으로 말씀드립니다.'],
+        ['조용하게', '자산 정보는 철저하게 비밀로 관리합니다.'],
+        ['끝까지', '계약 이후의 일정까지 책임지고 챙깁니다.']
+      ],
+      gal: ['한강 조망 거실', '단정한 다이닝', '채광 좋은 서재', '도심 속 테라스'],
+      hrs: [['평일', '10:00 – 20:00'], ['토요일', '10:00 – 16:00'], ['그 외', '예약 상담']],
+      note: '모든 상담은 예약제로 진행합니다.',
+      addr: '인천 부평구 길주로 00, 프라임빌딩 7층 (예시)', landmark: '부평구청역 3번 출구 앞',
+      cta: ['프라이빗 상담', '조용하고 충분한 상담을 약속합니다', '편안한 분위기에서 하나씩 짚어 드립니다.', '방문 전 전화로 예약해 주세요']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 2. 인테리어 ───────────────────────────────────────────────────── */
+F({
+  id: 'in', emoji: '🛋️', name: '인테리어',
+  desc: '낡은 집이 새로워지는 과정을 사진과 함께 보여 주는 인테리어·리모델링 홈페이지입니다.',
+  templates: [
+    {
+      short: '모던형', name: '모던 화이트형 · 민트·그레이',
+      desc: '흰 바탕에 민트색 포인트. 시공 분야와 과정을 정갈하게 정리한 기본형입니다.',
+      hero: 'split', items: 'rows', whyL: 'checks', galL: 'grid', info: 'band', hd: 'plain', mk: 1, df: 'Do Hyeon',
+      bg: '#F6F8F7', sf: '#FFFFFF', sf2: '#E8F1EE', ink: '#17211E', mut: '#4C5F59',
+      acc: '#0F766E', aci: '#FFFFFF', acc2: '#99F6E4', ac2i: '#17211E', ln: '#D8E3DF',
+      hg1: '#FFFFFF', hg2: '#DDEFE9', hi: '#17211E', hm: '#4C5F59', r: 16,
+      gc: ['#0F766E', '#99F6E4', '#64748B', '#CCFBF1'],
+      sc: ['#DDEFE9', '#0F766E', '#99F6E4', '#334155', '#FFFFFF'],
+      shop: '오늘인테리어', phone: '032-000-0004', nav: ['시공 사례', '서비스', '상담 문의'],
+      kicker: '부평 아파트·상가 리모델링',
+      h1: '오래된 집을\n오늘의 집으로',
+      sub: '설계부터 시공, 정리까지 한 팀이 맡습니다. 상담에서 준공까지 평균 4주면 충분합니다.',
+      ctas: ['견적 상담', '시공 사례'], chips: ['아파트 전체 리모델링', '주방·욕실', '상가 인테리어'], badge: 'A/S 2년',
+      heads: {
+        svc: ['서비스', '이런 공사를 합니다', '작은 부분 시공부터 집 전체 리모델링까지.'],
+        why: ['왜 오늘인테리어', '이렇게 일합니다', ''],
+        gal: ['시공 사진', '완성된 공간들', ''],
+        info: ['상담 안내', '방문 상담과 작업 시간', '']
+      },
+      svc: [
+        ['아파트 전체 리모델링', '구조 확인부터 마감까지 일정표대로 진행합니다.', '4~6주'],
+        ['주방·욕실 교체', '배관과 방수까지 꼼꼼하게 손봅니다.', '2~3주'],
+        ['상가 인테리어', '업종에 맞는 동선과 조명을 제안합니다.', '맞춤 설계'],
+        ['도배·장판·필름', '빠르고 깔끔하게 부분 시공도 해 드립니다.', '당일 상담']
+      ],
+      why: [
+        ['한 팀이 끝까지', '설계·시공·감리가 따로 놀지 않습니다.'],
+        ['투명한 견적서', '자재와 인건비를 항목별로 알려 드립니다.'],
+        ['약속한 날에', '공정표대로 진행하고 매일 사진으로 알려 드립니다.']
+      ],
+      gal: ['거실 전체 리모델링', '밝은 주방', '미니멀 욕실', '아이 방'],
+      hrs: [['평일', '09:00 – 18:00'], ['토요일', '10:00 – 15:00'], ['일요일', '휴무']],
+      note: '현장 실측은 방문 상담 후 무료로 진행합니다.',
+      addr: '인천 부평구 원적로 00, 3층 (예시)', landmark: '산곡역 4번 출구에서 도보 3분',
+      vid: { src: 'video-interior.mp4', poster: 'poster-interior.jpg', title: '공간이 달라지는 과정, 영상으로', desc: '리모델링이 끝난 거실의 공기와 빛을 담았습니다.', cap: '오늘인테리어 홍보 영상 · 예시 영상(7초) · 소리와 함께 보세요' },
+      cta: ['무료 견적', '우리 집은 얼마 들까요?', '평수와 공사 범위만 알려 주시면 대략적인 견적을 안내해 드립니다.', '실측 후 정확한 견적서를 드립니다']
+    },
+    {
+      short: '우드 감성형', name: '따뜻한 우드 감성형',
+      desc: '크림색과 나무색, 둥근 글씨로 포근하게. 살던 집의 온기를 살리는 스타일입니다.',
+      hero: 'card', items: 'tiles', whyL: 'cards', galL: 'pol', info: 'split', hd: 'plain', mk: 1, df: 'Jua',
+      bg: '#FBF5EC', sf: '#FFFDF8', sf2: '#F2E6D4', ink: '#2E2118', mut: '#6B5442',
+      acc: '#B45309', aci: '#FFFFFF', acc2: '#FCD9A8', ac2i: '#2E2118', ln: '#E8D8C2',
+      hg1: '#F7EAD7', hg2: '#EFDCC0', hi: '#2E2118', hm: '#5E4A3A', r: 26,
+      gc: ['#B45309', '#D9A066', '#8A9A5B', '#F3DEC2'],
+      sc: ['#F5E7D2', '#B45309', '#FCD9A8', '#4A3728', '#FFFDF8'],
+      shop: '우드하우스 리모델링', phone: '032-000-0005', nav: ['작업 분야', '작업 일지', '상담'],
+      kicker: '나무결이 살아 있는 집',
+      h1: '살던 집에\n온기를 더합니다',
+      sub: '오래된 나무 바닥은 살리고, 낡은 곳은 정성껏 손보아 우리 가족에게 맞는 집으로 바꿔 드립니다.',
+      ctas: ['무료 상담', '작업 일지'], chips: ['전체 리모델링', '부분 시공', '주거·상가'], badge: '15년 경력',
+      heads: {
+        svc: ['작업 분야', '이런 일을 합니다', ''],
+        why: ['우드하우스의 방식', '세 가지 약속', ''],
+        gal: ['작업 사진', '나무와 빛이 있는 공간', ''],
+        info: ['작업 시간', '오시는 길', '']
+      },
+      svc: [
+        ['전체 리모델링', '집의 흐름을 새로 잡고 마감재를 골고루 손봅니다.', '3~6주'],
+        ['주방 리모델링', '수납과 동선을 살려 요리하기 편한 주방으로.', '맞춤 제작'],
+        ['욕실·방수 공사', '물샘 걱정 없이 오래 쓰는 욕실을 만듭니다.', 'A/S 2년'],
+        ['목공·도배·장판', '작은 부분도 정성껏 마무리해 드립니다.', '당일 상담']
+      ],
+      why: [
+        ['직접 시공', '하도급 없이 대표가 현장을 직접 책임집니다.'],
+        ['좋은 재료', '냄새 적은 친환경 자재만 씁니다.'],
+        ['깔끔한 뒤처리', '공사 후 청소까지 마친 상태로 인도합니다.']
+      ],
+      gal: ['거실 마루 복원', '따뜻한 주방', '아이 공부방', '햇살 드는 베란다'],
+      hrs: [['평일', '08:30 – 18:30'], ['토요일', '09:00 – 14:00'], ['일요일', '예약 상담']],
+      note: '현장에 따라 시간이 달라질 수 있습니다.',
+      addr: '인천 부평구 충선로 00, 1층 (예시)', landmark: '부평시장역 1번 출구 골목',
+      vid: { src: 'video-interior.mp4', poster: 'poster-interior.jpg', title: '나무와 빛이 있는 거실, 영상으로', desc: '창으로 들어오는 햇살과 나무 바닥의 결을 천천히 둘러보세요.', cap: '우드하우스 리모델링 홍보 영상 · 예시 영상(7초)' },
+      cta: ['이야기해 보세요', '어디를 어떻게 바꾸고 싶으신가요', '사진 한 장만 보여 주셔도 대략의 기간과 비용을 알려 드립니다.', '상담과 실측은 무료입니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 차콜·테라코타',
+      desc: '차콜색 바탕에 테라코타 포인트. 잡지처럼 큰 제목과 시공 가격표가 돋보입니다.',
+      hero: 'poster', items: 'price', whyL: 'num', galL: 'col', info: 'ticket', hd: 'plain', mk: 1, df: 'Hahmlet',
+      bg: '#16161A', sf: '#202026', sf2: '#2C2C34', ink: '#F5F1EC', mut: '#C2B8AE',
+      acc: '#E07A5F', aci: '#1A0E0A', acc2: '#3A3A44', ac2i: '#F5F1EC', ln: '#35353F',
+      hg1: '#232329', hg2: '#16161A', hi: '#F5F1EC', hm: '#C2B8AE', r: 6,
+      gc: ['#E07A5F', '#3A3A44', '#C9A27E', '#26262E'],
+      sc: ['#1E1E24', '#E07A5F', '#4A4A56', '#0E0E12', '#F5F1EC'],
+      shop: '스튜디오 모던', phone: '032-000-0006', nav: ['시공 분야', '가격', '포트폴리오'],
+      kicker: '공간 디자인 스튜디오',
+      h1: '공간은\n취향을 닮습니다',
+      sub: '주거부터 상업 공간까지, 구조와 빛을 설계해 그 공간만의 분위기를 만듭니다.',
+      ctas: ['프로젝트 문의', '포트폴리오'], chips: ['주거', '상업 공간', '부분 시공'], badge: '3D 시안 제공',
+      heads: {
+        svc: ['시공 메뉴', '시공 분야와 예상 비용', ''],
+        why: ['디자인 원칙', '세 가지 기준', ''],
+        gal: ['포트폴리오', '완성된 프로젝트', ''],
+        info: ['스튜디오 안내', '상담 시간', '']
+      },
+      svc: [
+        ['거실 리모델링', '구조 변경과 조명 설계를 포함한 기본 견적입니다.', '1,200만원~'],
+        ['주방·다이닝', '아일랜드 시공과 수납 제작이 포함됩니다.', '850만원~'],
+        ['욕실 리모델링', '방수·타일·도기 교체 일체입니다.', '450만원~'],
+        ['상업 공간 디자인', '상담 후 도면과 3D 시안을 먼저 보여 드립니다.', '별도 견적']
+      ],
+      why: [
+        ['빛과 동선', '사람이 어떻게 움직이는지를 먼저 그립니다.'],
+        ['재료의 질감', '오래 볼수록 좋아지는 소재만 고릅니다.'],
+        ['도면으로 먼저', '시공 전 3D 시안으로 확인받고 진행합니다.']
+      ],
+      gal: ['파우더룸', '거실 월 패널', '원룸 리모델링', '카페 인테리어'],
+      hrs: [['평일', '10:00 – 19:00'], ['토요일', '10:00 – 15:00'], ['일요일', '예약 상담']],
+      note: '방문 상담은 이틀 전에 예약해 주세요.',
+      addr: '인천 부평구 동수로 00, 스튜디오 2층 (예시)', landmark: '부평역 3번 출구 도보 7분',
+      vid: { src: 'video-interior.mp4', poster: 'poster-interior.jpg', title: '완성된 공간의 첫 장면', desc: '여백과 빛, 소재의 질감을 영상에 담았습니다.', cap: '스튜디오 모던 홍보 영상 · 예시 영상(7초)' },
+      cta: ['프로젝트 문의', '공간의 첫 장면을 함께 그려요', '평수와 원하시는 분위기를 알려 주시면 시안 일정을 안내해 드립니다.', '전화 상담 후 현장 방문을 예약합니다']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 3. 변호사(법률사무소) ─────────────────────────────────────────── */
+F({
+  id: 'law', emoji: '⚖️', name: '변호사(법률사무소)',
+  desc: '상담부터 해결까지 차분하게 안내하는 법률사무소의 홈페이지입니다.',
+  templates: [
+    {
+      short: '신뢰형', name: '신뢰형 · 네이비·화이트',
+      desc: '네이비와 흰색으로 단정하게. 업무 분야와 상담 절차를 믿음직하게 보여 주는 기본형입니다.',
+      hero: 'split', items: 'rows', whyL: 'num', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#F4F6FA', sf: '#FFFFFF', sf2: '#E6EBF4', ink: '#0E1B33', mut: '#46557A',
+      acc: '#1E3A8A', aci: '#FFFFFF', acc2: '#BFD0F0', ac2i: '#0E1B33', ln: '#D2DAEA',
+      hg1: '#EDF1FA', hg2: '#C9D6EF', hi: '#0E1B33', hm: '#3D4E73', r: 12,
+      gc: ['#1E3A8A', '#BFD0F0', '#3B5BA9', '#DCE5F7'],
+      sc: ['#DCE5F7', '#1E3A8A', '#BFD0F0', '#0E1B33', '#FFFFFF'],
+      shop: '한결 법률사무소', phone: '032-000-0007', nav: ['업무 분야', '상담 안내', '오시는 길'],
+      kicker: '부평 · 민사·가사·형사',
+      h1: '어렵고 막막한 일,\n차분히 함께 풉니다',
+      sub: '처음 상담부터 결론까지 변호사가 직접 맡아 설명합니다. 지금 상황을 정리하는 것부터 시작하세요.',
+      ctas: ['상담 예약', '업무 분야'], chips: ['민사·손해배상', '이혼·가사', '형사·수사'], badge: '첫 상담 30분',
+      heads: {
+        svc: ['업무 분야', '이런 문제를 다룹니다', ''],
+        why: ['원칙', '세 가지 약속', ''],
+        gal: ['사무소 풍경', '상담실과 서재', ''],
+        info: ['상담 시간', '오시는 길', '']
+      },
+      svc: [
+        ['민사·손해배상', '교통사고, 대여금, 공사대금 분쟁을 해결합니다.', '소송·조정'],
+        ['이혼·가사', '재산분할과 양육권, 상담부터 수임까지 함께합니다.', '가사 소송'],
+        ['형사·수사', '수사 단계부터 변호사가 직접 동행합니다.', '즉시 상담'],
+        ['행정·계약 자문', '계약서 검토와 내용증명 작성을 도와드립니다.', '법률 자문']
+      ],
+      why: [
+        ['직접 설명', '어려운 말 대신 쉬운 말로 끝까지 설명합니다.'],
+        ['솔직한 판단', '이길 수 있는지 먼저 정직하게 말씀드립니다.'],
+        ['투명한 비용', '착수금과 비용을 서면으로 미리 안내합니다.']
+      ],
+      gal: ['상담실', '법률 서재', '회의실', '사무소 입구'],
+      hrs: [['평일', '09:00 – 18:00'], ['토요일', '예약 상담'], ['일요일', '휴무']],
+      note: '야간 상담은 전화로 예약해 주세요.',
+      addr: '인천 부평구 부평대로 00, 법조빌딩 5층 (예시)', landmark: '부평역 2번 출구에서 도보 4분',
+      cta: ['상담 예약', '혼자 고민하지 마세요', '어떤 상황인지 간단히 말씀해 주시면 필요한 절차를 안내합니다.', '첫 상담 30분 · 예약 후 방문']
+    },
+    {
+      short: '상담형', name: '따뜻한 상담형 · 베이지·브라운',
+      desc: '베이지색 바탕에 부드러운 명조체. 가족·이웃 사이의 문제를 따뜻하게 듣는 스타일입니다.',
+      hero: 'center', items: 'cards', whyL: 'quote', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#FAF6F0', sf: '#FFFDF9', sf2: '#F0E7D8', ink: '#2A2118', mut: '#64533F',
+      acc: '#7C4A21', aci: '#FFFFFF', acc2: '#E6CDAA', ac2i: '#2A2118', ln: '#E4D8C4',
+      hg1: '#F4EADB', hg2: '#EADCC6', hi: '#2A2118', hm: '#5B4A38', r: 20,
+      gc: ['#7C4A21', '#C99B6A', '#E6CDAA', '#8C7B66'],
+      sc: ['#F0E5D4', '#7C4A21', '#E6CDAA', '#3E3024', '#FFFDF9'],
+      shop: '다온 법률사무소', phone: '032-000-0008', nav: ['상담 분야', '변호사 소개', '오시는 길'],
+      kicker: '가족과 이웃 사이의 문제',
+      h1: '따뜻한 시선으로,\n단단하게 지킵니다',
+      sub: '가족 사이의 일, 이웃과의 다툼일수록 마음이 먼저 지칩니다. 서두르지 않고 듣겠습니다.',
+      ctas: ['편하게 상담', '상담 후기'], chips: ['가사 상담', '상속·유언', '민사 조정'], badge: '주말 상담',
+      heads: {
+        svc: ['상담 분야', '이런 고민을 함께합니다', ''],
+        why: ['다온의 마음가짐', '이렇게 상담합니다', ''],
+        gal: ['사무소', '편안한 상담 공간', ''],
+        info: ['상담 안내', '오시는 길', '']
+      },
+      svc: [
+        ['이혼·양육', '자녀에게 가장 좋은 방법을 먼저 생각합니다.', '가사'],
+        ['상속·유언', '가족 간 다툼이 커지지 않게 미리 정리합니다.', '자문'],
+        ['손해배상', '억울한 피해를 차분히 되찾아 드립니다.', '민사'],
+        ['내용증명·계약', '보내기 전에 꼭 한 번 검토받으세요.', '문서']
+      ],
+      why: [
+        ['먼저 듣습니다', '상황을 다 말씀하실 때까지 충분히 듣습니다.'],
+        ['쉽게 설명합니다', '절차와 예상 기간을 그림처럼 알려 드립니다.'],
+        ['비용을 먼저', '상담 후 비용을 투명하게 안내합니다.']
+      ],
+      gal: ['상담실 창가', '차 한 잔', '서류 정리', '동네 골목'],
+      hrs: [['평일', '09:30 – 18:30'], ['토요일', '10:00 – 14:00'], ['일요일', '휴무']],
+      note: '상담은 예약제이며 1시간 정도 걸립니다.',
+      addr: '인천 부평구 시장로 00, 다온빌딩 4층 (예시)', landmark: '부평시장역 3번 출구 앞',
+      cta: ['전화 상담', '이야기부터 편하게 나눠요', '상담 내용은 비밀이 보장됩니다.', '예약 없이 방문하셔도 상담 가능합니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 블랙·골드',
+      desc: '검은 바탕과 골드, 명조 제목. 기업·자산 자문에 어울리는 품격 있는 다크형입니다.',
+      hero: 'poster', items: 'price', whyL: 'num', galL: 'mosaic', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#0F0F10', sf: '#1A1A1C', sf2: '#26262A', ink: '#F3EFE6', mut: '#BFB8A8',
+      acc: '#CBA35C', aci: '#1A1408', acc2: '#33332F', ac2i: '#F3EFE6', ln: '#303034',
+      hg1: '#1C1B18', hg2: '#0F0F10', hi: '#F3EFE6', hm: '#BFB8A8', r: 4,
+      gc: ['#CBA35C', '#26262A', '#8B6F3F', '#161618', '#3A3A36'],
+      sc: ['#1A1917', '#CBA35C', '#3A3934', '#08080A', '#F3EFE6'],
+      shop: '태산 법률사무소', phone: '032-000-0009', nav: ['자문 분야', '변호사', '면담 예약'],
+      kicker: '법인 · 자산 · 중대 분쟁',
+      h1: '흔들림 없는\n법률 자문',
+      sub: '기업 자문과 중대한 분쟁 해결에 집중합니다. 사건의 본질을 꿰뚫는 전략으로 함께합니다.',
+      ctas: ['자문 문의', '사건 안내'], chips: ['기업 자문', '부동산 소송', '금융 분쟁'],
+      heads: {
+        svc: ['자문 분야', '전문 분야와 자문 기준', ''],
+        why: ['태산의 기준', '세 가지 기준', ''],
+        gal: ['사무소', '품격 있는 자리', ''],
+        info: ['면담 안내', '오시는 길', '']
+      },
+      svc: [
+        ['기업 법률 자문', '계약 검토와 노무 이슈를 월 단위로 지원합니다.', '월 200만원~'],
+        ['부동산·건설', '시행사·시공사 분쟁을 전문적으로 다룹니다.', '사건별 협의'],
+        ['금융·회생', '채권 회수와 회생 절차를 전략적으로 설계합니다.', '자문 상담'],
+        ['중대 형사', '수사 초기 대응이 결과를 바꿉니다.', '24시간 연락']
+      ],
+      why: [
+        ['전략을 먼저', '소송보다 나은 해결책이 있으면 먼저 제안합니다.'],
+        ['균형 잡힌 시각', '감정보다 사실과 증거를 중심으로 봅니다.'],
+        ['긴 호흡', '길게 싸워서 이기는 방법을 압니다.']
+      ],
+      gal: ['대회의실', '법률 서재', '상담실', '로비', '한강 조망'],
+      hrs: [['평일', '09:00 – 19:00'], ['토요일', '예약 면담'], ['일요일', '휴무']],
+      note: '면담은 사전 예약 후 진행합니다.',
+      addr: '인천 부평구 경인로 00, 태산타워 12층 (예시)', landmark: '부평역 5번 출구 앞',
+      cta: ['면담 예약', '사건의 가치를 알고 대응해야 합니다', '사건 개요를 간단히 남겨 주시면 담당 변호사가 연락드립니다.', '모든 면담 내용은 비밀로 유지됩니다']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 4. 떡집 (홍보 영상 포함) ──────────────────────────────────────── */
+F({
+  id: 'rice', emoji: '🍡', name: '떡집',
+  desc: '매일 아침 방앗간에서 찧은 떡을 소개하는 떡집 홈페이지입니다. 홍보 영상도 함께 넣었습니다.',
+  templates: [
+    {
+      short: '전통형', name: '깔끔한 전통형 · 쪽빛·흰쌀',
+      desc: '쪽빛과 흰쌀색으로 단정하게. 메뉴와 영업시간이 한눈에 들어오는 기본형입니다.',
+      hero: 'center', items: 'cards', whyL: 'checks', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Hanna',
+      bg: '#F6F8FB', sf: '#FFFFFF', sf2: '#E8EEF7', ink: '#13233D', mut: '#4B5C77',
+      acc: '#1D4E89', aci: '#FFFFFF', acc2: '#BBD3EF', ac2i: '#13233D', ln: '#D3DDEB',
+      hg1: '#EEF3FA', hg2: '#D5E2F3', hi: '#13233D', hm: '#435574', r: 14,
+      gc: ['#1D4E89', '#BBD3EF', '#E8B4BC', '#F5EFE2'],
+      sc: ['#E9F0FA', '#1D4E89', '#BBD3EF', '#22344F', '#FFFFFF'],
+      shop: '미소떡집', phone: '032-000-0010', nav: ['메뉴', '주문 안내', '오시는 길'],
+      kicker: '부평 방앗간 · 매일 아침',
+      h1: '우리 쌀로\n매일 아침 찧습니다',
+      sub: '백설기, 시루떡, 송편까지. 주문하신 날 아침에 만든 떡을 정성껏 드립니다.',
+      ctas: ['오늘의 떡 보기', '전화 주문'], chips: ['백설기', '시루떡', '송편·절편'], badge: '당일 제조',
+      heads: {
+        svc: ['메뉴', '이런 떡을 팝니다', ''],
+        why: ['미소떡집 약속', '이렇게 만듭니다', ''],
+        gal: ['떡 구경', '오늘 나온 떡들', ''],
+        info: ['가게 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['백설기', '국내산 쌀을 하룻밤 불려 시원하게 찧었습니다.', '한 판 12,000원'],
+        ['시루떡·팥시루', '직접 삶은 팥을 넉넉하게 넣었습니다.', '한 판 15,000원'],
+        ['송편·절편', '까는 날과 취향에 맞춰 색을 골라 담아 드립니다.', '한 근 10,000원'],
+        ['주문 떡·백일떡', '잔치와 선물용 주문 떡을 정성껏 준비합니다.', '이틀 전 예약']
+      ],
+      why: [
+        ['국내산 쌀만', '수입 쌀은 쓰지 않습니다.'],
+        ['방부제 없이', '만든 날 바로 드시도록 안내합니다.'],
+        ['주문 즉시 찧어', '주문하신 떡은 그날 아침에 만듭니다.']
+      ],
+      gal: ['김이 오르는 백설기', '쫀득한 인절미', '알록달록 송편', '팥 가득 시루떡'],
+      hrs: [['평일', '08:00 – 19:00'], ['토요일', '08:00 – 18:00'], ['일요일', '08:00 – 14:00']],
+      note: '명절 전후에는 미리 주문해 주세요.',
+      addr: '인천 부평구 시장로 00, 1층 (예시)', landmark: '부평시장역 1번 출구 시장 안',
+      vid: { src: 'video-tteok.mp4', poster: 'poster-tteok.jpg', title: '김이 오르는 떡, 영상으로 보세요', desc: '쌀을 불려 찌고, 모양을 빚어 정성껏 담습니다.', cap: '미소떡집 홍보 영상 · 예시 영상(7초) · 소리와 함께 보세요' },
+      cta: ['주문 안내', '오늘 나온 떡, 전화로 예약하세요', '선물용 보자기에 담아 드립니다.', '예약은 하루 전까지 받습니다']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 분홍·크림',
+      desc: '분홍빛 크림과 동글동글한 글씨. 동네 떡방앗간의 정겨운 느낌을 담았습니다.',
+      hero: 'card', items: 'tiles', whyL: 'cards', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#FFF7F5', sf: '#FFFDFC', sf2: '#FCE9E6', ink: '#3A2226', mut: '#77535A',
+      acc: '#C2416B', aci: '#FFFFFF', acc2: '#F9C5D3', ac2i: '#3A2226', ln: '#F2D8D6',
+      hg1: '#FDECEC', hg2: '#F9D7DE', hi: '#3A2226', hm: '#6E4B52', r: 24,
+      gc: ['#C2416B', '#F9C5D3', '#F6B08C', '#FDE9E4'],
+      sc: ['#FBE7E6', '#C2416B', '#F9C5D3', '#61333C', '#FFFDFC'],
+      shop: '행복한 떡방앗간', phone: '032-000-0011', nav: ['오늘의 떡', '주문', '오시는 길'],
+      kicker: '손으로 빚는 떡',
+      h1: '마음이 담긴\n한 접시 떡',
+      sub: '유치원 아이 간식부터 어머니 생신상까지. 먹는 사람을 생각하며 매일 조금씩 빚습니다.',
+      ctas: ['오늘의 떡', '단체 주문'], chips: ['아이 간식', '생신·잔치', '선물 포장'], badge: '수제',
+      heads: {
+        svc: ['메뉴', '오늘의 떡', ''],
+        why: ['행복한 떡방앗간', '이렇게 빚습니다', ''],
+        gal: ['떡 사진', '맛있는 떡 구경', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['영양떡 한 접시', '견과류와 대추를 올린 영양떡입니다.', '소 10,000원'],
+        ['딸기·사과 찹쌀떡', '국내산 과일로 만든 말랑한 떡입니다.', '4개 8,000원'],
+        ['아이 간식 떡', '작은 크기로 만들어 아침에 먹기 좋아요.', '한 봉 6,000원'],
+        ['잔치 떡 상차림', '생신·돌·백일 상차림을 함께 준비합니다.', '상담 후 견적']
+      ],
+      why: [
+        ['손으로 빚어요', '기계에만 맡기지 않고 하나씩 손으로 모양을 냅니다.'],
+        ['오늘 팔다 남으면 나눔', '매일 다 팔고 신선하게 만듭니다.'],
+        ['동네 단골처럼', '단골 고객님의 기호를 기억합니다.']
+      ],
+      gal: ['못난이 강정', '말랑 찹쌀떡', '생신 잔치상', '밤과 대추'],
+      hrs: [['평일', '09:00 – 19:00'], ['토요일', '09:00 – 18:00'], ['일요일', '10:00 – 15:00']],
+      note: '잔치 떡은 3일 전에 예약해 주세요.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평역 3번 출구 골목',
+      vid: { src: 'video-tteok.mp4', poster: 'poster-tteok.jpg', title: '아이와 함께 보는 떡 영상', desc: '시루에서 김이 모락모락 오릅니다.', cap: '행복한 떡방앗간 홍보 영상 · 예시 영상(7초)' },
+      cta: ['주문 문의', '내일 아침 떡을 예약하세요', '전화나 문자로 남겨 주시면 준비해 둡니다.', '전날 오후 6시까지 주문 받습니다']
+    },
+    {
+      short: '고급형', name: '고급 선물형 · 다크 와인·금',
+      desc: '짙은 와인색과 금색, 명조 제목. 떡 선물 세트와 잔치 상차림에 어울리는 다크형입니다.',
+      hero: 'full', items: 'price', whyL: 'num', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#1A0E14', sf: '#25151C', sf2: '#331D27', ink: '#F6EDE6', mut: '#C9B2B8',
+      acc: '#D9A441', aci: '#1C1405', acc2: '#4A2533', ac2i: '#F6EDE6', ln: '#3D222D',
+      hg1: '#2A161E', hg2: '#1A0E14', hi: '#F6EDE6', hm: '#C9B2B8', r: 6,
+      gc: ['#D9A441', '#4A2533', '#8E4457', '#2A161E'],
+      sc: ['#2A151C', '#D9A441', '#6B3242', '#12080D', '#F6EDE6'],
+      shop: '화과방 떡선물', phone: '032-000-0012', nav: ['선물 세트', '주문', '쇼룸'],
+      kicker: '떡으로 전하는 마음',
+      h1: '정성을\n꾸려 드립니다',
+      sub: '전통 떡과 약과를 보자기에 담아 선물하세요. 받는 분의 자리가 더해지는 떡 선물.',
+      ctas: ['선물 상담', '컬렉션 보기'], chips: ['고급 선물 세트', '백일·돌', '기업 선물'],
+      heads: {
+        svc: ['컬렉션', '선물 세트와 가격', ''],
+        why: ['화과방의 방식', '세 가지 원칙', ''],
+        gal: ['선물', '정갈한 선물을', ''],
+        info: ['쇼룸 안내', '예약제 상담', '']
+      },
+      svc: [
+        ['전통 떡 보자기 세트', '백설기·절편·경단을 고르게 담았습니다.', '45,000원'],
+        ['약과·강정 세트', '쥐어 만든 약과와 견과 강정입니다.', '38,000원'],
+        ['백일·돌 상차림', '잔치 상차림을 도맡아 준비합니다.', '상담 후 견적'],
+        ['기업·명절 선물', '보자기와 리본을 맞춤 제작합니다.', '별도 견적']
+      ],
+      why: [
+        ['천천히 빚어', '시간이 걸려도 손으로 빚는 방식을 고집합니다.'],
+        ['좋은 재료만', '국내산 쌀과 팥, 넉넉한 견과를 씁니다.'],
+        ['받는 분의 마음까지', '보자기와 리본의 색을 맞춤 제작합니다.']
+      ],
+      gal: ['보자기 세트', '약과 한 상자', '백일 상차림', '명절 선물'],
+      hrs: [['평일', '10:00 – 19:00'], ['토요일', '10:00 – 17:00'], ['일요일', '예약 상담']],
+      note: '단체 주문은 일주일 전에 연락해 주세요.',
+      addr: '인천 부평구 길주로 00, 화과방 1층 (예시)', landmark: '부평구청역 2번 출구 앞',
+      vid: { src: 'video-tteok.mp4', poster: 'poster-tteok.jpg', title: '한 상자의 정성, 영상으로', desc: '김이 서린 떡과 보자기 매듭을 담았습니다.', cap: '화과방 홍보 영상 · 예시 영상(7초)' },
+      cta: ['선물 상담', '받는 분에게 마음을 전하세요', '어떤 자리인지 알려 주시면 어울리는 세트를 골라 드립니다.', '방문 전 예약해 주시면 자리를 준비합니다']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 5. 동네 슈퍼 ──────────────────────────────────────────────────── */
+F({
+  id: 'mart', emoji: '🛒', name: '동네 슈퍼',
+  desc: '신선한 채소와 과일, 동네 사정을 아는 슈퍼마켓의 하루를 담았습니다.',
+  templates: [
+    {
+      short: '동네가게형', name: '활기찬 동네가게형 · 초록·주황',
+      desc: '싱그러운 초록과 주황색. 취급 품목과 배달 안내를 활기차게 보여 주는 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'mosaic', info: 'split', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#F7FBF2', sf: '#FFFFFF', sf2: '#E6F4D9', ink: '#14270F', mut: '#48603F',
+      acc: '#2E7D32', aci: '#FFFFFF', acc2: '#FDE68A', ac2i: '#14270F', ln: '#D6E7C8',
+      hg1: '#F0F9E5', hg2: '#D5EFC0', hi: '#14270F', hm: '#3B5334', r: 22,
+      gc: ['#2E7D32', '#F59E0B', '#84CC16', '#FEF3C7', '#16A34A'],
+      sc: ['#E4F2D2', '#2E7D32', '#F59E0B', '#1F3A17', '#FFFFFF'],
+      shop: '우리동네 슈퍼', phone: '032-000-0013', nav: ['품목', '배달', '오시는 길'],
+      kicker: '부평 골목 · 24년째',
+      h1: '필요한 건 다 있고,\n값은 착하게',
+      sub: '채소는 매일 아침 시장에서, 과자는 아이들 키 높이에. 동네 슈퍼니까 할 수 있는 일이 있습니다.',
+      ctas: ['오늘 들어온 것', '전화 주문'], chips: ['신선 채소·과일', '간식·음료', '생활용품'], badge: '배달 됩니다',
+      heads: {
+        svc: ['취급 품목', '이런 걸 팝니다', ''],
+        why: ['우리 슈퍼의 자랑', '세 가지 자랑', ''],
+        gal: ['가게 풍경', '오늘의 진열대', ''],
+        info: ['가게 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['신선 채소·과일', '매일 아침 시장에서 직접 골라 옵니다.', '당일 입고'],
+        ['간식·음료', '아이들이 좋아하는 과자와 음료가 가득.', '수량 상담'],
+        ['정육·계란·두부', '저녁상에 올릴 기본 식재료를 갖췄습니다.', '신선 보장'],
+        ['생활용품', '휴지부터 전구까지 동네에서 다 해결.', '필요할 때']
+      ],
+      why: [
+        ['24년 단골 동네', '몇 번 오셨는지 기억하고 호칭으로 인사합니다.'],
+        ['매일 아침 시장', '채소는 매일 아침 직접 골라 옵니다.'],
+        ['한 시간 배달', '가까운 골목은 한 시간 안에 갑니다.']
+      ],
+      gal: ['아침 과일 입고', '과자 진열대', '계란 한 판', '동네 골목 간판', '채소 코너'],
+      hrs: [['매일', '07:00 – 23:00'], ['설·추석 연휴', '09:00 – 20:00'], ['배달', '오전 10시 – 오후 9시']],
+      note: '5만원 이상 사시면 배달비는 무료입니다.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평초등학교 정문 맞은편',
+      cta: ['전화 주문', '전화 한 통이면 골목까지 배달합니다', '급하게 필요한 것이 있으면 편하게 전화 주세요.', '오전 10시 – 오후 9시 · 3만원 이상 배달']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 크림·토마토',
+      desc: '햇살 같은 크림색과 토마토색. 제철 채소와 과일을 정답게 소개하는 스타일입니다.',
+      hero: 'band', items: 'tiles', whyL: 'cards', galL: 'strip', info: 'ticket', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#FFF8F0', sf: '#FFFDF9', sf2: '#FBEADB', ink: '#33211A', mut: '#6E5145',
+      acc: '#C2410C', aci: '#FFFFFF', acc2: '#FDBA74', ac2i: '#33211A', ln: '#EFDCC9',
+      hg1: '#FFEFE0', hg2: '#FDDCC0', hi: '#33211A', hm: '#5E4437', r: 26,
+      gc: ['#C2410C', '#FDBA74', '#65A30D', '#FFE8D1'],
+      sc: ['#FFE9D2', '#C2410C', '#FDBA74', '#4A2F22', '#FFFDF9'],
+      shop: '정다운 야채청과', phone: '032-000-0014', nav: ['오늘 품목', '가게 이야기', '오시는 길'],
+      kicker: '신선한 야채와 과일',
+      h1: '오늘 아침에 온\n채소와 과일',
+      sub: '밭에서 온 그대로. 필요한 만큼 골라 담아 가볍게 사 가세요.',
+      ctas: ['오늘 입고', '배달 주문'], chips: ['제철 과일', '쌈채소', '달걀·두부'], badge: '당일 입고',
+      heads: {
+        svc: ['오늘의 품목', '이런 것이 들어왔어요', ''],
+        why: ['정다운 이유', '세 가지 정다움', ''],
+        gal: ['가게 풍경', '아침 진열대', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['제철 과일', '당도 골라 담은 사과·배·딸기입니다.', '개당 가격'],
+        ['쌈채소·나물', '아침에 뜯은 상추와 깻잎입니다.', '한 줌 2,000원'],
+        ['과일 선물 상자', '정성껏 고른 과일을 상자에 담아 드립니다.', '상자 주문'],
+        ['달걀·두부·버섯', '저녁상에 올릴 기본을 챙겨 두었습니다.', '매일 입고']
+      ],
+      why: [
+        ['오늘 먹을 만큼만', '필요한 만큼만 골라 담아 낭비가 없습니다.'],
+        ['직접 골라서', '눈으로 보고 손으로 만져 고르세요.'],
+        ['동네 이웃에게', '아이 간식 하나에도 정성을 챙깁니다.']
+      ],
+      gal: ['사과 한 상자', '싱싱한 쌈채소', '제철 딸기', '달걀 진열'],
+      hrs: [['평일', '07:30 – 20:30'], ['토요일', '07:30 – 21:00'], ['일요일', '08:00 – 19:00']],
+      note: '주문은 전화로 받습니다.',
+      addr: '인천 부평구 시장로 00, 1층 (예시)', landmark: '부평시장역 4번 출구 앞',
+      cta: ['배달 문의', '오늘 저녁상, 전화로 챙겨 드려요', '필요한 것을 말씀해 주시면 골라서 담아 드립니다.', '오전 9시 – 오후 8시 · 가까운 골목 배달']
+    },
+    {
+      short: '프리미엄형', name: '모던 프리미엄형 · 다크 그린·레몬',
+      desc: '어두운 초록색에 레몬빛 포인트, 굵은 제목. 새벽 배달과 신선함을 강조한 다크형입니다.',
+      hero: 'full', items: 'rows', whyL: 'checks', galL: 'grid', info: 'band', hd: 'acc', mk: 0, df: 'Black Han Sans',
+      bg: '#0E1A14', sf: '#16261E', sf2: '#21362B', ink: '#F0F7F1', mut: '#AFC5B4',
+      acc: '#D9F99D', aci: '#14210A', acc2: '#2B4737', ac2i: '#F0F7F1', ln: '#2B4234',
+      hg1: '#16281E', hg2: '#0E1A14', hi: '#F0F7F1', hm: '#AFC5B4', r: 10,
+      gc: ['#D9F99D', '#2B4737', '#65A30D', '#16261E'],
+      sc: ['#14251C', '#D9F99D', '#2B4737', '#07100B', '#F0F7F1'],
+      shop: '초록마트 부평점', phone: '032-000-0015', nav: ['품목', '새벽 배달', '매장'],
+      kicker: '매일 새벽 배송 · 신선 프리미엄',
+      h1: '동네 슈퍼의\n새로운 기준',
+      sub: '신선함을 기준으로 엄선한 상품이 매일 새벽 도착합니다. 필요한 것을 가장 신선하게.',
+      ctas: ['오늘 상품 보기', '새벽 배달'], chips: ['신선식품', '수입 과일', '정기 배달'], badge: '매일 새벽 입고',
+      heads: {
+        svc: ['취급 품목', '고르는 기준이 다릅니다', ''],
+        why: ['초록마트 기준', '세 가지 약속', ''],
+        gal: ['매장', '신선한 진열', ''],
+        info: ['매장 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['신선 과일·채소', '산지와 당도를 확인해 매일 엄선합니다.', '새벽 입고'],
+        ['정육·수산', '당일 잡은 것만 손님 앞에 올립니다.', '당일 판매'],
+        ['유기농·친환경', '인증 표시를 확인한 상품만 선별합니다.', '인증 상품'],
+        ['정기 배달', '매주 같은 시간에 문 앞까지 배달합니다.', '주 1회']
+      ],
+      why: [
+        ['신선하지 않으면', '당일 못 판 신선 상품은 내립니다.'],
+        ['원산지 투명', '표시를 확실히, 확인해 주시면 바로 안내합니다.'],
+        ['매일 같은 시간', '새벽 배송 시간을 지킵니다.']
+      ],
+      gal: ['새벽 과일', '채소 진열대', '정육 코너', '배달 상자'],
+      hrs: [['매일', '08:00 – 22:00'], ['새벽 배달', '05:30 – 08:00'], ['휴점', '명절 당일만']],
+      note: '정기 배달은 전화로 신청할 수 있습니다.',
+      addr: '인천 부평구 길주로 00, 초록마트 1층 (예시)', landmark: '부평구청역 4번 출구 앞',
+      cta: ['정기 배달', '초록마트를 집 앞으로 받아보세요', '필요한 품목을 알려 주시면 매주 같은 시간에 배달합니다.', '주 1회 · 정기 배달 신청 받습니다']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 6. 미용실 ─────────────────────────────────────────────────────── */
+F({
+  id: 'hair', emoji: '✂️', name: '미용실',
+  desc: '커트부터 염색까지, 손님의 머리를 가꾸는 미용실 홈페이지입니다.',
+  templates: [
+    {
+      short: '살롱형', name: '밝고 깔끔한 살롱형 · 화이트·로즈',
+      desc: '흰 바탕에 로즈빛 포인트. 시술 메뉴와 가격을 밝고 산뜻하게 보여 주는 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'mosaic', info: 'split', hd: 'plain', mk: 1, df: 'Do Hyeon',
+      bg: '#FDF6F8', sf: '#FFFFFF', sf2: '#FBE8EF', ink: '#2B1A22', mut: '#6B4A57',
+      acc: '#BE185D', aci: '#FFFFFF', acc2: '#F9A8D4', ac2i: '#2B1A22', ln: '#F1D9E2',
+      hg1: '#FDEEF4', hg2: '#F9D2E2', hi: '#2B1A22', hm: '#5A3A47', r: 20,
+      gc: ['#BE185D', '#F9A8D4', '#F472B6', '#FCE7F3', '#DB2777'],
+      sc: ['#FBDDE9', '#BE185D', '#F9A8D4', '#4A2532', '#FFFFFF'],
+      shop: '헤어살롱 미소', phone: '032-000-0016', nav: ['시술 메뉴', '예약 안내', '오시는 길'],
+      kicker: '부평 · 1:1 예약제 살롱',
+      h1: '나를 닮은\n가벼운 머리',
+      sub: '얼굴형과 생활 습관을 먼저 듣고, 집에서도 손이 가는 스타일을 제안합니다.',
+      ctas: ['예약 문의', '시술 메뉴'], chips: ['커트·펌', '염색·탈색', '두피 케어'], badge: '예약제',
+      heads: {
+        svc: ['시술 메뉴', '이런 시술을 합니다', ''],
+        why: ['헤어살롱 미소', '이렇게 합니다', ''],
+        gal: ['살롱 풍경', '이런 머리', ''],
+        info: ['예약 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['커트', '얼굴형에 맞춰 가볍고 자연스럽게 다듬습니다.', '25,000원~'],
+        ['펌', '머릿결 손상을 줄이는 약제만 씁니다.', '60,000원~'],
+        ['염색·탈색', '눈썹·새치까지 고르게 채워 드립니다.', '50,000원~'],
+        ['두피·클리닉', '지친 두피와 머릿결을 차분히 케어합니다.', '30,000원~']
+      ],
+      why: [
+        ['1:1 예약', '기다리지 않고 한 분만 모십니다.'],
+        ['상담 먼저', '무리한 시술보다 어울리는 것을 먼저 말씀드립니다.'],
+        ['매일 관리', '머리 감는 법과 손질 팁까지 알려 드립니다.']
+      ],
+      gal: ['단정한 커트', '자연스러운 웨이브', '반짝이는 염색', '머릿결 클리닉', '아늑한 자리'],
+      hrs: [['평일', '10:00 – 19:00'], ['토·일', '10:00 – 18:00'], ['월요일', '휴무']],
+      note: '하루 전에 예약해 주시면 편합니다.',
+      addr: '인천 부평구 부평대로 00, 2층 (예시)', landmark: '부평역 4번 출구 골목',
+      cta: ['예약 문의', '머리 고민, 편하게 물어보세요', '전화로 예약하시면 기다리지 않고 시술받으실 수 있습니다.', '처음 오시는 분은 상담을 넉넉히 드립니다']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 라벤더·크림',
+      desc: '은은한 라벤더색과 크림, 동글동글한 글씨. 천천히 머리를 가꾸는 따뜻한 스타일입니다.',
+      hero: 'card', items: 'tiles', whyL: 'quote', galL: 'pol', info: 'ticket', hd: 'plain', mk: 2, df: 'Jua',
+      bg: '#F8F5FC', sf: '#FFFFFF', sf2: '#EEE8F8', ink: '#241C38', mut: '#5D5279',
+      acc: '#6D28D9', aci: '#FFFFFF', acc2: '#D8C8F5', ac2i: '#241C38', ln: '#E2DAF2',
+      hg1: '#F1EAFB', hg2: '#E2D5F6', hi: '#241C38', hm: '#50456F', r: 26,
+      gc: ['#6D28D9', '#D8C8F5', '#C084FC', '#FAF0E6'],
+      sc: ['#E8DCF8', '#6D28D9', '#D8C8F5', '#3B2B5C', '#FFFFFF'],
+      shop: '아뜰리에 하루', phone: '032-000-0017', nav: ['메뉴', '예약', '오시는 길'],
+      kicker: '천천히 가꾸는 머리',
+      h1: '하루만큼\n정성을 다해',
+      sub: '서두르지 않고 한 분의 머리에 온전히 집중합니다. 오늘의 기분에 맞는 스타일을 찾아 드려요.',
+      ctas: ['예약하기', '가격 안내'], chips: ['커트·펌', '클리닉', '특별한 날'], badge: '1:1 예약',
+      heads: {
+        svc: ['시술 메뉴', '오늘의 메뉴', ''],
+        why: ['하루의 약속', '세 가지 다짐', ''],
+        gal: ['앨범', '은은한 색의 머리', ''],
+        info: ['예약 안내', '오시는 길', '']
+      },
+      svc: [
+        ['레이어드 커트', '가볍게 층을 내어 부드러운 인상을 만듭니다.', '30,000원'],
+        ['물결 펌', '부드럽게 넘어가는 자연스러운 물결입니다.', '70,000원'],
+        ['머릿결 클리닉', '손상된 머리를 영양 가득 되살립니다.', '35,000원'],
+        ['청담식 염색', '얼굴빛을 살리는 색을 추천해 드립니다.', '60,000원']
+      ],
+      why: [
+        ['한 분만 집중', '시술 중간에 다른 손님을 받지 않습니다.'],
+        ['솔직한 가격', '추가 비용 없이 처음 안내한 가격대로 진행합니다.'],
+        ['집에서도 가능하도록', '손질 방법을 꼼꼼히 알려 드립니다.']
+      ],
+      gal: ['라벤더 염색', '가벼운 단발', '아침 웨이브', '나들이 머리'],
+      hrs: [['화–금', '10:30 – 20:00'], ['토·일', '10:00 – 18:00'], ['월요일', '휴무']],
+      note: '예약은 하루 전까지 받습니다.',
+      addr: '인천 부평구 원적로 00, 2층 (예시)', landmark: '산곡역 2번 출구 앞',
+      cta: ['예약 문의', '오늘의 머리, 상담해요', '원하는 이미지 사진을 보여 주시면 어울리게 맞춰 드립니다.', '문자로 예약하셔도 됩니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 퍼플·골드',
+      desc: '깊은 보랏빛과 골드, 명조 제목. 프라이빗 살롱의 품격을 보여 주는 다크형입니다.',
+      hero: 'poster', items: 'price', whyL: 'num', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#140F1C', sf: '#1E172B', sf2: '#2B2140', ink: '#F4EFFA', mut: '#BDB1D2',
+      acc: '#E5C07B', aci: '#1A1305', acc2: '#3B2D57', ac2i: '#F4EFFA', ln: '#342A4A',
+      hg1: '#211832', hg2: '#140F1C', hi: '#F4EFFA', hm: '#BDB1D2', r: 6,
+      gc: ['#E5C07B', '#3B2D57', '#9B6BD6', '#1E172B'],
+      sc: ['#1D1630', '#E5C07B', '#3B2D57', '#0C0814', '#F4EFFA'],
+      shop: '살롱 드 루나', phone: '032-000-0018', nav: ['시술', '디자이너', '예약'],
+      kicker: '프라이빗 헤어 살롱',
+      h1: '머리 끝까지\n디테일하게',
+      sub: '1:1 프라이빗 살롱에서 긴 시간의 케어와 완성도 높은 시술을 경험하세요.',
+      ctas: ['프라이빗 예약', '시술 안내'], chips: ['커트·펌', '발레야쥬', '신부·특별한 날'],
+      heads: {
+        svc: ['시술 메뉴', '프라이빗 시술과 가격', ''],
+        why: ['살롱의 기준', '세 가지 기준', ''],
+        gal: ['앨범', '완성된 스타일', ''],
+        info: ['예약 안내', '오시는 길', '']
+      },
+      svc: [
+        ['디자이너 커트', '얼굴형과 골격을 살핀 맞춤 커트입니다.', '40,000원~'],
+        ['프리미엄 펌', '약제와 열 조절로 손상 없이 마무리합니다.', '90,000원~'],
+        ['컬러 & 발레야쥬', '색의 깊이를 더하는 컬러 디자인입니다.', '80,000원~'],
+        ['신부·특별한 날', '당일 헤어와 메이크업을 함께 준비합니다.', '상담 후 견적']
+      ],
+      why: [
+        ['1:1 프라이빗', '예약하신 분만을 위한 조용한 공간입니다.'],
+        ['10년 경력 디자이너', '경력 디자이너가 처음부터 끝까지 직접 합니다.'],
+        ['기록과 사후 케어', '시술 기록을 남겨 다음 방문 때 참고합니다.']
+      ],
+      gal: ['긴 머리 웨이브', '단발 커트', '골드 브라운 컬러', '신부 헤어'],
+      hrs: [['화–토', '11:00 – 20:00'], ['일요일', '11:00 – 17:00'], ['월요일', '휴무']],
+      note: '예약은 이틀 전에 주시면 원하는 시간을 드립니다.',
+      addr: '인천 부평구 충선로 00, 5층 (예시)', landmark: '부평역 6번 출구 도보 6분',
+      cta: ['프라이빗 예약', '오늘을 위한 특별한 머리', '원하는 스타일 사진을 보내 주시면 상담 후 일정을 잡아 드립니다.', '예약제 운영 · 방문 전 전화 주세요']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 7. 치과 ───────────────────────────────────────────────────────── */
+F({
+  id: 'dental', emoji: '🦷', name: '치과',
+  desc: '진료 과목과 의료진, 오시는 길을 믿음직하게 안내하는 치과 홈페이지입니다.',
+  templates: [
+    {
+      short: '신뢰형', name: '신뢰형 · 스카이블루·화이트',
+      desc: '하늘빛 파란색과 흰색으로 깨끗하게. 진료 과목과 예약 안내가 분명한 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#F4FAFD', sf: '#FFFFFF', sf2: '#E3F3FB', ink: '#0E2A3B', mut: '#44657A',
+      acc: '#0369A1', aci: '#FFFFFF', acc2: '#BAE6FD', ac2i: '#0E2A3B', ln: '#D2E8F4',
+      hg1: '#ECF7FD', hg2: '#CDEBFA', hi: '#0E2A3B', hm: '#3A5A6F', r: 18,
+      gc: ['#0369A1', '#7DD3FC', '#0E7490', '#E0F2FE'],
+      sc: ['#D6EEFB', '#0369A1', '#7DD3FC', '#12384C', '#FFFFFF'],
+      shop: '미래치과의원', phone: '032-000-0019', nav: ['진료 과목', '예약 안내', '오시는 길'],
+      kicker: '부평 · 가족 치과',
+      h1: '평생 쓸 이를\n건강하게',
+      sub: '어릴 때의 충치 관리부터 어르신 임플란트까지. 가족 모두가 편하게 다녀가실 수 있는 치과입니다.',
+      ctas: ['진료 예약', '진료 과목'], chips: ['충치 치료', '임플란트', '교정'], badge: '주말 진료',
+      heads: {
+        svc: ['진료 과목', '이런 진료를 봅니다', ''],
+        why: ['미래치과 약속', '이렇게 진료합니다', ''],
+        gal: ['진료실', '깨끗한 진료 환경', ''],
+        info: ['진료 시간', '오시는 길', '']
+      },
+      svc: [
+        ['충치·신경 치료', '통증을 줄이고 자연치아를 살려 드립니다.', '보험 적용'],
+        ['임플란트', '3D 정밀 진단으로 자리와 뼈 상태를 먼저 봅니다.', '무료 상담'],
+        ['교정·심미', '투명 교정과 미백을 상담 후 결정합니다.', '상담 환영'],
+        ['예방·스케일링', '정기 검진으로 큰 치료를 막아 드립니다.', '연 1회 보험']
+      ],
+      why: [
+        ['설명부터', '치료 전 사진을 보며 가능한 선택지를 설명합니다.'],
+        ['아프지 않게', '마취와 수면 진정을 이용해 편하게 치료합니다.'],
+        ['과잉 진료 없이', '지금 꼭 필요한 치료만 권합니다.']
+      ],
+      gal: ['진료실', '최신 X-ray', '상담실', '대기실'],
+      hrs: [['평일', '09:30 – 18:30'], ['토요일', '09:30 – 14:00'], ['일요일', '휴무']],
+      note: '점심시간은 오후 1시부터 2시까지입니다.',
+      addr: '인천 부평구 부평대로 00, 미래메디컬빌딩 4층 (예시)', landmark: '부평역 1번 출구 앞',
+      cta: ['진료 예약', '치과가 무서우셨어요?', '이야기를 충분히 듣고 차근차근 치료를 시작합니다.', '전화 예약 후 방문해 주세요']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 민트·크림',
+      desc: '민트빛과 크림색, 동글동글한 글씨. 아이부터 어르신까지 편안한 치과의 느낌입니다.',
+      hero: 'center', items: 'rows', whyL: 'cards', galL: 'strip', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#F4FBF8', sf: '#FFFFFF', sf2: '#E0F3EC', ink: '#12302A', mut: '#4A6A63',
+      acc: '#0F766E', aci: '#FFFFFF', acc2: '#A7E8D4', ac2i: '#12302A', ln: '#D0EAE2',
+      hg1: '#EBF9F4', hg2: '#CFF0E5', hi: '#12302A', hm: '#3C5E57', r: 24,
+      gc: ['#0F766E', '#A7E8D4', '#5EEAD4', '#FFF4E0'],
+      sc: ['#D6F2E8', '#0F766E', '#A7E8D4', '#184238', '#FFFFFF'],
+      shop: '웃는아이 치과', phone: '032-000-0020', nav: ['진료 안내', '비용', '오시는 길'],
+      kicker: '아이부터 어르신까지',
+      h1: '웃는 얼굴이\n참 예쁜 치과',
+      sub: '아이들이 치과에 오는 걸 덜 무서워하도록, 천천히 말을 걸며 치료합니다.',
+      ctas: ['진료 예약', '비용 안내'], chips: ['소아 치과', '충치 치료', '예방 관리'], badge: '소아 진료',
+      heads: {
+        svc: ['진료 안내', '이런 치료를 합니다', ''],
+        why: ['웃는아이 약속', '세 가지 약속', ''],
+        gal: ['진료실', '환한 미소가 있는 곳', ''],
+        info: ['진료 안내', '오시는 길', '']
+      },
+      svc: [
+        ['소아 충치 치료', '아이 눈높이에 맞춰 차근차근 진행합니다.', '보험 적용'],
+        ['예방 관리', '불소 도포와 실란트로 충치를 미리 막아요.', '아이 권장'],
+        ['교정 상담', '치아 배열을 살펴보고 가장 좋은 때를 알려 드립니다.', '상담 가능'],
+        ['임플란트', '어르신도 편하게 받을 수 있도록 살핍니다.', '무료 상담']
+      ],
+      why: [
+        ['울지 않게', '치료 도구를 먼저 보여 주고 손을 잡아 줍니다.'],
+        ['부모님께 설명', '치료 과정을 사진으로 함께 봅니다.'],
+        ['예약 시간 지킴', '기다리지 않게 시간 약속을 지킵니다.']
+      ],
+      gal: ['아이 대기실', '진료실', '놀이방', '햇살 드는 창가'],
+      hrs: [['평일', '09:00 – 18:00'], ['토요일', '09:00 – 13:00'], ['일요일', '휴무']],
+      note: '어린이 예약은 오전 시간이 한가합니다.',
+      addr: '인천 부평구 시장로 00, 3층 (예시)', landmark: '부평시장역 2번 출구 앞',
+      cta: ['진료 문의', '아이 치과, 편하게 물어보세요', '처음 오시는 아이도 상담부터 천천히 시작합니다.', '주말 오전 진료 가능']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 틸·실버',
+      desc: '짙은 청록색에 실버빛 포인트. 정밀 진단과 임플란트 전문성을 강조한 다크형입니다.',
+      hero: 'full', items: 'price', whyL: 'checks', galL: 'mosaic', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#0C1719', sf: '#122124', sf2: '#1B3034', ink: '#EEF7F7', mut: '#A9C3C4',
+      acc: '#9FE3DC', aci: '#062421', acc2: '#24424A', ac2i: '#EEF7F7', ln: '#223A3E',
+      hg1: '#14282C', hg2: '#0C1719', hi: '#EEF7F7', hm: '#A9C3C4', r: 8,
+      gc: ['#9FE3DC', '#24424A', '#2C7A7B', '#122124', '#5EEAD4'],
+      sc: ['#0E2024', '#9FE3DC', '#234146', '#050C0E', '#EEF7F7'],
+      shop: '연세바른치과', phone: '032-000-0021', nav: ['진료 안내', '의료진', '예약'],
+      kicker: '심미 · 임플란트 전문',
+      h1: '바른 치료는\n오래갑니다',
+      sub: '디지털 진단과 풍부한 임상 경험으로, 오래도록 건강하게 쓸 수 있는 치료를 합니다.',
+      ctas: ['정밀 상담', '진료 안내'], chips: ['임플란트', '디지털 교정', '미백·심미'], badge: '3D 진단',
+      heads: {
+        svc: ['진료 안내', '전문 진료와 비용 안내', ''],
+        why: ['연세바른 기준', '세 가지 기준', ''],
+        gal: ['진료실', '정밀한 진료 공간', ''],
+        info: ['예약 안내', '오시는 길', '']
+      },
+      svc: [
+        ['임플란트', '디지털 가이드로 정확하고 안전하게 식립합니다.', '상담 후 견적'],
+        ['디지털 교정', '제작 오차를 줄인 투명 교정을 제공합니다.', '상담 후 견적'],
+        ['심미 보철', '앞니 모양과 색을 자연스럽게 맞춥니다.', '상담 후 견적'],
+        ['잇몸·예방', '잇몸 병을 초기에 잡아 자연치아를 지킵니다.', '보험 적용']
+      ],
+      why: [
+        ['진단이 먼저', '치료보다 원인을 찾는 것을 먼저 합니다.'],
+        ['과잉 진료 없이', '꼭 필요한 치료만 권합니다.'],
+        ['5년 사후 관리', '임플란트 5년 관리 프로그램을 운영합니다.']
+      ],
+      gal: ['3D 진단실', '수술실', '진료실', '상담실', '대기실'],
+      hrs: [['평일', '10:00 – 19:00'], ['토요일', '10:00 – 15:00'], ['일요일', '휴무']],
+      note: '상담은 예약제로 40분 정도 진행합니다.',
+      addr: '인천 부평구 길주로 00, 바른타워 6층 (예시)', landmark: '부평구청역 1번 출구 앞',
+      cta: ['정밀 상담 예약', '치료 전에 정확히 알고 받으세요', '3D 진단 결과를 함께 보며 치료 계획을 설명합니다.', '상담 예약 후 방문해 주세요']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 8. 음식점(한식당) ─────────────────────────────────────────────── */
+F({
+  id: 'food', emoji: '🍲', name: '음식점(한식당)',
+  desc: '오늘의 메뉴와 정성 어린 한 상을 소개하는 한식당 홈페이지입니다.',
+  templates: [
+    {
+      short: '상차림형', name: '단정한 상차림형 · 흰색·단청빨강',
+      desc: '흰 바탕에 단청빨간 포인트. 메뉴와 상차림을 단정하게 보여 주는 기본형입니다.',
+      hero: 'center', items: 'rows', whyL: 'num', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Hanna',
+      bg: '#FBF8F4', sf: '#FFFFFF', sf2: '#F5EBDD', ink: '#2A1B15', mut: '#6A4F44',
+      acc: '#B91C1C', aci: '#FFFFFF', acc2: '#F2C9A0', ac2i: '#2A1B15', ln: '#EADCCB',
+      hg1: '#FBF3E9', hg2: '#F3E2CE', hi: '#2A1B15', hm: '#5A4136', r: 12,
+      gc: ['#B91C1C', '#F2C9A0', '#2F6B3A', '#F6E7D4'],
+      sc: ['#F5E6D2', '#B91C1C', '#F2C9A0', '#3E2A20', '#FFFFFF'],
+      shop: '부평 한식당 온밥', phone: '032-000-0022', nav: ['메뉴', '예약 안내', '오시는 길'],
+      kicker: '집밥처럼 따뜻하게',
+      h1: '오늘도 정성껏\n차린 한 상',
+      sub: '국물부터 나물까지 매일 아침 직접 준비합니다. 부담 없이 한 끼 잘 드시고 가세요.',
+      ctas: ['오늘의 메뉴', '예약 문의'], chips: ['한정식', '찌개·백반', '단체 모임'], badge: '점심 특선',
+      heads: {
+        svc: ['메뉴', '이런 한 상을 차립니다', ''],
+        why: ['온밥의 정성', '세 가지 약속', ''],
+        gal: ['상차림', '오늘의 밥상', ''],
+        info: ['영업 안내', '오시는 길', '']
+      },
+      svc: [
+        ['김이 모락 김치찌개', '직접 담근 김치와 돼지고기를 넉넉하게 넣었습니다.', '9,000원'],
+        ['제육볶음 백반', '매일 아침 양념한 제육과 다섯 가지 반찬.', '11,000원'],
+        ['한상 차림', '제철 나물과 조림, 구이를 한 번에 올립니다.', '상담 후'],
+        ['단체 모임 상', '회식과 가족 모임 방을 예약받습니다.', '예약 문의']
+      ],
+      why: [
+        ['매일 아침 장 봐서', '반찬은 아침마다 새로 만듭니다.'],
+        ['국내산 재료', '쌀과 채소는 국내산만 씁니다.'],
+        ['양은 넉넉하게', '배가 부르다고 하실 때까지 담아 드립니다.']
+      ],
+      gal: ['김치찌개 한 뚝배기', '나물 반찬', '제육볶음', '보리밥상'],
+      hrs: [['평일', '10:30 – 21:30'], ['토요일', '10:30 – 22:00'], ['일요일', '10:30 – 20:30']],
+      note: '브레이크 타임은 오후 3시부터 5시까지입니다.',
+      addr: '인천 부평구 시장로 00, 1층 (예시)', landmark: '부평시장역 1번 출구 도보 3분',
+      cta: ['예약 문의', '오늘 한 끼, 정성껏 대접합니다', '단체 모임은 방을 미리 예약해 주세요.', '점심 특선은 평일 오후 3시까지']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 한지 크림·갈색',
+      desc: '한지 같은 크림색과 갈색, 동글동글한 글씨. 할머니 손맛이 느껴지는 따뜻한 스타일입니다.',
+      hero: 'card', items: 'tiles', whyL: 'cards', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#FBF4E8', sf: '#FFFBF3', sf2: '#F2E3CC', ink: '#31231A', mut: '#6C5543',
+      acc: '#92400E', aci: '#FFFFFF', acc2: '#F3CF9A', ac2i: '#31231A', ln: '#E9D8C0',
+      hg1: '#F7E9D3', hg2: '#EFD9B9', hi: '#31231A', hm: '#5C4737', r: 26,
+      gc: ['#92400E', '#F3CF9A', '#D97706', '#EFE2CC'],
+      sc: ['#F3E1C6', '#92400E', '#F3CF9A', '#4A3323', '#FFFBF3'],
+      shop: '할머니 손맛 밥상', phone: '032-000-0023', nav: ['오늘의 밥상', '이야기', '오시는 길'],
+      kicker: '한지 같은 정다운 밥상',
+      h1: '할머니가\n차려 주는 밥',
+      sub: '오래된 솥에서 지은 밥과 된장국 한 그릇. 정이 가득한 시골 밥상을 부평에서 만나 보세요.',
+      ctas: ['오늘의 밥상', '단체 예약'], chips: ['청국장', '보리밥', '수제 반찬'], badge: '손맛 그대로',
+      heads: {
+        svc: ['오늘의 밥상', '정성껏 차렸어요', ''],
+        why: ['할머니의 마음', '세 가지 마음', ''],
+        gal: ['오늘의 밥상', '정다운 상차림', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['청국장 정식', '직접 띄운 청국장과 보리밥을 냅니다.', '10,000원'],
+        ['시골 보리밥', '제철 나물과 쌈을 골고루 올립니다.', '9,000원'],
+        ['수제 반찬', '반찬은 매일 아침 장을 봐서 만듭니다.', '포장 가능'],
+        ['집밥 포장', '손님 그릇에 정성껏 담아 드립니다.', '전화 주문']
+      ],
+      why: [
+        ['천천히 끓여', '국물은 아침부터 저녁까지 끓입니다.'],
+        ['제철 재료', '그 계절에 맛있는 것만 올립니다.'],
+        ['정을 담아', '밥이 모자라면 언제든 더 드립니다.']
+      ],
+      gal: ['된장국 한 뚝배기', '나물 한 접시', '열무김치', '보리밥 한 그릇'],
+      hrs: [['화–일', '10:00 – 21:00'], ['브레이크', '15:00 – 17:00'], ['월요일', '휴무']],
+      note: '일요일 저녁은 재료가 떨어지면 일찍 닫습니다.',
+      addr: '인천 부평구 원적로 00, 1층 (예시)', landmark: '산곡역 1번 출구 도보 5분',
+      cta: ['문의 안내', '밥 한 그릇 더 챙겨 드릴게요', '예약과 포장 주문을 전화로 받습니다.', '단체는 10명부터 예약 가능합니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 흑갈색·금',
+      desc: '검은 흑갈색 바탕에 금빛 포인트, 명조 제목. 제철 코스 한상에 어울리는 다크형입니다.',
+      hero: 'full', items: 'price', whyL: 'num', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#14100D', sf: '#1F1915', sf2: '#2D241D', ink: '#F5EEE3', mut: '#C3B2A0',
+      acc: '#D9A441', aci: '#1A1305', acc2: '#46362A', ac2i: '#F5EEE3', ln: '#382C22',
+      hg1: '#241B14', hg2: '#14100D', hi: '#F5EEE3', hm: '#C3B2A0', r: 5,
+      gc: ['#D9A441', '#46362A', '#8B3A2E', '#1F1915'],
+      sc: ['#221913', '#D9A441', '#4A392D', '#0A0705', '#F5EEE3'],
+      shop: '한상 차림터', phone: '032-000-0024', nav: ['코스', '예약', '오시는 길'],
+      kicker: '제철 한식 다이닝',
+      h1: '한 상에 담은\n사계절',
+      sub: '제철 재료로 차린 코스 한상. 조용한 방에서 특별한 자리를 준비합니다.',
+      ctas: ['예약하기', '코스 안내'], chips: ['점심 코스', '저녁 코스', '룸 예약'],
+      heads: {
+        svc: ['코스 안내', '코스와 가격', ''],
+        why: ['차림터의 기준', '세 가지 기준', ''],
+        gal: ['한 상', '정갈한 차림', ''],
+        info: ['예약 안내', '오시는 길', '']
+      },
+      svc: [
+        ['점심 한상', '국과 반찬 여섯 가지, 생선구이를 곁들입니다.', '28,000원'],
+        ['저녁 한상', '제철 요리 여섯 가지와 갈비찜을 냅니다.', '55,000원'],
+        ['특별 한상', '제철 해산물과 한우 요리를 차립니다.', '80,000원'],
+        ['룸 예약', '4인부터 12인까지 조용한 방이 있습니다.', '예약제']
+      ],
+      why: [
+        ['제철만', '반기마다 바뀌는 제철 재료로 차립니다.'],
+        ['제대로 끓인', '육수는 매일 새로 냅니다.'],
+        ['조용한 자리', '대화에 집중할 수 있는 방을 준비합니다.']
+      ],
+      gal: ['제철 전채', '갈비찜', '계절 생선', '죽 한 그릇'],
+      hrs: [['점심', '11:30 – 14:30'], ['저녁', '17:30 – 21:30'], ['월요일', '휴무']],
+      note: '예약은 하루 전까지 받습니다.',
+      addr: '인천 부평구 길주로 00, 2층 (예시)', landmark: '부평구청역 3번 출구 앞',
+      cta: ['예약하기', '특별한 날, 조용한 한 상', '인원과 예산을 알려 주시면 코스를 제안해 드립니다.', '예약제 · 하루 전까지 접수']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 9. 학원 ───────────────────────────────────────────────────────── */
+F({
+  id: 'acad', emoji: '📚', name: '학원',
+  desc: '수업 안내와 상담 예약을 알기 쉽게 정리한 학원 홈페이지입니다.',
+  templates: [
+    {
+      short: '신뢰형', name: '신뢰형 · 인디고·옐로',
+      desc: '인디고색과 노란 포인트. 수업 안내와 상담 절차를 믿음직하게 보여 주는 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'mosaic', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#F5F6FF', sf: '#FFFFFF', sf2: '#E8EAFE', ink: '#14163A', mut: '#4B4E7A',
+      acc: '#3730A3', aci: '#FFFFFF', acc2: '#FDE047', ac2i: '#14163A', ln: '#DADCFA',
+      hg1: '#EEF0FF', hg2: '#D6DAFD', hi: '#14163A', hm: '#3C3F6D', r: 16,
+      gc: ['#3730A3', '#FDE047', '#6366F1', '#E0E7FF', '#818CF8'],
+      sc: ['#DCE0FC', '#3730A3', '#FDE047', '#1E1B4B', '#FFFFFF'],
+      shop: '한빛학원', phone: '032-000-0025', nav: ['수업 안내', '상담 신청', '오시는 길'],
+      kicker: '부평 · 초중등 전문',
+      h1: '성적보다 먼저,\n공부하는 힘',
+      sub: '아이마다 다른 출발점을 살피고, 스스로 공부하는 습관을 만듭니다. 진도보다 이해를 먼저 봅니다.',
+      ctas: ['상담 신청', '수업 안내'], chips: ['초등', '중등', '내신 대비'], badge: '소수 정예',
+      heads: {
+        svc: ['수업 안내', '이런 수업을 합니다', ''],
+        why: ['한빛의 약속', '세 가지 약속', ''],
+        gal: ['학원 풍경', '배움이 있는 교실', ''],
+        info: ['상담 안내', '오시는 길', '']
+      },
+      svc: [
+        ['초등 기초', '읽고 쓰고 셈하는 힘을 차분히 다집니다.', '주 3회'],
+        ['중등 내신', '학교별 시험 범위에 맞춰 대비합니다.', '주 2회'],
+        ['고등 수능', '개념부터 실전까지 단계별로 이끕니다.', '소수 정예'],
+        ['학습 상담', '월 1회 학부모와 학습 상황을 나눕니다.', '무료']
+      ],
+      why: [
+        ['소수 정예 반', '한 반 6명 이내로 지도합니다.'],
+        ['매일 피드백', '오늘 틀린 문제는 그날 다시 봅니다.'],
+        ['솔직한 상담', '아이에게 필요한 공부만 권합니다.']
+      ],
+      gal: ['교실', '자습실', '칠판', '도서 코너', '상담실'],
+      hrs: [['평일', '14:00 – 22:00'], ['토요일', '10:00 – 16:00'], ['일요일', '휴무']],
+      note: '상담은 전화 예약 후 방문해 주세요.',
+      addr: '인천 부평구 부평대로 00, 학원빌딩 5층 (예시)', landmark: '부평역 1번 출구 도보 5분',
+      cta: ['상담 신청', '아이에게 맞는 공부를 찾아요', '지금 학교와 성적을 간단히 알려 주시면 상담 일정을 잡아 드립니다.', '상담은 무료 · 30분 정도']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 민트·크림',
+      desc: '민트색과 크림, 동글동글한 글씨. 아이들의 첫 공부방다운 포근한 스타일입니다.',
+      hero: 'band', items: 'tiles', whyL: 'cards', galL: 'strip', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#F5FBF8', sf: '#FFFFFF', sf2: '#E3F4EC', ink: '#14302A', mut: '#4C6B63',
+      acc: '#0F766E', aci: '#FFFFFF', acc2: '#FDE68A', ac2i: '#14302A', ln: '#D2EAE1',
+      hg1: '#ECF9F3', hg2: '#D2F0E4', hi: '#14302A', hm: '#3D5E57', r: 24,
+      gc: ['#0F766E', '#FDE68A', '#38BDF8', '#FFF1DC'],
+      sc: ['#D5F1E5', '#0F766E', '#FDE68A', '#1B453C', '#FFFFFF'],
+      shop: '꿈나무 공부방', phone: '032-000-0026', nav: ['수업 메뉴', '체험 수업', '오시는 길'],
+      kicker: '초등 아이들의 첫 공부방',
+      h1: '공부가 재미있어지는\n작은 습관',
+      sub: '짧게, 매일, 즐겁게. 아이가 스스로 책상에 앉는 습관을 함께 만들어 갑니다.',
+      ctas: ['무료 체험', '상담 신청'], chips: ['초등 1~6학년', '국어·수학', '독서·논술'], badge: '체험 수업',
+      heads: {
+        svc: ['수업 메뉴', '이런 수업이 있어요', ''],
+        why: ['꿈나무의 다짐', '세 가지 다짐', ''],
+        gal: ['공부방 풍경', '아이들의 자리', ''],
+        info: ['학원 안내', '오시는 길', '']
+      },
+      svc: [
+        ['국어·독서', '책을 좋아하게 만드는 독서 수업입니다.', '주 2회'],
+        ['수학·연산', '개념을 그림으로 이해하고 풀어요.', '주 3회'],
+        ['초등 논술', '생각을 글로 정리하는 연습을 합니다.', '주 1회'],
+        ['방과 후 숙제', '등원 후 숙제를 끝내고 갑니다.', '매일']
+      ],
+      why: [
+        ['작은 반', '한 반 5명, 선생님이 모두 챙깁니다.'],
+        ['칭찬 한마디', '틀려도 다시 해 볼 용기를 줍니다.'],
+        ['이야기하는 학원', '아이 변화를 학부모님께 알려 드립니다.']
+      ],
+      gal: ['독서 코너', '수학 보드', '글쓰기 시간', '체험 교구'],
+      hrs: [['평일', '13:00 – 20:00'], ['토요일', '10:00 – 13:00'], ['일요일', '휴무']],
+      note: '체험 수업은 무료이며 30분입니다.',
+      addr: '인천 부평구 시장로 00, 2층 (예시)', landmark: '부평시장역 3번 출구 앞',
+      cta: ['상담 신청', '작은 습관부터 같이 만들어요', '아이 이름과 학년을 남겨 주시면 체험 수업 시간을 안내해 드립니다.', '무료 체험 수업 진행 중']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 네이비·민트',
+      desc: '짙은 남색에 민트빛 포인트, 굵은 제목. 입시 진단과 관리를 강조한 다크형입니다.',
+      hero: 'full', items: 'price', whyL: 'checks', galL: 'grid', info: 'band', hd: 'plain', mk: 0, df: 'Black Han Sans',
+      bg: '#0B1220', sf: '#131D30', sf2: '#1D2B44', ink: '#EFF4FA', mut: '#B2C1D6',
+      acc: '#5EEAD4', aci: '#062A26', acc2: '#24364F', ac2i: '#EFF4FA', ln: '#263850',
+      hg1: '#101A2E', hg2: '#0B1220', hi: '#EFF4FA', hm: '#B2C1D6', r: 8,
+      gc: ['#5EEAD4', '#24364F', '#3B82F6', '#131D30'],
+      sc: ['#0F1B32', '#5EEAD4', '#24364F', '#050A14', '#EFF4FA'],
+      shop: '프라임 입시전문학원', phone: '032-000-0027', nav: ['프로그램', '진단 상담', '오시는 길'],
+      kicker: '수능 · 내신 · 컨설팅',
+      h1: '성적을 바꾸는\n시스템',
+      sub: '데이터 기반 진단으로 약점을 정확히 찾고, 수능까지 설계합니다.',
+      ctas: ['진단 상담', '수업 안내'], chips: ['고등 전문', '내신', '수능'],
+      heads: {
+        svc: ['수업 안내', '프로그램과 기준', ''],
+        why: ['프라임 시스템', '세 가지 시스템', ''],
+        gal: ['학원 풍경', '집중하는 교실', ''],
+        info: ['상담 안내', '오시는 길', '']
+      },
+      svc: [
+        ['수능 종합반', '국·영·수·탐구를 매일 점검합니다.', '월 65만원~'],
+        ['내신 대비반', '학교별 기출과 서술형을 집중 지도합니다.', '월 45만원~'],
+        ['1:1 컨설팅', '월 1회 입시 전략을 설계합니다.', '별도 상담'],
+        ['자습 관리반', '출석과 질문까지 관리합니다.', '월 25만원~']
+      ],
+      why: [
+        ['진단 먼저', '학습 검사로 약점을 정확히 찾습니다.'],
+        ['매일 점검', '데일리 테스트로 오늘을 확인합니다.'],
+        ['담당제', '과목별 담임이 끝까지 책임집니다.']
+      ],
+      gal: ['강의실', '자습실', '개별 컨설팅', '진단 테스트'],
+      hrs: [['평일', '14:00 – 22:30'], ['토요일', '09:00 – 17:00'], ['일요일', '상담 예약']],
+      note: '진단 테스트는 예약 후 1시간입니다.',
+      addr: '인천 부평구 길주로 00, 프라임타워 8층 (예시)', landmark: '부평구청역 2번 출구 앞',
+      cta: ['진단 상담', '성적표보다 정확한 진단', '학습 검사 후 1주일 안에 결과를 설명해 드립니다.', '예약제 · 무료 컨설팅']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 10. 카페 (홍보 영상 포함) ─────────────────────────────────────── */
+F({
+  id: 'cafe', emoji: '☕', name: '카페',
+  desc: '커피 향과 메뉴, 분위기를 담은 카페 홈페이지입니다. 홍보 영상도 함께 넣었습니다.',
+  templates: [
+    {
+      short: '미니멀형', name: '미니멀 클린형 · 화이트·카라멜',
+      desc: '흰 바탕에 카라멜색 포인트. 메뉴와 원두를 담백하게 보여 주는 기본형입니다.',
+      hero: 'split', items: 'rows', whyL: 'checks', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#FBF9F6', sf: '#FFFFFF', sf2: '#F2ECE4', ink: '#2A2018', mut: '#66574A',
+      acc: '#9A5B25', aci: '#FFFFFF', acc2: '#E8D5BE', ac2i: '#2A2018', ln: '#E8DED2',
+      hg1: '#F7F1E8', hg2: '#EFE2D0', hi: '#2A2018', hm: '#584A3D', r: 14,
+      gc: ['#9A5B25', '#E8D5BE', '#6B8E6A', '#F3E9DC'],
+      sc: ['#F0E4D4', '#9A5B25', '#E8D5BE', '#3E3023', '#FFFFFF'],
+      shop: '커피공방 소소', phone: '032-000-0028', nav: ['메뉴', '원두', '오시는 길'],
+      kicker: '매일 아침 직접 볶는 커피',
+      h1: '오늘 마시기 좋은\n커피 한 잔',
+      sub: '매일 아침 조금씩 볶습니다. 원두 설명을 들어 보시고 입맛에 맞는 한 잔을 골라 보세요.',
+      ctas: ['메뉴 보기', '원두 주문'], chips: ['핸드드립', '디카페인', '원두 판매'], badge: '직접 로스팅',
+      heads: {
+        svc: ['메뉴', '커피와 음료', ''],
+        why: ['소소한 약속', '세 가지 약속', ''],
+        gal: ['카페 풍경', '오늘의 한 잔', ''],
+        info: ['매장 안내', '오시는 길', '']
+      },
+      svc: [
+        ['아메리카노', '매일 볶은 원두로 내리는 기본 커피입니다.', '4,500원'],
+        ['라떼', '고소한 우유와 어우러진 부드러운 라떼.', '5,000원'],
+        ['핸드드립', '원두별 향을 천천히 음미하는 한 잔.', '6,000원'],
+        ['디저트', '매일 아침 구운 스콘과 케이크.', '4,000원~']
+      ],
+      why: [
+        ['당일 로스팅', '원두는 당일 볶은 것만 씁니다.'],
+        ['조용한 자리', '한 시간 천천히 앉아 가실 수 있습니다.'],
+        ['컵 가져오면', '텀블러를 쓰시면 500원 할인합니다.']
+      ],
+      gal: ['라테아트', '핸드드립', '창가 자리', '드립백 포장'],
+      hrs: [['매일', '08:00 – 21:00'], ['주문 마감', '20:30'], ['월요일', '원두 판매만']],
+      note: '와이파이와 콘센트 자리가 있습니다.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평역 3번 출구 골목',
+      vid: { src: 'video-cafe.mp4', poster: 'poster-cafe.jpg', title: '커피 한 잔 내리는 시간', desc: '에스프레소가 잔에 내려 쌓이고, 갓 구운 크루아상이 함께 오릅니다.', cap: '커피공방 소소 홍보 영상 · 예시 영상(7초) · 소리와 함께 보세요' },
+      cta: ['원두 주문', '집에서도 소소한 커피', '원두 분쇄도와 배달 일정을 문자로 안내해 드립니다.', '전화 주문 · 당일 로스팅 원두']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 크림·우드',
+      desc: '크림색과 나무색, 동글동글한 글씨. 골목 다방의 정다운 분위기를 담은 스타일입니다.',
+      hero: 'card', items: 'tiles', whyL: 'cards', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#FCF6EC', sf: '#FFFCF6', sf2: '#F3E7D2', ink: '#33261A', mut: '#6E5947',
+      acc: '#A65E2E', aci: '#FFFFFF', acc2: '#F2D1A0', ac2i: '#33261A', ln: '#EADBC4',
+      hg1: '#F9EDDA', hg2: '#F0DFC3', hi: '#33261A', hm: '#5E4A39', r: 28,
+      gc: ['#A65E2E', '#F2D1A0', '#7F9A65', '#F6E7CE'],
+      sc: ['#F3E4CD', '#A65E2E', '#F2D1A0', '#4A3828', '#FFFCF6'],
+      shop: '달빛 다방', phone: '032-000-0029', nav: ['다방 메뉴', '이야기', '오시는 길'],
+      kicker: '골목 끝, 작은 다방',
+      h1: '달빛 아래\n커피 한 잔',
+      sub: '오래된 골목 다방처럼 조용하고 정다운 공간. 창가에 앉아 천천히 시간을 보내세요.',
+      ctas: ['오늘의 메뉴', '단골 되기'], chips: ['수제 케이크', '딩에커피', '브런치'], badge: '수제 디저트',
+      heads: {
+        svc: ['다방 메뉴', '정성껏 만든 메뉴', ''],
+        why: ['달빛 다방', '세 가지 이야기', ''],
+        gal: ['다방 풍경', '달빛 같은 시간', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['딩에커피', '우유를 살살 저어 만든 달빛 다방의 시그니처.', '5,500원'],
+        ['바닐라 라떼', '직접 만든 바닐라 시럽을 넣었습니다.', '5,500원'],
+        ['수제 케이크', '매일 아침 한 판씩 굽는 케이크입니다.', '5,000원~'],
+        ['브런치 세트', '커피와 샌드위치, 과일을 함께 냅니다.', '12,000원']
+      ],
+      why: [
+        ['오래된 골목', '25년 된 다방 자리를 그대로 살렸습니다.'],
+        ['직접 만든 시럽', '설탕에 살구와 바닐라를 직접 담급니다.'],
+        ['천천히 드세요', '손님이 오래 앉아도 눈치 주지 않습니다.']
+      ],
+      gal: ['창가 자리', '딩에커피', '수제 케이크', '오래된 시계'],
+      hrs: [['화–일', '09:00 – 22:00'], ['라스트 오더', '21:30'], ['월요일', '휴무']],
+      note: '반려동물과는 함께 들어올 수 없습니다.',
+      addr: '인천 부평구 충선로 00, 1층 (예시)', landmark: '부평시장역 1번 출구 도보 4분',
+      vid: { src: 'video-cafe.mp4', poster: 'poster-cafe.jpg', title: '다방의 아침, 영상으로', desc: '커피가 잔에 내려앉고 크루아상이 갓 구워집니다.', cap: '달빛 다방 홍보 영상 · 예시 영상(7초)' },
+      cta: ['전화 주문', '창가 자리 비워 둘게요', '케이크 주문과 자리 예약을 전화로 받습니다.', '예약은 당일 오전까지']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 모카·골드',
+      desc: '짙은 모카색과 골드, 명조 제목. 스페셜티 원두와 테이스팅에 어울리는 다크형입니다.',
+      hero: 'poster', items: 'price', whyL: 'num', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#14100E', sf: '#1E1815', sf2: '#2B231E', ink: '#F4EDE5', mut: '#C4B4A5',
+      acc: '#E0B36A', aci: '#1C1305', acc2: '#46362C', ac2i: '#F4EDE5', ln: '#382D25',
+      hg1: '#241D18', hg2: '#14100E', hi: '#F4EDE5', hm: '#C4B4A5', r: 6,
+      gc: ['#E0B36A', '#46362C', '#8A5A3B', '#1E1815'],
+      sc: ['#211A15', '#E0B36A', '#46362C', '#0A0806', '#F4EDE5'],
+      shop: '로스터리 카페 오브', phone: '032-000-0030', nav: ['원두', '테이스팅', '매장'],
+      kicker: '스페셜티 로스터리',
+      h1: '원두의 향을\n설계합니다',
+      sub: '원산지별 생두를 골라 프로파일을 설계합니다. 커피의 첫 향부터 마지막 여운까지.',
+      ctas: ['원두 컬렉션', '테이스팅 예약'], chips: ['스페셜티', '콜드브루', '테이스팅'],
+      heads: {
+        svc: ['컬렉션', '원두와 가격', ''],
+        why: ['오브의 원칙', '세 가지 원칙', ''],
+        gal: ['공간', '커피를 향해', ''],
+        info: ['매장 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['시그니처 블렌드', '초콜릿과 견과류의 균형 잡힌 향미입니다.', '200g 18,000원'],
+        ['에티오피아 싱글', '꽃향과 과일의 산미가 선명합니다.', '200g 22,000원'],
+        ['콜드브루 병', '12시간 저온 추출로 부드럽습니다.', '750ml 14,000원'],
+        ['테이스팅 코스', '3종의 커피를 비교해 보는 클래스.', '1인 30,000원']
+      ],
+      why: [
+        ['당일 로스팅', '주문 수량만큼만 그날 볶습니다.'],
+        ['원산지 투명', '생두 이력과 향미를 카드로 알려 드립니다.'],
+        ['바리스타 상주', '원두 상담과 추출 추천을 도와드립니다.']
+      ],
+      gal: ['로스터기', '시그니처 블렌드', '핸드드립 바', '과일 향'],
+      hrs: [['평일', '09:00 – 20:00'], ['토요일', '10:00 – 21:00'], ['일요일', '10:00 – 19:00']],
+      note: '테이스팅 코스는 하루 전 예약제입니다.',
+      addr: '인천 부평구 길주로 00, 1층 (예시)', landmark: '부평구청역 3번 출구 도보 3분',
+      vid: { src: 'video-cafe.mp4', poster: 'poster-cafe.jpg', title: '원두가 잔에 담기기까지', desc: '에스프레소 추출과 갓 구운 빵의 향을 영상에 담았습니다.', cap: '로스터리 카페 오브 홍보 영상 · 예시 영상(7초)' },
+      cta: ['테이스팅 예약', '커피의 향을 함께 나눠요', '원두 상담과 테이스팅 예약을 전화로 받습니다.', '예약제 · 하루 전까지']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 11. 꽃집 ──────────────────────────────────────────────────────── */
+F({
+  id: 'flower', emoji: '💐', name: '꽃집',
+  desc: '꽃다발과 화분, 계절 꽃을 소개하는 꽃집 홈페이지입니다.',
+  templates: [
+    {
+      short: '플라워형', name: '화사한 플라워형 · 화이트·핑크',
+      desc: '흰 바탕에 핑크빛 포인트. 꽃다발과 꽃바구니를 밝고 화사하게 보여 주는 기본형입니다.',
+      hero: 'center', items: 'cards', whyL: 'cards', galL: 'mosaic', info: 'split', hd: 'plain', mk: 0, df: 'Jua',
+      bg: '#FFF7FA', sf: '#FFFFFF', sf2: '#FCE7F0', ink: '#331B27', mut: '#75505F',
+      acc: '#BE185D', aci: '#FFFFFF', acc2: '#FBCFE8', ac2i: '#331B27', ln: '#F4D8E4',
+      hg1: '#FDEEF5', hg2: '#FAD3E4', hi: '#331B27', hm: '#6B4554', r: 22,
+      gc: ['#BE185D', '#FBCFE8', '#86EFAC', '#FDF2F8', '#F472B6'],
+      sc: ['#FBDCE9', '#BE185D', '#FBCFE8', '#4E2739', '#FFFFFF'],
+      shop: '꽃집 봄날', phone: '032-000-0031', nav: ['꽃 선물', '주문 안내', '오시는 길'],
+      kicker: '매일 아침 들어오는 꽃',
+      h1: '오늘의 꽃을\n전해 드려요',
+      sub: '기념일 꽃다발부터 집들이 화분까지. 받는 분을 생각하며 그날 아침 꽃으로 다발을 만듭니다.',
+      ctas: ['꽃다발 주문', '오늘의 꽃'], chips: ['꽃다발', '꽃바구니', '화분·식물'], badge: '당일 배달',
+      heads: {
+        svc: ['꽃 선물', '이런 꽃을 준비합니다', ''],
+        why: ['봄날의 약속', '세 가지 약속', ''],
+        gal: ['꽃 사진', '오늘의 꽃다발', ''],
+        info: ['가게 안내', '영업시간과 오시는 길', '']
+      },
+      svc: [
+        ['꽃다발', '계절 꽃으로 받는 분의 취향에 맞춰 다발을 만듭니다.', '30,000원~'],
+        ['꽃바구니', '개업·생일·감사 선물로 가장 많이 찾으시는 상품.', '50,000원~'],
+        ['화분·식물', '초보자도 키우기 쉬운 식물을 추천해 드립니다.', '15,000원~'],
+        ['꽃 수업', '원데이 클래스로 나만의 꽃다발을 만들어요.', '50,000원']
+      ],
+      why: [
+        ['아침 꽃만', '매일 아침 들어온 꽃만 씁니다.'],
+        ['취향대로', '좋아하는 색과 꽃을 말씀해 주세요.'],
+        ['당일 배달', '부평 인근은 당일 배달이 가능합니다.']
+      ],
+      gal: ['봄 꽃다발', '핑크 장미', '개업 꽃바구니', '초록 화분', '계절 꽃다발'],
+      hrs: [['평일', '09:30 – 19:30'], ['토요일', '09:30 – 19:00'], ['일요일', '10:00 – 17:00']],
+      note: '당일 배달은 오후 2시까지 주문해 주세요.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평역 2번 출구 골목',
+      cta: ['주문 문의', '꽃 한 다발, 마음을 전하세요', '어떤 날인지 알려 주시면 어울리는 꽃을 골라 드립니다.', '당일 배달 · 카드 메시지 무료']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 피치·그린',
+      desc: '살구빛 크림과 초록색. 화분과 정원식물을 정답게 소개하는 스타일입니다.',
+      hero: 'card', items: 'tiles', whyL: 'quote', galL: 'pol', info: 'ticket', hd: 'plain', mk: 0, df: 'Hanna',
+      bg: '#FBF8F2', sf: '#FFFDF8', sf2: '#F6E9DC', ink: '#2E2A1E', mut: '#665C44',
+      acc: '#4D7C0F', aci: '#FFFFFF', acc2: '#FCD5B5', ac2i: '#2E2A1E', ln: '#E9DEC8',
+      hg1: '#F8EFE2', hg2: '#F1E1CC', hi: '#2E2A1E', hm: '#57503A', r: 26,
+      gc: ['#4D7C0F', '#FCD5B5', '#F472B6', '#F7EBDD'],
+      sc: ['#F3E6D5', '#4D7C0F', '#FCD5B5', '#3E3A28', '#FFFDF8'],
+      shop: '초록꽃집', phone: '032-000-0032', nav: ['식물 메뉴', '관리 안내', '오시는 길'],
+      kicker: '식물과 함께하는 집',
+      h1: '집에 초록을\n들입혀요',
+      sub: '꽃보다 오래 곁에 있는 화분과 정원식물. 키우기 쉬운 것부터 차근차근 추천해 드립니다.',
+      ctas: ['식물 상담', '화분 보기'], chips: ['관엽 식물', '꽃 배달', '정원 상담'], badge: '키우기 상담',
+      heads: {
+        svc: ['식물 메뉴', '이런 식물을 키워요', ''],
+        why: ['초록꽃집의 마음', '세 가지 마음', ''],
+        gal: ['식물 소식', '집에 온 초록', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['몬스테라·관엽', '집안 공기를 바꿔 주는 듬직한 식물입니다.', '25,000원~'],
+        ['선인장·다육', '물 주는 걸 잊어도 괜찮은 식물입니다.', '8,000원~'],
+        ['꽃 배달', '생일·개업에 어울리는 꽃다발을 배달합니다.', '30,000원~'],
+        ['정원 관리', '베란다와 마당 정원을 같이 가꿉니다.', '상담 후']
+      ],
+      why: [
+        ['키우기 쉽게', '집 환경에 맞는 식물만 권합니다.'],
+        ['관리법 안내', '물 주는 시기와 빛을 꼼꼼히 알려 드립니다.'],
+        ['살아 있는 꽃', '매일 아침 상태를 확인해 들입니다.']
+      ],
+      gal: ['몬스테라', '다육 정원', '베란다 정원', '꽃다발'],
+      hrs: [['화–일', '10:00 – 19:00'], ['월요일', '휴무'], ['꽃 배달', '전화 주문']],
+      note: '배달은 오전에 주문하시면 당일 가능합니다.',
+      addr: '인천 부평구 시장로 00, 1층 (예시)', landmark: '부평시장역 1번 출구 앞',
+      cta: ['식물 상담', '식물이 자꾸 시들까요?', '살고 있는 환경을 알려 주시면 잘 맞는 식물을 찾아 드립니다.', '전화 상담 언제든 환영합니다']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 포레스트·블러시',
+      desc: '깊은 숲색 바탕에 분홍빛 포인트. 웨딩·공간 데코레이션에 어울리는 다크형입니다.',
+      hero: 'full', items: 'price', whyL: 'num', galL: 'col', info: 'band', hd: 'plain', mk: 0, df: 'Hahmlet',
+      bg: '#0E1914', sf: '#16251E', sf2: '#1F342A', ink: '#F1F6F0', mut: '#B2C7B9',
+      acc: '#F4A7B9', aci: '#2A0E16', acc2: '#2B4638', ac2i: '#F1F6F0', ln: '#273D31',
+      hg1: '#16281F', hg2: '#0E1914', hi: '#F1F6F0', hm: '#B2C7B9', r: 6,
+      gc: ['#F4A7B9', '#2B4638', '#7A9E7E', '#16251E'],
+      sc: ['#13221A', '#F4A7B9', '#2B4638', '#07100B', '#F1F6F0'],
+      shop: '플라워 아뜰리에 온', phone: '032-000-0033', nav: ['서비스', '포트폴리오', '문의'],
+      kicker: '플라워 디자인 스튜디오',
+      h1: '꽃으로\n공간을 말합니다',
+      sub: '웨딩, 브랜드 오픈, 공간 데코레이션까지. 공간의 분위기를 꽃으로 설계합니다.',
+      ctas: ['프로젝트 문의', '포트폴리오'], chips: ['웨딩 플라워', '공간 데코', '프리저브드'],
+      heads: {
+        svc: ['서비스', '플라워 디자인과 가격', ''],
+        why: ['아뜰리에 온', '세 가지 원칙', ''],
+        gal: ['포트폴리오', '꽃으로 완성한 공간', ''],
+        info: ['상담 안내', '오시는 길', '']
+      },
+      svc: [
+        ['웨딩 부케', '신부의 드레스와 예식장에 맞춘 부케입니다.', '25만원~'],
+        ['공간 데코레이션', '매장과 오피스의 분위기를 꽃으로 바꿉니다.', '상담 후 견적'],
+        ['정기 꽃 장식', '매주 같은 요일에 꽃을 교체해 드립니다.', '월 15만원~'],
+        ['프리저브드', '오래 두고 보는 꽃 작품을 만듭니다.', '5만원~']
+      ],
+      why: [
+        ['색을 먼저', '공간의 팔레트에 맞는 꽃만 고릅니다.'],
+        ['구조를 고려', '보는 사람의 시선을 헤아려 배치합니다.'],
+        ['직접 세팅', '당일 현장에 가서 직접 완성합니다.']
+      ],
+      gal: ['웨딩 테이블', '브랜드 오픈', '시즌 꽃 장식', '부케 클로즈업'],
+      hrs: [['평일', '10:00 – 19:00'], ['토요일', '11:00 – 16:00'], ['일요일', '예약 상담']],
+      note: '웨딩 상담은 예식 3개월 전부터 가능합니다.',
+      addr: '인천 부평구 길주로 00, 2층 (예시)', landmark: '부평구청역 1번 출구 도보 4분',
+      cta: ['프로젝트 문의', '공간에 어울리는 꽃을 찾아요', '행사 일정과 공간 사진을 보내 주시면 제안서를 드립니다.', '예약제 상담 · 견적 무료']
+    }
+  ]
+});
+</script>
+<script>
+/* ── 12. 세탁소 ────────────────────────────────────────────────────── */
+F({
+  id: 'laundry', emoji: '🧺', name: '세탁소',
+  desc: '세탁 품목과 수거·배달 안내를 깔끔하게 정리한 세탁소 홈페이지입니다.',
+  templates: [
+    {
+      short: '청결형', name: '깔끔한 청결형 · 스카이·화이트',
+      desc: '맑은 하늘색과 흰색으로 깨끗하게. 세탁 품목과 가격을 한눈에 보여 주는 기본형입니다.',
+      hero: 'split', items: 'cards', whyL: 'num', galL: 'grid', info: 'split', hd: 'plain', mk: 0, df: 'Do Hyeon',
+      bg: '#F4FAFF', sf: '#FFFFFF', sf2: '#E4F2FC', ink: '#0F2A3D', mut: '#46647A',
+      acc: '#0369A1', aci: '#FFFFFF', acc2: '#BAE6FD', ac2i: '#0F2A3D', ln: '#D4E8F5',
+      hg1: '#EBF6FE', hg2: '#CFEAFB', hi: '#0F2A3D', hm: '#3A5A70', r: 18,
+      gc: ['#0369A1', '#BAE6FD', '#38BDF8', '#E8F5FE'],
+      sc: ['#D5ECFB', '#0369A1', '#BAE6FD', '#143A50', '#FFFFFF'],
+      shop: '깨끗한 세탁소', phone: '032-000-0034', nav: ['세탁 품목', '수거 안내', '오시는 길'],
+      kicker: '부평 · 수거와 배달까지',
+      h1: '맡기면 끝,\n찾아가 드립니다',
+      sub: '이불부터 정장, 운동화까지. 문 앞에서 받아 깨끗하게 돌려드리는 세탁소입니다.',
+      ctas: ['수거 신청', '세탁 품목'], chips: ['정장·코트', '이불·커튼', '운동화'], badge: '수거·배달',
+      heads: {
+        svc: ['세탁 품목', '이런 것을 맡기세요', ''],
+        why: ['깨끗한 약속', '세 가지 약속', ''],
+        gal: ['세탁소 풍경', '뽀송뽀송한 옷들', ''],
+        info: ['영업 안내', '오시는 길', '']
+      },
+      svc: [
+        ['정장·코트', '드라이클리닝부터 주름 정리까지 깔끔하게.', '7,000원~'],
+        ['이불·커튼', '대형 세탁기로 속까지 시원하게 씻습니다.', '12,000원~'],
+        ['운동화·가방', '손세탁으로 오염과 냄새를 잡아 드립니다.', '8,000원~'],
+        ['수선·보양', '단추 교체와 보양을 함께 해 드립니다.', '상담 후']
+      ],
+      why: [
+        ['수거·배달', '전화 한 통이면 문 앞까지 갑니다.'],
+        ['분리 세탁', '흰옷과 색옷을 따로 씻습니다.'],
+        ['한 번 더 확인', '작업이 끝나면 한 번 더 살펴봅니다.']
+      ],
+      gal: ['정장 정리', '이불 세탁', '운동화', '주름 정리'],
+      hrs: [['평일', '08:30 – 20:00'], ['토요일', '09:00 – 17:00'], ['일요일', '수거만']],
+      note: '수거와 배달은 오전 9시부터 오후 7시까지입니다.',
+      addr: '인천 부평구 부평대로 00, 1층 (예시)', landmark: '부평역 5번 출구 앞',
+      cta: ['수거 신청', '시간 되실 때 전화 주세요', '주소와 품목을 말씀해 주시면 문 앞으로 수거하러 갑니다.', '수거·배달 무료 · 3만원 이상']
+    },
+    {
+      short: '감성형', name: '따뜻한 감성형 · 크림·코랄',
+      desc: '크림색과 코랄색, 동글동글한 글씨. 동네 세탁소의 넉넉한 정성을 담은 스타일입니다.',
+      hero: 'center', items: 'rows', whyL: 'cards', galL: 'strip', info: 'ticket', hd: 'plain', mk: 1, df: 'Jua',
+      bg: '#FFF8F3', sf: '#FFFDFA', sf2: '#FCEBDD', ink: '#33221A', mut: '#6E5141',
+      acc: '#C2410C', aci: '#FFFFFF', acc2: '#FDBA74', ac2i: '#33221A', ln: '#EFDCCB',
+      hg1: '#FFEFE3', hg2: '#FBD9C2', hi: '#33221A', hm: '#5E4334', r: 26,
+      gc: ['#C2410C', '#FDBA74', '#FB923C', '#FDEDE0'],
+      sc: ['#FBE6D6', '#C2410C', '#FDBA74', '#4A2F22', '#FFFDFA'],
+      shop: '보송보송 세탁', phone: '032-000-0035', nav: ['맡길 품목', '가게 이야기', '오시는 길'],
+      kicker: '동네 세탁소 · 30년 손맛',
+      h1: '뽀송뽀송하게\n돌려드려요',
+      sub: '오래된 얼룩도, 까다로운 옷감도 차근차근 손봐서 새것처럼 돌려드립니다. 동네 세탁소의 정성을 믿어 보세요.',
+      ctas: ['오늘 맡기기', '가격 보기'], chips: ['정장·셔츠', '이불·패딩', '수선'], badge: '30년 경력',
+      heads: {
+        svc: ['맡길 품목', '이런 옷을 봅니다', ''],
+        why: ['보송보송', '세 가지 정성', ''],
+        gal: ['세탁소 풍경', '보송보송', ''],
+        info: ['가게 안내', '오시는 길', '']
+      },
+      svc: [
+        ['정장·셔츠', '드라이부터 다림질까지 가지런히.', '셔츠 3,500원'],
+        ['이불·패딩', '계절마다 새것처럼 보송하게.', '12,000원~'],
+        ['얼룩·오염 제거', '버리려던 옷도 한 번 맡겨 보세요.', '상담 후'],
+        ['수선·단추', '기장과 단추를 꼼꼼히 손봅니다.', '3,000원~']
+      ],
+      why: [
+        ['손으로 살펴', '옷 한 벌 한 벌 상태를 먼저 봅니다.'],
+        ['분리해서', '흰옷과 색옷을 따로 세탁합니다.'],
+        ['정성 다림질', '옷깃까지 꼼꼼하게 다립니다.']
+      ],
+      gal: ['정장 다림질', '패딩 세탁', '셔츠 접기', '포장'],
+      hrs: [['평일', '09:00 – 19:30'], ['토요일', '09:00 – 16:00'], ['일요일', '휴무']],
+      note: '급한 옷은 당일 마감도 가능합니다.',
+      addr: '인천 부평구 시장로 00, 1층 (예시)', landmark: '부평시장역 2번 출구 앞',
+      cta: ['전화 주문', '급한 옷은 당일에도 됩니다', '오전에 맡기시면 저녁에 찾으실 수 있어요.', '당일 마감 · 오전 11시까지 접수']
+    },
+    {
+      short: '고급형', name: '고급형 · 다크 네이비·스카이',
+      desc: '짙은 남색에 하늘빛 포인트, 굵은 제목. 프리미엄 클리닝과 멤버십에 어울리는 다크형입니다.',
+      hero: 'poster', items: 'price', whyL: 'checks', galL: 'mosaic', info: 'band', hd: 'plain', mk: 0, df: 'Black Han Sans',
+      bg: '#0D1420', sf: '#141E2E', sf2: '#1E2C42', ink: '#EFF4FA', mut: '#B0C0D4',
+      acc: '#7DD3FC', aci: '#062033', acc2: '#263B57', ac2i: '#EFF4FA', ln: '#26374F',
+      hg1: '#111B2C', hg2: '#0D1420', hi: '#EFF4FA', hm: '#B0C0D4', r: 6,
+      gc: ['#7DD3FC', '#263B57', '#3B82F6', '#141E2E', '#38BDF8'],
+      sc: ['#101B2E', '#7DD3FC', '#263B57', '#050912', '#EFF4FA'],
+      shop: '프리미엄 크리닝 클럽', phone: '032-000-0036', nav: ['서비스', '멤버십', '예약'],
+      kicker: '프리미엄 드라이클리닝',
+      h1: '옷이 달라지는\n관리법',
+      sub: '소재별 전문 세탁과 보양, 크리닝 전문팀이 옷 한 벌을 끝까지 살핍니다.',
+      ctas: ['멤버십 문의', '서비스 안내'], chips: ['프리미엄 클리닝', '패딩·가죽', '멤버십'],
+      heads: {
+        svc: ['서비스 메뉴', '전문 클리닝과 가격', ''],
+        why: ['클럽의 기준', '세 가지 기준', ''],
+        gal: ['클리닝', '관리된 옷들', ''],
+        info: ['영업 안내', '오시는 길', '']
+      },
+      svc: [
+        ['정장 프리미엄 케어', '소재별 약제와 손세탁을 적용합니다.', '18,000원~'],
+        ['패딩·가죽 세탁', '기름 묻은 패딩과 가죽 코트를 살립니다.', '35,000원~'],
+        ['명품 가방·신발', '전용 케어로 오염과 변색을 관리합니다.', '상담 후 견적'],
+        ['멤버십 정기 케어', '월 4벌 이상 무료 수거·배달합니다.', '월 8만원~']
+      ],
+      why: [
+        ['소재별 분류', '옷마다 다른 약제와 세탁 방식을 씁니다.'],
+        ['수거·배달', '아침·저녁 시간대 방문이 가능합니다.'],
+        ['세탁 보증', '세탁 후 품질 보증을 드립니다.']
+      ],
+      gal: ['정장 관리', '패딩 세탁', '가죽 케어', '신발 클리닝', '수거 서비스'],
+      hrs: [['평일', '08:00 – 20:00'], ['토요일', '09:00 – 18:00'], ['일요일', '예약 수거']],
+      note: '멤버십 고객은 무료 수거·배달을 해 드립니다.',
+      addr: '인천 부평구 길주로 00, 1층 (예시)', landmark: '부평구청역 2번 출구 앞',
+      cta: ['멤버십 문의', '옷을 오래 입는 방법을 압니다', '멤버십으로 정기 케어를 받아 보세요.', '예약제 수거 · 상담 환영']
+    }
+  ]
+});
+</script>
+<script>
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>
