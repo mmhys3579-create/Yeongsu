@@ -143,6 +143,28 @@ a{color:inherit}
 .tvid{display:inline-flex; align-items:center; gap:4px; align-self:flex-start; margin-bottom:8px; font-size:12.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:var(--card2); border:1px solid var(--line); color:var(--ink)}
 .fhint{font-size:13.5px; color:var(--mut); text-align:center; margin:18px 0 calc(24px + env(safe-area-inset-bottom)); line-height:1.6}
 
+/* ── 분야 화면: 상세 페이지 견본 카드 ── */
+.dsec{margin-top:22px}
+.dsec-h{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:23px; line-height:1.24; margin:0 2px 10px; letter-spacing:-.01em}
+.dcard{
+  display:flex; gap:12px; align-items:center; min-width:0;
+  background:var(--card); color:inherit; text-decoration:none;
+  border-radius:24px; padding:11px; box-shadow:var(--shadow);
+  transition:transform .14s ease-out;
+}
+.dcard:active{transform:scale(.98)}
+.dcard-art{flex:none; width:96px; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:var(--card2)}
+.dcard-art svg.scene{display:block; width:100%; height:100%}
+.dcard-body{display:flex; flex-direction:column; flex:1; min-width:0; padding:2px 4px 2px 0}
+.dcard-k{font-size:12.5px; font-weight:800; color:var(--orange); letter-spacing:.02em; line-height:1.35}
+.dcard-t{font-family:"Do Hyeon",Pretendard,sans-serif; font-weight:400; font-size:20px; line-height:1.24; margin:2px 0 3px; letter-spacing:-.01em}
+.dcard-d{font-size:14px; color:var(--mut); line-height:1.5; margin:0 0 8px}
+@media (min-width:780px){
+  .dcard-art{width:150px}
+  .dcard-t{font-size:24px}
+  .dcard-d{font-size:15px}
+}
+
 /* ── 견본 미리보기(모의 화면) ── */
 .mock{
   --mdf:"Do Hyeon",Pretendard,sans-serif;
@@ -567,6 +589,42 @@ a{color:inherit}
   .tw .wrap{padding-left:28px; padding-right:28px}
   .tw .hdr-in{padding:13px 28px}
   .tw .g-strip .gal-list{padding-left:28px; padding-right:28px; margin-left:-28px; margin-right:-28px}
+}
+
+/* ── 상세 페이지 견본 (.tw.dt) ─────────────────────────────────────────
+   분야마다 하나씩. 색·글꼴은 분야 첫 스타일의 변수를 그대로 쓴다. */
+.tw .dt-hero{background:linear-gradient(160deg,var(--h1),var(--h2)); color:var(--hi); padding:12px 0 30px}
+.tw .dt-crumb{display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; font-size:14px; font-weight:700; color:var(--hm); margin-bottom:10px; line-height:1.4}
+.tw .dt-crumb a{display:inline-flex; align-items:center; min-height:44px; color:inherit; text-decoration:underline; text-underline-offset:3px}
+.tw .dt-crumb em{font-style:normal}
+.tw .dt-hero-grid{display:flex; flex-direction:column; gap:16px}
+.tw .dt-art{position:relative; border-radius:calc(var(--r) + 4px); overflow:hidden; aspect-ratio:4/3; border:1px solid var(--ln); box-shadow:0 14px 30px rgba(0,0,0,.14); min-width:0}
+.tw .dt-art svg.scene{display:block; width:100%; height:100%}
+.tw .dt-badge{position:absolute; left:10px; bottom:10px; background:var(--sf); color:var(--ink); font-size:13px; font-weight:800; padding:6px 12px; border-radius:999px; border:1px solid var(--ln); box-shadow:0 6px 16px rgba(0,0,0,.18); line-height:1.3}
+.tw .dt-hero-tx{min-width:0}
+.tw .dt-k{display:inline-block; font-size:14px; font-weight:800; letter-spacing:.02em; color:var(--acc); background:var(--sf); border:1px solid var(--ln); padding:4px 12px; border-radius:999px; margin-bottom:10px; line-height:1.4}
+.tw .dt-title{font-family:var(--df); font-weight:400; font-size:clamp(30px,8.6vw,44px); line-height:1.14; letter-spacing:-.02em; margin-bottom:10px; text-wrap:balance}
+.tw .dt-lead{font-size:16.5px; color:var(--hm); line-height:1.62}
+.tw .dt-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:14px}
+.tw .dt-tags li{font-size:14px; font-weight:700; padding:5px 12px; border-radius:999px; background:var(--sf); color:var(--ink); line-height:1.4}
+.tw .dt-price{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-top:16px; background:var(--acc); color:var(--aci); border-radius:var(--r); padding:12px 16px}
+.tw .dt-price span{font-size:13.5px; font-weight:800; letter-spacing:.02em}
+.tw .dt-price b{font-family:var(--df); font-weight:400; font-size:clamp(22px,6.4vw,29px); line-height:1.18}
+.tw .dt-pnote{font-size:14px; color:var(--hm); margin-top:8px; line-height:1.5}
+.tw .dt-gallery{background:var(--bg)}
+.tw .dt-desc{background:var(--sf2)}
+.tw .dt-desc .sec-k{display:inline-block; background:var(--sf); padding:3px 11px; border-radius:999px}
+.tw .dt-pic-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px}
+.tw .dt-pic-list .gal-art{aspect-ratio:4/3}
+.tw .dt-body p{font-size:16.5px; line-height:1.78; color:var(--ink)}
+.tw .dt-body p + p{margin-top:12px}
+.tw .dt-opt-note{font-size:14.5px; color:var(--mut); margin-top:12px; line-height:1.55}
+.tw .dt-notice li{position:relative; padding-left:18px; font-size:15.5px; color:var(--mut); line-height:1.58}
+.tw .dt-notice li + li{margin-top:9px}
+.tw .dt-notice li::before{content:""; position:absolute; left:3px; top:9px; width:6px; height:6px; border-radius:50%; background:var(--acc)}
+@media (min-width:620px){
+  .tw .dt-hero{padding:18px 0 40px}
+  .tw .dt-hero-grid{display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:24px}
 }
 </style>
 </head>
@@ -1311,6 +1369,98 @@ function templateHtml(f, t){
   </article>`;
 }
 
+/* ── 상세 페이지 견본 (분야마다 하나) ─────────────────────────────
+   색·글꼴은 그 분야 첫 번째 스타일(t)을 그대로 두고, 자료는 f.detail 에서 온다. */
+function detailHtml(f, t, d){
+  const pics = d.pics.map((cap, i) => {
+    const bg = t.gc[i % t.gc.length];
+    const ink = contrastInk(bg);
+    return `<li class="gal">
+      <div class="gal-art" style="background:radial-gradient(circle at 84% 12%, rgba(255,255,255,.30), transparent 46%), ${bg};color:${ink}">
+        <svg class="gal-deco" viewBox="0 0 100 100" aria-hidden="true"><circle cx="84" cy="16" r="30" fill="${ink}" fill-opacity=".10"/><circle cx="12" cy="90" r="24" fill="none" stroke="${ink}" stroke-opacity=".22" stroke-width="1.4"/><path d="M0 100 L100 0" stroke="${ink}" stroke-opacity=".10" stroke-width="1.2"/></svg>
+        <span class="gal-ic">${motif(f.id, (t.mk || 0) + i)}</span>
+      </div>
+      <span class="gal-cap">${cap}</span>
+    </li>`;
+  }).join('');
+  const points = d.points.map((it, i) =>
+    `<li class="why-item"><span class="why-n" aria-hidden="true">0${i+1}</span><div><h3>${it[0]}</h3><p>${it[1]}</p></div></li>`
+  ).join('');
+  const opts = d.options.map(o =>
+    `<li class="item"><div class="item-body"><h3>${o[0]}</h3><p>${o[1]}</p></div><span class="item-meta">${o[2]}</span></li>`
+  ).join('');
+  const specs = d.specs.map(([k, v]) => `<div class="hr-row"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const notices = d.notices.map(n => `<li>${n}</li>`).join('');
+  const [ck, ctitle, csub, cnote] = d.cta;
+  return `<article class="tw dt" style="${skinStyle(t)}">
+    ${headerHtml(f, t)}
+    <section class="dt-hero">
+      <div class="wrap">
+        <p class="dt-crumb"><a href="#/f/${f.id}">${f.name} 견본</a><span aria-hidden="true">›</span><em>${d.kind}</em></p>
+        <div class="dt-hero-grid">
+          <div class="dt-art">${sceneSvg(f.id, t.sc)}${d.badge ? `<span class="dt-badge">${d.badge}</span>` : ''}</div>
+          <div class="dt-hero-tx">
+            <p class="dt-k">${d.kicker}</p>
+            <h1 class="dt-title">${d.title.replace(/\n/g, '<br>')}</h1>
+            <p class="dt-lead">${d.lead}</p>
+            <ul class="dt-tags">${d.tags.map(x => `<li>${x}</li>`).join('')}</ul>
+            <div class="dt-price"><span>${d.price[0]}</span><b>${d.price[1]}</b></div>
+            ${d.priceNote ? `<p class="dt-pnote">${d.priceNote}</p>` : ''}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec why w-num dt-points">
+      <div class="wrap">
+        ${secHead(d.pointsHead)}
+        <ul class="why-list">${points}</ul>
+      </div>
+    </section>
+    <section class="sec dt-gallery">
+      <div class="wrap">
+        ${secHead(d.picsHead)}
+        <ul class="gal-list dt-pic-list">${pics}</ul>
+      </div>
+    </section>
+    <section class="sec dt-desc">
+      <div class="wrap">
+        ${secHead(d.descHead)}
+        <div class="dt-body">${d.paras.map(p => `<p>${p}</p>`).join('')}</div>
+      </div>
+    </section>
+    <section class="sec dt-options i-price">
+      <div class="wrap">
+        ${secHead(d.optHead)}
+        <ul class="item-list">${opts}</ul>
+        <p class="dt-opt-note">${d.optNote}</p>
+      </div>
+    </section>
+    <section class="sec dt-info info n-split">
+      <div class="wrap">
+        ${secHead(d.infoHead)}
+        <div class="info-grid">
+          <div class="info-card i-hours"><h3>${d.infoTitle || d.kind + ' 정보'}</h3><dl>${specs}</dl></div>
+          <div class="info-card i-place"><h3>${d.noticeTitle}</h3><ul class="dt-notice">${notices}</ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec cta">
+      <div class="wrap"><div class="cta-box">
+        <p class="cta-k">${ck}</p>
+        <h2>${ctitle}</h2>
+        <p class="cta-sub">${csub}</p>
+        <span class="cta-tel">${t.phone}</span>
+        <p class="cta-note">${cnote}</p>
+      </div></div>
+    </section>
+    <footer class="smp-ft"><div class="wrap">
+      <p class="f-name">${t.shop} · ${t.addr}</p>
+      <p class="f-tel">${t.phone}</p>
+      <p class="f-note"><b>예시 견본</b> · 이 페이지는 영수 웹디자인이 만든 상세 페이지 견본입니다. 상호·주소·전화번호와 금액은 모두 가상입니다.</p>
+    </div></footer>
+  </article>`;
+}
+
 /* ── 미리보기(모의 화면) ── */
 function mockHtml(f, t){
   const style = `--mb:${t.bg};--ms:${t.sf};--mln:${t.ln};--mi:${t.ink};--ma:${t.acc};--mai:${t.aci};--mh1:${t.hg1};--mh2:${t.hg2};--mhi:${t.hi};--mdf:${FONTS[t.df] || FONTS['Do Hyeon']}`;
@@ -1388,6 +1538,18 @@ function renderField(f){
       <p class="fpill">견본 3가지 · 마음에 드는 스타일을 눌러 보세요</p>
     </header>
     <div class="tcards">${cards}</div>
+    ${f.detail ? `<section class="dsec" aria-label="상세 페이지 견본">
+      <h2 class="dsec-h">상세 페이지 견본</h2>
+      <a class="dcard" href="#/d/${f.id}">
+        <div class="dcard-art" aria-hidden="true">${sceneSvg(f.id, f.templates[0].sc)}</div>
+        <div class="dcard-body">
+          <span class="dcard-k">상세 페이지 견본 · ${f.detail.kind}</span>
+          <h3 class="dcard-t">${f.detail.cardTitle}</h3>
+          <p class="dcard-d">${f.detail.cardDesc}</p>
+          <span class="tgo">상세 페이지 보기 ${ICON_ARROW}</span>
+        </div>
+      </a>
+    </section>` : ''}
     <p class="fhint">견본에 나오는 상호·주소·전화번호는 모두 예시입니다.</p>
   </div>`;
   window.scrollTo(0, 0);
@@ -1407,10 +1569,34 @@ function renderTemplateView(f, i){
   document.getElementById('vnav').innerHTML = `<h3>${f.name} 다른 스타일</h3>
     <div class="vnav-row">
       ${f.templates.map((x, j) => `<a class="vpill${j === i ? ' on' : ''}" href="#/t/${f.id}/${j}"><i style="background:${x.acc2}"></i>${j + 1}. ${x.short}</a>`).join('')}
+      ${f.detail ? `<a class="vpill" href="#/d/${f.id}"><i style="background:${f.templates[0].acc2}"></i>상세 페이지 견본</a>` : ''}
       <a class="vpill" href="#/f/${f.id}">분야 견본 목록</a>
       <a class="vpill" href="#/">전체 분야</a>
     </div>`;
   document.title = t.name + ' · ' + f.name + ' | 영수 웹디자인 견본';
+  window.scrollTo(0, 0);
+}
+
+function renderDetailView(f){
+  const t = f.templates[0];
+  const d = f.detail;
+  app.hidden = true;
+  app.innerHTML = '';
+  tplView.hidden = false;
+  document.body.dataset.mode = 'tpl';
+  tplMount.innerHTML = detailHtml(f, t, d);
+  document.getElementById('vback').href = '#/f/' + f.id;
+  document.getElementById('vbackLabel').textContent = f.name + ' 견본';
+  document.getElementById('vTitle').textContent = d.kind + ' 견본';
+  document.getElementById('vSub').textContent = '상세 페이지 · ' + f.name;
+  document.getElementById('vnav').innerHTML = `<h3>${f.name} 다른 견본</h3>
+    <div class="vnav-row">
+      <a class="vpill on" href="#/d/${f.id}">상세 페이지 견본</a>
+      ${f.templates.map((x, j) => `<a class="vpill" href="#/t/${f.id}/${j}"><i style="background:${x.acc2}"></i>${j + 1}. ${x.short}</a>`).join('')}
+      <a class="vpill" href="#/f/${f.id}">분야 견본 목록</a>
+      <a class="vpill" href="#/">전체 분야</a>
+    </div>`;
+  document.title = d.kind + ' · ' + f.name + ' | 영수 웹디자인 견본';
   window.scrollTo(0, 0);
 }
 
@@ -1421,6 +1607,10 @@ function route(){
     const f = FIELDS.find(x => x.id === parts[1]);
     const i = parseInt(parts[2], 10);
     if (f && i >= 0 && i < f.templates.length){ renderTemplateView(f, i); return; }
+  }
+  if (parts[0] === 'd' && parts[1]){
+    const f = FIELDS.find(x => x.id === parts[1]);
+    if (f && f.detail){ renderDetailView(f); return; }
   }
   if (parts[0] === 'f' && parts[1]){
     const f = FIELDS.find(x => x.id === parts[1]);
@@ -2912,6 +3102,576 @@ F({
     }
   ]
 });
+</script>
+<script>
+/* ── 12분야 상세 페이지 견본 자료 ─────────────────────────────────────
+   분야마다 대표 상세 페이지 견본 하나씩. 색·글꼴은 그 분야의 첫 번째 스타일
+   (f.templates[0])을 그대로 쓰고, 내용만 분야에 맞게 따로 적는다.
+   모든 상호·주소·전화번호·금액은 예시다. */
+const DETAILS = {
+  re: {
+    kind: '매물 상세',
+    cardTitle: '매물 상세 페이지 견본',
+    cardDesc: '부평역 도보 5분, 채광 좋은 24평 아파트. 가격·사진·계약 안내를 한 장에.',
+    kicker: '추천 매물 · 아파트',
+    title: '부평역 도보 5분,\n채광 좋은 24평 아파트',
+    lead: '남향 거실과 넓은 베란다, 2021년에 새로 손본 깔끔한 집입니다. 교통과 학군을 함께 살펴보고 싶은 가정에 권해 드립니다.',
+    badge: '매물 번호 26-0412',
+    tags: ['전세', '전용 59㎡ · 24평', '남향'],
+    price: ['전세', '2억 8,000만 원 (예시)'],
+    priceNote: '관리비 월 12만 원 · 즉시 입주 가능',
+    pointsHead: ['이 집이 좋은 이유', '세 가지 장점', ''],
+    points: [
+      ['역까지 걷는 5분', '부평역 1번 출구까지 걸어서 5분이라 아침 출근길이 가볍습니다.'],
+      ['해가 오래 드는 거실', '남향 거실과 넓은 베란다로 낮 동안 환하고 따뜻합니다.'],
+      ['손볼 곳 없는 집', '2021년에 배관과 도배, 바닥을 새로 손봐 입주 후 추가 비용이 적습니다.']
+    ],
+    picsHead: ['집 안 둘러보기', '사진으로 먼저 보는 집 안', ''],
+    pics: ['남향 거실', '주방과 식탁', '안방', '깔끔한 욕실'],
+    descHead: ['매물 이야기', '누구에게 맞는 집인가요', ''],
+    paras: [
+      '학교와 시장이 가까워 아이 키우는 가정에 알맞습니다. 단지 안이 조용하고, 저녁에는 단지 앞 산책로를 따라 걸을 수 있습니다.',
+      '집을 직접 보시기 전에 등기부등본과 관리비 내역을 먼저 보여 드립니다. 궁금한 점은 언제든 전화로 물어보세요.'
+    ],
+    optHead: ['계약 안내', '진행 순서와 비용', ''],
+    options: [
+      ['등기부등본 확인', '계약 당일 최신 등기부등본과 권리 관계를 함께 확인합니다.', '무료'],
+      ['임대차 계약서 작성', '법정 중개보수만 받습니다. 보증금 2억 기준 80만 원이고 추가 비용은 없습니다.', '80만 원 (예시)'],
+      ['전세보증보험 안내', '가입 조건과 절차를 미리 챙겨 드립니다.', '상담 무료'],
+      ['이사 일정 조율', '잔금일과 입주 청소 일정을 함께 맞춰 드립니다.', '무료']
+    ],
+    optNote: '표시된 금액은 예시이며 실제 중개보수는 거래 금액에 따라 달라집니다.',
+    infoHead: ['매물 정보', '기본 사항', ''],
+    infoTitle: '매물 정보',
+    specs: [
+      ['소재지', '인천 부평구 부평대로 00 (예시)'],
+      ['면적', '전용 59㎡ · 24평'],
+      ['방·욕실', '방 3 · 욕실 1'],
+      ['층', '6층 / 12층'],
+      ['입주', '즉시 가능'],
+      ['관리비', '월 12만 원 (예시)']
+    ],
+    noticeTitle: '계약 전 꼭 확인하세요',
+    notices: ['등기부등본은 계약 당일 다시 확인합니다.', '관리비와 장기수선충당금 내역을 안내해 드립니다.', '현장 방문은 전화로 예약하면 시간을 비워 둡니다.'],
+    cta: ['방문 예약', '집이 궁금하시면 전화 주세요', '편한 시간에 맞춰 대표가 직접 안내해 드립니다.', '대표가 직접 받습니다 · 상담 무료']
+  },
+
+  in: {
+    kind: '시공 사례 상세',
+    cardTitle: '시공 사례 상세 페이지 견본',
+    cardDesc: '22평 아파트 거실·주방 리모델링. 공사 기간과 비용을 한눈에.',
+    kicker: '시공 사례 · 아파트 리모델링',
+    title: '22평 아파트,\n거실과 주방을 새로 만들다',
+    lead: '어둡고 좁던 주방을 밝은 화이트와 민트로 바꾼 사례입니다. 공사 기간 4주, 예상 비용 2,400만 원입니다.',
+    badge: '완공 사례 · 2026.11',
+    tags: ['리모델링', '22평', '공사 4주'],
+    price: ['예상 공사비', '2,400만 원 (예시)'],
+    priceNote: '자재 등급에 따라 달라질 수 있습니다 · 실측·견적 무료',
+    pointsHead: ['어떻게 바뀌었나요', '공사 전후 세 가지', ''],
+    points: [
+      ['주방이 밝아졌습니다', '막혀 있던 가벽을 허물어 거실에서 들어오는 빛을 주방까지 이어 보냈습니다.'],
+      ['수납을 벽으로 옮겼습니다', '벽면 가득 붙박이장을 넣어 생활 물건이 보이지 않게 정리했습니다.'],
+      ['배관까지 새로', '수도와 배관을 교체해 오래 써도 새는 곳이 없습니다.']
+    ],
+    picsHead: ['공사 현장', '작업 사진', ''],
+    pics: ['철거·설비', '목공·도배', '주방 시공', '완공 모습'],
+    descHead: ['시공 이야기', '이렇게 진행했습니다', ''],
+    paras: [
+      '2008년에 지어진 아파트라 수납이 적고 주방이 좁았습니다. 가족이 늘어난 만큼 동선을 먼저 정리하고, 생활에 필요한 수납을 벽 쪽으로 옮겼습니다.',
+      '공사 기간 집에 상주하지 않아도 되도록 매일 저녁 사진과 일정을 보내 드렸습니다. 분진이 적은 공법으로 아이가 있는 집에서도 안심하고 진행했습니다.'
+    ],
+    optHead: ['공사 범위와 비용', '기본 / 표준 / 전체', ''],
+    options: [
+      ['기본 · 도배와 바닥', '방과 거실의 마감을 새로 하면 새 집처럼 달라집니다.', '800만 원~'],
+      ['표준 · 주방·욕실 교체', '배관과 방수, 타일까지 손보는 가장 많이 찾는 범위입니다.', '1,800만 원~'],
+      ['전체 · 구조부터 마감까지', '가벽 철거와 수납, 조명까지 한 번에 정리합니다.', '2,400만 원~']
+    ],
+    optNote: '표시된 금액은 예시이며 현장 확인 후 정확한 견적을 드립니다.',
+    infoHead: ['공사 정보', '작업 안내', ''],
+    infoTitle: '공사 정보',
+    specs: [
+      ['시공 위치', '인천 부평구 체육관로 00 (예시)'],
+      ['면적', '22평 · 거실·주방·방 2'],
+      ['공사 기간', '4주 (보통 4~6주)'],
+      ['비용', '2,400만 원 (예시)'],
+      ['보증', '준공 후 2년 하자 보증'],
+      ['결제', '계약금·중도금·잔금 3회']
+    ],
+    noticeTitle: '상담 전 알아 두세요',
+    notices: ['방문 상담과 실측은 무료입니다.', '일정표와 담당자를 서면으로 알려 드립니다.', '추가 공사는 진행 전에 비용을 먼저 말씀드립니다.'],
+    cta: ['방문 상담', '우리 집도 바뀔 수 있을까요?', '사진 한 장만 보내 주셔도 대략의 방향과 비용을 알려 드립니다.', '실측과 견적은 무료입니다']
+  },
+
+  law: {
+    kind: '상담 사례 상세',
+    cardTitle: '상담 사례 상세 페이지 견본',
+    cardDesc: '상가 보증금 반환 분쟁, 조정으로 해결한 사례. 진행 과정과 비용 안내.',
+    kicker: '상담 사례 · 상가 임대차',
+    title: '보증금을 돌려받지 못한\n상가 임대차 분쟁',
+    lead: '임대인이 보증금 반환을 미루던 사건에서 내용증명과 조정을 거쳐 3개월 만에 보증금 전액을 돌려받은 사례입니다.',
+    badge: '사례 번호 26-118',
+    tags: ['민사', '임대차', '조정 해결'],
+    price: ['예상 비용', '첫 상담 무료 · 이후 협의'],
+    priceNote: '사건 규모에 따라 다릅니다 · 첫 상담 30분 무료',
+    pointsHead: ['어떻게 풀었나요', '진행 과정 세 단계', ''],
+    points: [
+      ['기록을 먼저 모았습니다', '계약서와 입금 내역, 대화 기록을 정리해 사실관계를 분명히 했습니다.'],
+      ['내용증명으로 입장을 밝혔습니다', '변호사 명의의 내용증명으로 반환 기한과 법적 근거를 전달했습니다.'],
+      ['조정으로 빠르게 마무리', '소송 대신 조정을 골라 3개월 만에 보증금 전액을 받았습니다.']
+    ],
+    picsHead: ['사건 자료', '기록으로 돌아보기', ''],
+    pics: ['임대차 계약서', '입금 내역', '내용증명', '조정 조서'],
+    descHead: ['사례 이야기', '이런 상황이었다면', ''],
+    paras: [
+      '“계약 만료일이 두 달 넘었는데 보증금을 주지 않습니다.” 임대인은 새 임차인이 구해지지 않았다며 반환을 미뤘습니다.',
+      '상담 후 바로 할 수 있는 일을 먼저 안내했습니다. 내용증명과 조정 신청을 병행해 시간과 비용을 줄였고, 조정안이 받아들여져 보증금 전액을 돌려받았습니다.'
+    ],
+    optHead: ['상담 절차와 비용', '단계별로 미리 알려 드립니다', ''],
+    options: [
+      ['첫 상담 (30분)', '상황을 듣고 가능한 방법과 일정을 안내합니다.', '무료'],
+      ['서면 검토', '계약서와 자료를 검토해 문제점을 정리해 드립니다.', '10만 원~'],
+      ['사건 수임 · 소송·조정', '착수금과 성공보수는 사건 규모에 따라 협의합니다.', '상담 후 안내']
+    ],
+    optNote: '비용은 사건 내용에 따라 달라질 수 있으며, 상담 때 서면으로 안내해 드립니다.',
+    infoHead: ['사건 정보', '사례 개요', ''],
+    infoTitle: '사건 정보',
+    specs: [
+      ['분야', '민사 · 상가 임대차'],
+      ['사건 내용', '보증금 반환 청구'],
+      ['진행 기간', '약 3개월'],
+      ['결과', '보증금 전액 회수 (조정)'],
+      ['담당', '대표 변호사'],
+      ['비용', '첫 상담 무료']
+    ],
+    noticeTitle: '상담 전 준비하시면 좋아요',
+    notices: ['계약서, 입금 내역, 문자·카톡 기록을 챙겨 주세요.', '기한이 정해진 사건은 미리 연락 주시는 편이 좋습니다.', '이 사례는 예시이며 결과를 보장하지 않습니다.'],
+    cta: ['상담 예약', '혼자 고민하지 마시고 먼저 물어보세요', '어떤 문제인지 말씀해 주시면 가능한 방법을 차분히 설명해 드립니다.', '첫 상담 30분 무료 · 예약제']
+  },
+
+  rice: {
+    kind: '떡 상품 상세',
+    cardTitle: '떡 상품 상세 페이지 견본',
+    cardDesc: '매일 아침 찧는 백설기. 크기별 가격과 주문 안내를 담았습니다.',
+    kicker: '오늘 아침 찧은 떡 · 상품 소개',
+    title: '우리 쌀로 매일 아침\n찧는 백설기',
+    lead: '국내산 쌀을 하룻밤 불려 시원하게 찧습니다. 첨가물 없이 쌀과 물, 소금만 들어갑니다.',
+    badge: '오늘 아침 찧음',
+    tags: ['국내산 쌀', '주문 제작', '당일 픽업'],
+    price: ['한 판', '12,000원 (예시)'],
+    priceNote: '1호 1.5kg · 2호 3kg · 3호 5kg',
+    pointsHead: ['왜 미소떡집일까요', '이렇게 만듭니다', ''],
+    points: [
+      ['그날 아침에 찧습니다', '주문하신 날 아침에 쪄서 바로 드실 수 있게 준비합니다.'],
+      ['국내산 쌀만 씁니다', '산지가 분명한 쌀을 매주 거래처에서 받습니다.'],
+      ['방부제를 넣지 않습니다', '첨가물 없는 떡이라 아이도 어르신도 편히 드실 수 있습니다.']
+    ],
+    picsHead: ['떡 구경', '만드는 과정', ''],
+    pics: ['쌀 불리기', '시루에 찌기', '백설기 완성', '정성껏 포장'],
+    descHead: ['상품 이야기', '이런 날에 어울려요', ''],
+    paras: [
+      '돌잔치와 생신, 식사 대용으로 찾는 분이 많습니다. 부드럽고 담백해 처음 떡을 드리는 아기나 어르신께도 좋습니다.',
+      '받으신 날 바로 드시는 게 가장 맛있고, 남은 떡은 작게 썰어 냉동했다가 드실 만큼만 데워 드세요.'
+    ],
+    optHead: ['크기와 가격', '필요한 양에 맞게', ''],
+    options: [
+      ['1호 · 1.5kg', '두 가족이 나눠 먹기 좋은 크기입니다.', '12,000원'],
+      ['2호 · 3kg', '생신상과 가족 모임에 알맞습니다.', '22,000원'],
+      ['3호 · 5kg', '돌잔치와 큰 행사에 넉넉합니다.', '35,000원']
+    ],
+    optNote: '하루 전까지 전화로 예약해 주시면 원하는 시간에 맞춰 준비합니다.',
+    infoHead: ['주문 안내', '받는 방법', ''],
+    infoTitle: '주문 안내',
+    specs: [
+      ['재료', '국내산 쌀, 정제수, 천일염'],
+      ['보관', '당일 드실 만큼 꺼내 데워 드세요'],
+      ['주문', '하루 전 전화 예약'],
+      ['픽업', '영업시간 내 가게 수령'],
+      ['배달', '부평 동네 배달 가능 (예시)'],
+      ['가격', '1호 12,000원~ (예시)']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['당일 드시는 게 가장 맛있습니다.', '남은 떡은 냉동 보관 후 드실 만큼만 데워 주세요.', '행사용은 2~3일 전에 주문해 주시면 좋습니다.'],
+    cta: ['전화 주문', '오늘 아침 떡도 남아 있습니다', '필요한 크기와 받을 시간을 말씀해 주세요.', '하루 전 예약 · 당일 픽업']
+  },
+
+  mart: {
+    kind: '상품 상세',
+    cardTitle: '상품 상세 페이지 견본',
+    cardDesc: '매일 아침 들어오는 채소·과일. 오늘 품목과 가격 안내를 담았습니다.',
+    kicker: '오늘의 신선 품목 · 상품 소개',
+    title: '매일 아침 시장에서\n골라 온 채소와 과일',
+    lead: '새벽 시장에서 직접 고른 국내산 채소와 과일을 그날 바로 내놓습니다. 오늘 들어온 품목은 가게 앞 칠판에 적어 둡니다.',
+    badge: '오늘 입고',
+    tags: ['국내산', '당일 입고', '동네 배달'],
+    price: ['오늘 특가', '알배추 한 포기 3,900원'],
+    priceNote: '시세에 따라 하루 단위로 바뀝니다',
+    pointsHead: ['우리 슈퍼는', '이렇게 고릅니다', ''],
+    points: [
+      ['새벽 시장에서 직접', '중간 유통 없이 새벽 시장에서 직접 골라 옵니다.'],
+      ['오늘 들어온 것만', '남은 물건은 과감히 빼고 그날 들어온 것만 팝니다.'],
+      ['골라 주는 손', '원하시는 만큼 필요한 만큼 골라 담아 드립니다.']
+    ],
+    picsHead: ['가게 풍경', '오늘의 진열대', ''],
+    pics: ['아침 진열대', '알배추와 무', '제철 과일', '골라 담은 봉투'],
+    descHead: ['상품 이야기', '이렇게 드셔 보세요', ''],
+    paras: [
+      '알배추는 단단하고 잎이 파랗고 속이 노란 것만 골랐습니다. 국이나 겉절이, 쌈으로 두루 쓰기 좋습니다.',
+      '필요한 재료가 없으면 전화로 물어보세요. 주문하시면 말해 둔 시간에 맞춰 담아 둡니다.'
+    ],
+    optHead: ['오늘의 품목과 가격', '단위별 금액', ''],
+    options: [
+      ['알배추', '잎이 파랗고 속이 노란 것만 골랐습니다.', '한 포기 3,900원'],
+      ['무', '국물에 쓰기 좋은 단단한 무입니다.', '한 개 2,500원'],
+      ['사과', '아삭하고 단맛이 좋은 국내산입니다.', '한 봉지 9,900원'],
+      ['계란', '농장에서 아침에 들어온 것입니다.', '한 판 7,800원']
+    ],
+    optNote: '시세에 따라 가격이 바뀔 수 있습니다. 오늘 가격은 가게와 전화로 확인하세요.',
+    infoHead: ['가게 안내', '이용 방법', ''],
+    infoTitle: '가게 안내',
+    specs: [
+      ['영업시간', '아침 7시 – 저녁 10시 (예시)'],
+      ['휴무', '설·추석 당일만 쉽니다'],
+      ['주소', '인천 부평구 시장길 00 (예시)'],
+      ['배달', '반경 1km · 2만 원 이상'],
+      ['주문', '전화 주문 후 픽업'],
+      ['결제', '현금 · 카드 · 간편결제']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['당일 입고라 품목이 하루에 달라질 수 있습니다.', '배달은 오전 10시~오후 8시에 운영합니다.', '픽업 주문은 전화로 말씀해 주세요.'],
+    cta: ['전화 주문', '없는 게 있으면 물어보세요', '오늘 들어온 품목과 가격을 바로 알려 드립니다.', '동네 배달 · 당일 픽업']
+  },
+
+  hair: {
+    kind: '시술 상세',
+    cardTitle: '시술 상세 페이지 견본',
+    cardDesc: '머릿결을 살리는 가벼운 펌. 소요 시간과 약제, 가격을 안내.',
+    kicker: '대표 시술 · 가벼운 펌',
+    title: '머릿결을 살리는\n가벼운 펌',
+    lead: '머리숱이 많거나 굵은 머리도 부담 없이. 손상이 적은 약제로 자연스럽게 풀리는 펌을 합니다.',
+    badge: '1:1 예약제',
+    tags: ['펌', '손상 최소', '약 2시간'],
+    price: ['기본 시술', '60,000원~ (예시)'],
+    priceNote: '모발 길이와 약제에 따라 달라집니다',
+    pointsHead: ['이런 분께 좋아요', '펌의 포인트', ''],
+    points: [
+      ['상담부터 1:1', '한 번에 한 분만 모셔 충분히 상담합니다.'],
+      ['약제를 골라 씁니다', '머릿결을 먼저 보고 손상이 적은 약제만 씁니다.'],
+      ['집에서도 쉬운 손질', '드라이하지 않아도 자연스럽게 떨어지는 모양으로 마무리합니다.']
+    ],
+    picsHead: ['살롱 풍경', '시술 모습', ''],
+    pics: ['상담 모습', '약제 도포', '열처리', '완성 모습'],
+    descHead: ['시술 이야기', '이렇게 진행합니다', ''],
+    paras: [
+      '펌은 약제를 바르는 시간보다 모발 상태를 읽는 일이 먼저입니다. 앞머리와 옆머리의 방향까지 상담한 뒤 시술을 시작합니다.',
+      '시술 후 집에서 드라이하는 방법을 간단히 알려 드리고, 2주 안에 모양이 마음에 들지 않으면 다시 봐 드립니다.'
+    ],
+    optHead: ['시술 메뉴와 가격', '길이별 금액', ''],
+    options: [
+      ['가벼운 펌 · 단발', '자연스럽게 풀리는 기본 펌입니다.', '60,000원~'],
+      ['가벼운 펌 · 중단발', '어깨선 아래 길이까지 포함입니다.', '80,000원~'],
+      ['클리닉 추가', '손상된 머릿결을 함께 관리합니다.', '+20,000원'],
+      ['커트 함께', '펌과 같이 하면 모양을 더 깔끔하게 다듬어 드립니다.', '+15,000원']
+    ],
+    optNote: '표시된 금액은 예시이며 모발 길이와 상태에 따라 상담 후 정확히 알려 드립니다.',
+    infoHead: ['예약 안내', '이용 방법', ''],
+    infoTitle: '예약 안내',
+    specs: [
+      ['소요 시간', '약 2시간 (상담 포함)'],
+      ['예약', '전화 예약제 (당일 가능)'],
+      ['주소', '인천 부평구 부평문화로 00, 2층 (예시)'],
+      ['영업시간', '10:00 – 19:00'],
+      ['휴무', '매주 월요일'],
+      ['보증', '시술 후 2주 내 재시술']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['시술 전날은 머리를 감지 않는 편이 좋습니다.', '두피가 민감하시면 상담 때 미리 말씀해 주세요.', '첫 방문은 상담에 20분이 더 걸릴 수 있습니다.'],
+    cta: ['전화 예약', '머리 고민, 편하게 상담하세요', '원하는 모양의 사진을 가져오시면 더 정확히 안내해 드립니다.', '1:1 예약제 · 충분한 상담']
+  },
+
+  dental: {
+    kind: '진료 항목 상세',
+    cardTitle: '진료 항목 상세 페이지 견본',
+    cardDesc: '임플란트 진료 안내. 검사부터 완성까지 과정과 비용을 담았습니다.',
+    kicker: '대표 진료 · 임플란트',
+    title: '3D 정밀 진단으로\n먼저 확인하는 임플란트',
+    lead: '잇몸뼈 상태와 자리, 위아래 맞물림을 3D 영상으로 먼저 확인합니다. 검사부터 완성까지 3~4개월이 걸립니다.',
+    badge: '3D 정밀 진단',
+    tags: ['임플란트', '3D 진단', '3~4개월'],
+    price: ['상담·검사', '무료 (예시)'],
+    priceNote: '치료비는 보험 대상 여부와 뼈 상태에 따라 달라집니다',
+    pointsHead: ['미래치과의 약속', '이렇게 진료합니다', ''],
+    points: [
+      ['먼저 진단, 그다음 치료', '급하게 결정하지 않고 3D 검사로 원인부터 확인합니다.'],
+      ['주사 부담을 줄입니다', '마취 전 바르는 연고로 주사 아픔을 덜어 드립니다.'],
+      ['과정마다 설명합니다', '치료 단계와 비용을 사진과 함께 보여 드립니다.']
+    ],
+    picsHead: ['진료실', '검사와 과정', ''],
+    pics: ['3D 검사', '상담 모습', '치료실', '깨끗한 진료실'],
+    descHead: ['진료 이야기', '이런 분께 필요합니다', ''],
+    paras: [
+      '치아를 잃고 오래 두었다면 옆 치아가 기울고 아래턱도 약해질 수 있습니다. 잇몸뼈의 상태를 먼저 확인하고, 뼈가 부족하면 보충하는 방법을 함께 알려 드립니다.',
+      '치료 전후 사진을 남겨 두고, 완성 후에는 양치법과 정기 검진 일정까지 안내해 드립니다.'
+    ],
+    optHead: ['치료 과정과 비용', '단계별 안내', ''],
+    options: [
+      ['정밀 검사·상담', '3D 영상과 잇몸뼈 상태를 확인합니다.', '무료'],
+      ['임플란트 본체 수술', '뼈 상태에 맞춰 자리를 잡습니다.', '상담 후 안내'],
+      ['인공치아(보철) 제작', '자연스럽고 씹기 편하게 맞춥니다.', '상담 후 안내'],
+      ['정기 검진', '완성 후 6개월마다 점검합니다.', '무료']
+    ],
+    optNote: '비용은 보험 대상 여부와 뼈 상태에 따라 달라집니다. 상담 때 전체 금액을 미리 안내해 드립니다.',
+    infoHead: ['진료 정보', '이용 안내', ''],
+    infoTitle: '진료 정보',
+    specs: [
+      ['진료 시간', '평일 09:30 – 18:30'],
+      ['토요일', '09:30 – 13:00'],
+      ['휴진', '일·공휴일 · 점심 13:00 – 14:00'],
+      ['주소', '인천 부평구 부평대로 00, 4층 (예시)'],
+      ['예약', '전화 예약 (당일 가능)'],
+      ['주차', '건물 지하 1층 (예시)']
+    ],
+    noticeTitle: '내원 전 알아 두세요',
+    notices: ['신분증과 건강보험증을 챙겨 주세요.', '복용 중인 약이나 지병이 있으면 말씀해 주세요.', '수술 전에는 식사를 하고 오시면 안 됩니다.'],
+    cta: ['상담 예약', '이를 포기하기 전에 한 번 상담해 보세요', '지금 상태에 맞는 방법을 3D 검사로 차분히 알려 드립니다.', '검사 상담 무료 · 전화 예약']
+  },
+
+  food: {
+    kind: '메뉴 상세',
+    cardTitle: '메뉴 상세 페이지 견본',
+    cardDesc: '대표 메뉴 김치찌개 한 상. 재료와 가격, 포장·단체 주문 안내.',
+    kicker: '대표 메뉴 · 한 상 차림',
+    title: '김이 모락 피어오르는\n김치찌개 한 상',
+    lead: '직접 담근 묵은지와 국내산 돼지고기를 넉넉히 넣고 뚝배기에 끓여 냅니다. 공기밥과 반찬 다섯 가지가 함께 나옵니다.',
+    badge: '대표 메뉴',
+    tags: ['1인 9,000원', '점심·저녁', '포장 가능'],
+    price: ['1인 한 상', '9,000원 (예시)'],
+    priceNote: '공기밥·반찬 5종 포함 · 곱빼기 +2,000원',
+    pointsHead: ['온밥의 정성', '이 한 상이 특별한 이유', ''],
+    points: [
+      ['직접 담근 김치', '매년 늦가을에 김장한 묵은지를 씁니다.'],
+      ['매일 아침 반찬', '반찬 다섯 가지를 그날 아침에 만듭니다.'],
+      ['뚝배기에 끓여 냅니다', '주문 후 끓여 보글보글하게 나갑니다.']
+    ],
+    picsHead: ['상차림', '한 상의 풍경', ''],
+    pics: ['뚝배기 김치찌개', '오늘의 반찬', '정갈한 상차림', '집밥 같은 식탁'],
+    descHead: ['메뉴 이야기', '이렇게 드세요', ''],
+    paras: [
+      '묵은지의 깊은 맛과 돼지고기의 고소함이 어우러지도록 뚝배기에 사골 육수를 부어 끓입니다. 맵기는 주문하실 때 말씀해 주세요.',
+      '혼자 오셔도, 여럿이 오셔도 좋습니다. 점심에는 15분 안에 음식이 나오도록 미리 준비해 둡니다.'
+    ],
+    optHead: ['메뉴와 가격', '함께 하면 좋은 메뉴', ''],
+    options: [
+      ['김치찌개 한 상', '공기밥과 반찬 다섯 가지 포함입니다.', '9,000원'],
+      ['곱빼기', '고기와 김치를 넉넉히 담았습니다.', '+2,000원'],
+      ['제육볶음 백반', '매일 아침 양념한 제육과 반찬입니다.', '11,000원'],
+      ['된장찌개 한 상', '담백한 집 된장으로 끓입니다.', '9,000원']
+    ],
+    optNote: '표시된 금액은 예시입니다. 포장 주문은 2,000원 할인해 드립니다.',
+    infoHead: ['영업 안내', '이용 방법', ''],
+    infoTitle: '영업 안내',
+    specs: [
+      ['영업시간', '점심 11:00 – 15:00 / 저녁 17:00 – 21:00'],
+      ['휴무', '매주 일요일'],
+      ['주소', '인천 부평구 부평대로 00 (예시)'],
+      ['주차', '가게 앞 2대 (예시)'],
+      ['단체', '20명 이상 예약 가능'],
+      ['포장', '전화 주문 후 픽업']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['맵기 조절은 주문할 때 말씀해 주세요.', '단체 예약은 하루 전에 부탁드립니다.', '포장은 용기값 500원이 있습니다.'],
+    cta: ['전화 예약', '오늘 점심, 따뜻한 한 상 어떠세요', '단체 예약과 포장 주문도 편하게 전화 주세요.', '11시부터 21시까지 · 일요일 휴무']
+  },
+
+  acad: {
+    kind: '강좌 상세',
+    cardTitle: '강좌 상세 페이지 견본',
+    cardDesc: '중등 내신 대비반. 수업 구성과 일정, 수강료를 한눈에.',
+    kicker: '중등 과정 · 내신 대비반',
+    title: '학교 시험에 맞춘\n중등 내신 대비반',
+    lead: '학교별 시험 범위와 출제 경향을 먼저 정리하고, 주 2회 수업과 주말 보충으로 내신을 다집니다.',
+    badge: '주 2회 · 8주 과정',
+    tags: ['중등 1~3', '주 2회', '정원 8명'],
+    price: ['수강료', '월 22만 원 (예시)'],
+    priceNote: '교재비 별도 · 체험 수업 무료',
+    pointsHead: ['한빛학원의 약속', '이렇게 가르칩니다', ''],
+    points: [
+      ['정원 8명 작은 반', '선생님이 모든 아이의 풀이를 직접 봅니다.'],
+      ['학교별 시험 정리', '시험 범위와 기출 문제를 학교별로 정리합니다.'],
+      ['매주 학부모 안내', '수업 내용과 과제 상황을 매주 알려 드립니다.']
+    ],
+    picsHead: ['학원 풍경', '배움이 있는 교실', ''],
+    pics: ['밝은 교실', '개별 첨삭', '주말 보충', '시험 대비 문제'],
+    descHead: ['강좌 이야기', '이런 아이에게 좋아요', ''],
+    paras: [
+      '개념을 외우게 하기보다 왜 그렇게 풀리는지 설명하게 합니다. 틀린 문제는 다시 풀어 제 것으로 만들 때까지 함께 봅니다.',
+      '수업 전 10분 단어·개념 확인, 수업 후 오답 정리를 기본으로 합니다. 학부모 상담은 언제든 신청하실 수 있습니다.'
+    ],
+    optHead: ['수업 구성과 수강료', '반별 안내', ''],
+    options: [
+      ['초등 기초반', '읽고 쓰고 셈하는 힘을 차분히 다집니다.', '월 15만 원'],
+      ['중등 내신반', '주 2회 · 8주 과정 · 정원 8명', '월 22만 원'],
+      ['고등 내신·수능반', '학교별 내신과 수능 유형을 함께 봅니다.', '월 28만 원'],
+      ['체험 수업', '수업 분위기와 선생님을 먼저 만나 보세요.', '무료']
+    ],
+    optNote: '수강료는 예시이며 교재비와 모의고사비는 별도입니다.',
+    infoHead: ['수업 정보', '이용 안내', ''],
+    infoTitle: '수업 정보',
+    specs: [
+      ['대상', '중등 1~3학년'],
+      ['수업 일정', '주 2회 · 회당 90분'],
+      ['정원', '8명 (소수 정예)'],
+      ['과정', '8주 (월 단위 등록)'],
+      ['위치', '인천 부평구 부평대로 00, 3층 (예시)'],
+      ['셔틀', '부평·산곡 방면 운행 (예시)']
+    ],
+    noticeTitle: '등록 전 알아 두세요',
+    notices: ['레벨 테스트 후 아이에게 맞는 반을 안내합니다.', '수업 시작 3일 전에는 환불 규정에 따라 처리합니다.', '학부모 상담은 전화로 예약할 수 있습니다.'],
+    cta: ['상담 신청', '아이에게 맞는 공부법을 함께 찾아요', '레벨 테스트와 체험 수업으로 먼저 만나 보세요.', '상담·체험 수업 무료']
+  },
+
+  cafe: {
+    kind: '음료 상세',
+    cardTitle: '음료 상세 페이지 견본',
+    cardDesc: '오늘 아침 볶은 원두로 내린 아메리카노. 원두 정보와 가격을 담았습니다.',
+    kicker: '오늘의 커피 · 싱글 오리진',
+    title: '오늘 아침 볶은 원두로\n내린 아메리카노',
+    lead: '매주 원두를 조금씩 직접 볶습니다. 오늘은 산미가 은은한 에티오피아 원두로 내립니다.',
+    badge: '오늘의 원두',
+    tags: ['직접 로스팅', '에티오피아', '산미 은은'],
+    price: ['한 잔', '4,500원 (예시)'],
+    priceNote: '원두 200g 12,000원 · 텀블러 가져오시면 300원 할인',
+    pointsHead: ['소소한 약속', '이 한 잔이 특별한 이유', ''],
+    points: [
+      ['매주 직접 볶습니다', '필요한 만큼만 볶아 신선하게 씁니다.'],
+      ['원두를 고를 수 있어요', '오늘의 원두를 매장에서 직접 맡아 보고 고르세요.'],
+      ['물 온도까지 맞춥니다', '원두에 맞춰 물 온도와 굵기를 바꿉니다.']
+    ],
+    picsHead: ['카페 풍경', '커피가 나오기까지', ''],
+    pics: ['로스팅 기계', '원두를 맡아 보기', '추출하는 순간', '한 잔의 완성'],
+    descHead: ['음료 이야기', '이렇게 즐겨 보세요', ''],
+    paras: [
+      '에티오피아 원두는 베르가못과 살구 같은 은은한 향과 깨끗한 산미가 특징입니다. 차갑게도 따뜻하게도 잘 어울립니다.',
+      '원두는 매주 수요일에 새로 볶습니다. 집에서 내려 드실 분께는 굵기와 간단한 추출 방법을 적어 드립니다.'
+    ],
+    optHead: ['메뉴와 가격', '한 잔의 값', ''],
+    options: [
+      ['아메리카노', '오늘의 원두로 내린 기본 커피입니다.', '4,500원'],
+      ['라떼', '고소한 우유와 어우러진 부드러운 라떼.', '5,000원'],
+      ['오늘의 원두 200g', '로스팅 날짜와 원산지를 적어 드립니다.', '12,000원'],
+      ['핸드드립', '원두를 골라 한 잔씩 내려 드립니다.', '6,000원']
+    ],
+    optNote: '표시된 금액은 예시이며 시즌 원두에 따라 달라질 수 있습니다.',
+    infoHead: ['매장 안내', '이용 방법', ''],
+    infoTitle: '매장 안내',
+    specs: [
+      ['영업시간', '08:00 – 20:00 (예시)'],
+      ['휴무', '매주 화요일'],
+      ['주소', '인천 부평구 시장로 00, 1층 (예시)'],
+      ['좌석', '12석 · 콘센트 자리 있음'],
+      ['주차', '인근 공영주차장 (예시)'],
+      ['테이크아웃', '텀블러 가져오시면 300원 할인']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['원두는 매주 수요일에 새로 볶습니다.', '와이파이 비밀번호는 카운터에서 알려 드립니다.', '반려동물은 야외 자리에서 함께할 수 있습니다.'],
+    cta: ['매장 안내', '오늘의 원두를 맡아 보러 오세요', '오늘 내리는 커피와 원두 이야기를 들려 드립니다.', '매주 수요일 로스팅 · 화요일 휴무']
+  },
+
+  flower: {
+    kind: '꽃다발 상세',
+    cardTitle: '꽃다발 상세 페이지 견본',
+    cardDesc: '계절 꽃으로 만든 꽃다발. 크기별 가격과 주문·배달 안내.',
+    kicker: '꽃 선물 · 계절 꽃다발',
+    title: '받는 분 취향에 맞춘\n계절 꽃다발',
+    lead: '그날 아침 들어온 꽃으로 받는 분의 취향에 맞춰 다발을 만듭니다. 꽃 포장지와 리본도 함께 고르세요.',
+    badge: '오늘 들어온 꽃',
+    tags: ['계절 꽃', '당일 제작', '같은 날 배달'],
+    price: ['기본 다발', '30,000원~ (예시)'],
+    priceNote: '오전 10시 이전 주문 시 당일 배달',
+    pointsHead: ['봄날의 약속', '꽃이 더 오래 예쁘게', ''],
+    points: [
+      ['아침에 들어온 꽃', '매일 아침 거래처에서 받은 꽃만 씁니다.'],
+      ['취향에 맞춰 한 다발', '좋아하는 색과 꽃을 말씀해 주세요.'],
+      ['받는 분께 카드까지', '메시지 카드를 무료로 써 드립니다.']
+    ],
+    picsHead: ['꽃 사진', '오늘의 꽃다발', ''],
+    pics: ['장미 다발', '계절 꽃다발', '꽃바구니', '포장 모습'],
+    descHead: ['꽃다발 이야기', '이런 날에 어울려요', ''],
+    paras: [
+      '생일, 감사, 축하, 위로. 전하고 싶은 마음을 말씀해 주시면 꽃으로 표현해 드립니다. 화사하게, 차분하게, 예쁘게 세 가지 분위기 중에서 고르실 수 있습니다.',
+      '꽃을 처음 보내는 분께는 사진을 먼저 보내 드리고 마음에 드는지 확인해 드립니다.'
+    ],
+    optHead: ['크기와 가격', '선물에 맞게', ''],
+    options: [
+      ['기본 · 30,000원', '꽃 한 다발과 포장, 메시지 카드입니다.', '30,000원'],
+      ['특별 · 50,000원', '꽃 종류와 양을 넉넉하게 담았습니다.', '50,000원'],
+      ['꽃바구니', '개업·생일·감사 선물로 좋습니다.', '50,000원~'],
+      ['카드·리본', '메시지 카드와 리본을 무료로 넣어 드립니다.', '무료']
+    ],
+    optNote: '표시된 금액은 예시이며 계절 꽃과 시장 시세에 따라 달라질 수 있습니다.',
+    infoHead: ['주문 안내', '받는 방법', ''],
+    infoTitle: '주문 안내',
+    specs: [
+      ['영업시간', '09:00 – 20:00 (예시)'],
+      ['휴무', '설·추석 당일만 쉽니다'],
+      ['주소', '인천 부평구 부평대로 00 (예시)'],
+      ['배달', '부평·산곡 · 당일 배달'],
+      ['주문', '전화 · 카카오톡 (예시)'],
+      ['포장', '꽃 포장지·리본 선택']
+    ],
+    noticeTitle: '알아 두세요',
+    notices: ['오전 10시 이전 주문은 당일 배달할 수 있습니다.', '계절과 시장 사정에 따라 꽃 종류가 달라질 수 있습니다.', '수령인 주소와 연락처를 정확히 알려 주세요.'],
+    cta: ['전화 주문', '오늘의 꽃으로 마음을 전하세요', '받는 분과 상황을 말씀해 주시면 어울리는 꽃다발을 골라 드립니다.', '당일 제작 · 같은 날 배달']
+  },
+
+  laundry: {
+    kind: '세탁 서비스 상세',
+    cardTitle: '세탁 서비스 상세 페이지 견본',
+    cardDesc: '정장·코트 드라이클리닝. 가격표와 수거·배달 안내를 담았습니다.',
+    kicker: '대표 서비스 · 드라이클리닝',
+    title: '정장과 코트,\n맡기면 찾아가 드립니다',
+    lead: '옷감과 오염 상태를 먼저 확인한 뒤 맞는 세탁 방법을 고릅니다. 수거와 배달까지 문 앞에서 해결하세요.',
+    badge: '수거·배달',
+    tags: ['드라이', '수거·배달', '당일 마감'],
+    price: ['정장 한 벌', '7,000원~ (예시)'],
+    priceNote: '수거·배달 무료 (2만 원 이상)',
+    pointsHead: ['깨끗한 약속', '이렇게 세탁합니다', ''],
+    points: [
+      ['옷감부터 확인합니다', '재질과 오염에 맞는 방법을 먼저 고릅니다.'],
+      ['얼룩은 따로 봅니다', '눈에 띄는 얼룩은 부분 손질 후 세탁합니다.'],
+      ['수거와 배달까지', '전화 한 통이면 문 앞에서 받아 가고 갖다 드립니다.']
+    ],
+    picsHead: ['세탁소 풍경', '뽀송뽀송한 옷들', ''],
+    pics: ['옷감 확인', '드라이 세탁', '다림질', '깔끔한 포장'],
+    descHead: ['서비스 이야기', '이렇게 이용하세요', ''],
+    paras: [
+      '정장과 코트는 드라이클리닝 후 모양을 살려 다림질하고, 옷걸이에 걸어 비닐 커버를 씌워 돌려드립니다. 단추나 지퍼가 고장 나면 미리 말씀드립니다.',
+      '이불과 커튼처럼 큰 품목도 대형 세탁기로 속까지 시원하게 세탁합니다. 오염이 심한 곳은 수거할 때 미리 알려 주세요.'
+    ],
+    optHead: ['세탁 품목과 가격', '품목별 금액', ''],
+    options: [
+      ['정장·코트', '드라이클리닝과 다림질 포함입니다.', '7,000원~'],
+      ['셔츠·블라우스', '다림질까지 깔끔하게 해 드립니다.', '3,000원~'],
+      ['이불·커튼', '대형 세탁기로 속까지 씻습니다.', '12,000원~'],
+      ['패딩·운동화', '전용 세제와 방법으로 세탁합니다.', '10,000원~']
+    ],
+    optNote: '표시된 금액은 예시이며 재질과 길이에 따라 달라질 수 있습니다.',
+    infoHead: ['이용 안내', '받는 방법', ''],
+    infoTitle: '이용 안내',
+    specs: [
+      ['영업시간', '08:00 – 20:00 (예시)'],
+      ['휴무', '매주 일요일'],
+      ['주소', '인천 부평구 부평대로 00 (예시)'],
+      ['수거·배달', '반경 2km · 2만 원 이상 무료'],
+      ['마감', '오전 접수 → 당일 저녁'],
+      ['결제', '현금 · 카드 · 계좌이체']
+    ],
+    noticeTitle: '맡기기 전에 알아 두세요',
+    notices: ['주머니에 물건이 없는지 확인해 주세요.', '값이 비싼 옷이나 특별한 소재는 미리 말씀해 주세요.', '수거 시간은 전화로 예약하면 맞춰 갑니다.'],
+    cta: ['전화 주문', '오늘 맡기시면 저녁에 갖다 드립니다', '수거할 시간과 장소를 말씀해 주세요.', '수거·배달 · 2만 원 이상 무료']
+  }
+};
+
+FIELDS.forEach(function(f){ if (DETAILS[f.id]) f.detail = DETAILS[f.id]; });
 </script>
 <script>
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
