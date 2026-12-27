@@ -9,15 +9,35 @@
   html,body{margin:0;padding:0;background:#1a1408;color:#fff4de;font-family:-apple-system,"Noto Sans KR",sans-serif;}
   .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
   video{width:100%;max-width:720px;height:auto;border-radius:10px;background:#000;}
+  button.play{margin-top:16px;width:100%;max-width:720px;padding:18px;border:0;border-radius:16px;background:#f5c454;color:#2a1c05;font-size:22px;font-weight:700;font-family:inherit;}
   a.dl{display:inline-block;margin-top:14px;padding:10px 18px;border:1px solid #e8cfa0;border-radius:22px;color:#e8cfa0;text-decoration:none;font-size:15px;}
+  p.tip{font-size:14px;opacity:.75;margin:12px 0 0;text-align:center;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <video controls playsinline preload="metadata" poster="poster.jpg">
+  <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
     <source src="greeting.mp4" type="video/mp4">
   </video>
+  <button class="play" id="btn">▶ 소리 켜고 보기</button>
+  <p class="tip">소리가 안 들리면 옆면 볼륨 버튼을 위로 올려 보세요.</p>
   <a class="dl" href="greeting.mp4" download>영상 저장하기</a>
 </div>
+<script>
+  var v = document.getElementById('v');
+  var btn = document.getElementById('btn');
+  function go(){
+    v.muted = false;
+    v.volume = 1;
+    var p = v.play();
+    if (p && p.catch) { p.catch(function(){}); }
+    btn.textContent = '▶ 처음부터 다시 보기';
+  }
+  btn.addEventListener('click', function(){
+    if (v.paused) { go(); } else { v.currentTime = 0; go(); }
+  });
+  v.addEventListener('play', function(){ v.muted = false; if (v.volume < 1) v.volume = 1; });
+  document.addEventListener('click', function(){ if (v.muted) v.muted = false; }, true);
+</script>
 </body>
 </html>
